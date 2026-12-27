@@ -1,0 +1,73 @@
+// Optional browser regressions. Run with Node and Playwright on the module path.
+import { createRequire } from 'node:module';
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import test from 'node:test';
+const {chromium,webkit}=createRequire(import.meta.url)('playwright');
+for (const engine of [chromium,webkit]) {
+  test('standalone shop, price replay, code recovery and export in '+engine.name(),async t=>{
+    const browser=await engine.launch(engine===chromium && process.env.CHROME_CHANNEL ? {channel:process.env.CHROME_CHANNEL} : {});
+    t.after(()=>browser.close());
+    const page=await browser.newPage({viewport:{width:1360,height:900}});
+    page.setDefaultTimeout(4500);
+    const errors=[],outbound=[];
+    page.on('pageerror',error=>errors.push(error.message));
+    page.on('console',m=>{if (['error','warning'].includes(m.type())) errors.push(m.text())});
+    page.on('request',r=>{if (/^https?:/.test(r.url())) outbound.push(r.url())});
+    const url=new URL('../portable/Petrable.html',import.meta.url).href;
+    await page.goto(url);
+    assert.equal(page.url(),url);
+    assert.match(await page.title(),/Petrable/);
+    const shop=page.frameLocator('#canvas');
+    const click=id=>page.locator('#'+id).click();
+    const wait=async (selector, text)=>shop.locator(selector).filter({hasText:text}).first().waitFor();
+    assert.equal(await page.locator('#mode').innerText(),'Offline demo');
+    await wait('h1','After Hours');
+    await shop.locator('#add').click();
+    await shop.locator('.sleeve').first().click();
+    await shop.locator('#bag').click();
+    await wait('#total','£42');
+    await shop.locator('.line button').first().click();
+    await wait('#total','£18');
+    await shop.locator('#close').click();
+    await click('sale');
+    await wait('#add','£19');
+    await shop.locator('#add').click();
+    await shop.locator('#bag').click();
+    await wait('#total','£19');
+    await click('undo'); await wait('#add','£24');
+    await click('redo'); await wait('#add','£19');
+    await click('phone');
+    assert.ok((await page.locator('#canvas').boundingBox()).width<=390);
+    await click('colour');
+    await page.getByRole('button',{name:'Warm orange'}).waitFor();
+    await click('headline');
+    await page.locator('#prompt').press('Enter');
+    await wait('h1','Midnight');
+    await click('wide');
+    await click('code');
+    const source=page.locator('#source');
+    const working=await source.inputValue();
+    await source.fill('<html>');
+    await click('apply');
+    assert.match(await page.locator('#feedback').innerText(),/complete HTML/);
+    await source.fill(working.replace('Midnight','Sunrise'));
+    await click('apply');
+    await wait('h1','Sunrise');
+    const [download]=await Promise.all([page.waitForEvent('download'),click('download')]);
+    const site=await readFile(await download.path(),'utf8');
+    assert.ok(site.includes('Sunrise') && site.includes('Content-Security-Policy'));
+    assert.doesNotMatch(site,/Website request|\/build|\/status|Replayed a saved/);
+    for(const width of [320,390,768,1360]){
+      await page.setViewportSize({width,height:844});
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+      assert.ok(await shop.locator('body').evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+    }
+    await page.locator('#prompt').fill('Invent a new site');
+    await click('submit');
+    await page.locator('#feedback').filter({hasText:'local Petrable server'}).waitFor();
+    await wait('h1','Sunrise');
+    assert.deepEqual(outbound,[]);
+    assert.deepEqual(errors,[]);
+  });
+}

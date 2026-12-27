@@ -1,0 +1,2187 @@
+{
+  "schemaVersion": 1,
+  "appID": "petrable",
+  "knowledgeVersion": "2026-10-21-live-1",
+  "purpose": "An on-device guide to Petrable's source-mapped controls, testing disciplines and official references. Search and guidance use bundled data deterministically, with no AI calls.",
+  "coverageNote": "Initial source map of main control groups and all 25 skills, not an every-click or complete behaviour inventory. All features have runtimeVerified false. The 84 testing categories are a planning taxonomy, not 84 implemented tests. Apple, Android and Chrome have equal planning priority, with explicit XR, research and data tracks; current generation remains web or SwiftUI. Tool links are references only. Engines, hardware, cloud compute, accounts, licences and successful execution require their own evidence.",
+  "modelPolicy": "Preserve the user's existing model selection and app provider configuration. This guide performs no inference, local model loading or provider connection. Menu labels do not prove current availability or free allowance. No new spending, paid fallback, silent model/provider substitution, account change or sensitive transfer is authorised. Use only verified free or existing included execution within its actual allowance; stop on limits.",
+  "modelKeys": [
+    "free-smart",
+    "free-balanced",
+    "free-fast",
+    "gpt-oss-120",
+    "deepseek-v3",
+    "nemotron-3.5",
+    "qwen-3.8",
+    "llama-3.1-8b"
+  ],
+  "features": [
+    {
+      "id": "argus.live-help",
+      "title": "Connect to live Argus",
+      "screen": "Build / Toolbox / Argus app guide / Live Argus",
+      "summary": "Connect to the existing private Argus host and request guidance about a source-mapped Petrable feature. The existing account must still expose the named free model and current zero prices; connection status alone does not prove AI availability.",
+      "steps": [
+        "Choose the visible Argus shortcut on Build, or Argus app guide in the toolbox. Use a category or search to find a feature, then choose Live Argus or Ask Argus about this feature.",
+        "Choose Connect. The Mac and existing private network must be online.",
+        "Choose the established free adviser and a fixed technical-help question, then Ask. No builder prompt or project content is sent.",
+        "If interrupted, Resume saved request to read the same durable job. A failed price or model check stops the answer without a paid fallback."
+      ],
+      "effect": "Reads host status or submits one idempotent guidance request. The answer is saved locally with its model and checked date. Guidance cannot edit source, run tests, install updates or control another app.",
+      "permission": "A question sends bundled technical feature descriptions to the existing cloud adviser through the Mac. The host also supplies filtered technical catalogue metadata. No project, prompt, brand, contact or account records are supplied. Every call verifies current free prices and exact model; unavailable models stop.",
+      "aliases": ["live Argus", "private connection", "free adviser", "resume request", "model receipt"],
+      "sourceEvidence": "ios/Sources/ArgusLiveView.swift",
+      "runtimeVerified": false
+    },
+    {
+      "id": "workspace.navigation",
+      "title": "Choose a workspace",
+      "screen": "Workspace",
+      "summary": "Build apps, rehearse synthetic demos or inspect a build.",
+      "steps": [
+        "Choose Build, Demo Toolkit or Inspector.",
+        "Return to Build to continue a project."
+      ],
+      "effect": "Changes the visible workspace; hidden capture pauses.",
+      "permission": "Local navigation.",
+      "aliases": [
+        "tabs",
+        "home",
+        "demos"
+      ],
+      "sourceEvidence": "ios/Sources/PetrableWorkspace.swift",
+      "runtimeVerified": false
+    },
+    {
+      "id": "build.platform",
+      "title": "Choose Web or Mobile",
+      "screen": "Build",
+      "summary": "Choose the generated app's web or native iPhone target.",
+      "steps": [
+        "Select Web or Mobile.",
+        "Describe the app before submitting."
+      ],
+      "effect": "Sets the target for a new project.",
+      "permission": "Generation uses the existing remote build route and actual allowance.",
+      "aliases": [
+        "platform",
+        "iPhone",
+        "iOS",
+        "website"
+      ],
+      "sourceEvidence": "ios/Sources/HomeView.swift",
+      "runtimeVerified": false
+    },
+    {
+      "id": "build.prompt",
+      "title": "Start a build",
+      "screen": "Build",
+      "summary": "Send an app idea with the selected platform, model and skills.",
+      "steps": [
+        "Enter the idea.",
+        "Review platform, model and skills.",
+        "Select the send arrow."
+      ],
+      "effect": "Creates a project and requests generation.",
+      "permission": "Explicit submission sends the prompt to the configured service; retain privacy and allowance boundaries.",
+      "aliases": [
+        "create",
+        "new app",
+        "send"
+      ],
+      "sourceEvidence": "ios/Sources/HomeView.swift",
+      "runtimeVerified": false
+    },
+    {
+      "id": "build.models",
+      "title": "Choose a model",
+      "screen": "Build / Project chat",
+      "summary": "Choose from eight built-in model keys or saved custom models.",
+      "steps": [
+        "Open the model menu beside the composer.",
+        "Select the intended model.",
+        "Review the choice before submission."
+      ],
+      "effect": "Updates the model selection.",
+      "permission": "Selection alone makes no inference call; availability and price need separate evidence.",
+      "aliases": [
+        "model picker",
+        "free models",
+        "your models"
+      ],
+      "sourceEvidence": "ios/Sources/HomeView.swift",
+      "runtimeVerified": false
+    },
+    {
+      "id": "build.skills",
+      "title": "Select or chain skills",
+      "screen": "Build",
+      "summary": "Attach one or several instruction packs.",
+      "steps": [
+        "Open the wand skill menu.",
+        "Select entries from the grouped list.",
+        "Use Clear skills to remove the selection."
+      ],
+      "effect": "Adds selected skills to a build request.",
+      "permission": "Selection is local; submission uses the existing service.",
+      "aliases": [
+        "skills",
+        "wand",
+        "chain"
+      ],
+      "sourceEvidence": "ios/Sources/HomeView.swift",
+      "runtimeVerified": false
+    },
+    {
+      "id": "build.voice",
+      "title": "Dictate a prompt",
+      "screen": "Build / Project chat",
+      "summary": "Record and transcribe a short prompt through the backend.",
+      "steps": [
+        "Select the microphone and grant access if appropriate.",
+        "Select it again to finish.",
+        "Review the text before sending a build."
+      ],
+      "effect": "Records locally, then sends audio to the configured transcription action.",
+      "permission": "Requires microphone access and audio transfer; private recordings need authority.",
+      "aliases": [
+        "microphone",
+        "dictation",
+        "transcription"
+      ],
+      "sourceEvidence": "ios/Sources/VoiceRecorder.swift",
+      "runtimeVerified": false
+    },
+    {
+      "id": "build.quick-start",
+      "title": "Use a prompt shortcut",
+      "screen": "Build",
+      "summary": "Paste or prepare an iPhone, web, todo, reverse-engineering or brand prompt.",
+      "steps": [
+        "Open the plus menu.",
+        "Choose a shortcut.",
+        "Edit the text before sending."
+      ],
+      "effect": "Fills the composer and may change platform or skill.",
+      "permission": "Paste reads the clipboard; submission starts generation.",
+      "aliases": [
+        "paste",
+        "todo",
+        "example",
+        "plus"
+      ],
+      "sourceEvidence": "ios/Sources/HomeView.swift",
+      "runtimeVerified": false
+    },
+    {
+      "id": "build.agent",
+      "title": "Toggle agent mode",
+      "screen": "Build",
+      "summary": "Choose the existing agent flag for the next build.",
+      "steps": [
+        "Open the toolbox or plus menu.",
+        "Select Agent mode to switch it on or off."
+      ],
+      "effect": "Changes the flag sent with the build.",
+      "permission": "Does not grant spending, provider, publication or account authority.",
+      "aliases": [
+        "agent",
+        "toolbox"
+      ],
+      "sourceEvidence": "ios/Sources/HomeView.swift",
+      "runtimeVerified": false
+    },
+    {
+      "id": "build.connections",
+      "title": "Review tool connections",
+      "screen": "Build / Tool connections",
+      "summary": "Read the service-reported setup and mobile route readiness.",
+      "steps": [
+        "Select Connect all your tools.",
+        "Read the reported details.",
+        "Use Done to return."
+      ],
+      "effect": "Shows existing configuration status.",
+      "permission": "A service report is not an executed test or a new connection.",
+      "aliases": [
+        "connected",
+        "setup",
+        "Mac worker",
+        "Convex"
+      ],
+      "sourceEvidence": "ios/Sources/HomeView.swift",
+      "runtimeVerified": false
+    },
+    {
+      "id": "build.brand",
+      "title": "Manage brand memory",
+      "screen": "Build / My brand",
+      "summary": "Learn visual tokens from a URL or remove the saved brand.",
+      "steps": [
+        "Open toolbox → My brand.",
+        "Enter a URL and select Learn.",
+        "Review current tokens before using Remove brand."
+      ],
+      "effect": "Requests site analysis and stores or clears brand settings.",
+      "permission": "Learning contacts the supplied site through the service; use authorised references and original assets.",
+      "aliases": [
+        "colours",
+        "fonts",
+        "tokens"
+      ],
+      "sourceEvidence": "ios/Sources/HomeView.swift",
+      "runtimeVerified": false
+    },
+    {
+      "id": "build.providers",
+      "title": "Manage a custom model",
+      "screen": "Build / Add model",
+      "summary": "Save an HTTPS endpoint, model ID and optional approved key name.",
+      "steps": [
+        "Open Add model.",
+        "Enter name, HTTPS endpoint and model ID.",
+        "Leave the key name blank for keyless use or enter an approved name; choose tier and Save."
+      ],
+      "effect": "Stores a provider entry; saved entries can be removed in the form.",
+      "permission": "Never enter a secret. Keyed origins need operator approval; saving proves neither access nor free usage.",
+      "aliases": [
+        "custom provider",
+        "endpoint",
+        "key name",
+        "tier"
+      ],
+      "sourceEvidence": "ios/Sources/HomeView.swift",
+      "runtimeVerified": false
+    },
+    {
+      "id": "build.ideas",
+      "title": "Save and revisit ideas",
+      "screen": "Build / Idea inbox",
+      "summary": "Keep a prompt and its current build choices for later.",
+      "steps": [
+        "Enter text and choose plus → Save idea to inbox.",
+        "Open Idea inbox.",
+        "Select an idea to build, or review entries before deleting or clearing."
+      ],
+      "effect": "Saves a queued idea locally; selecting it starts the existing build flow.",
+      "permission": "Building sends the saved prompt; clear and delete remove queued ideas.",
+      "aliases": [
+        "queue",
+        "inbox",
+        "save prompt"
+      ],
+      "sourceEvidence": "ios/Sources/HomeView.swift",
+      "runtimeVerified": false
+    },
+    {
+      "id": "build.remix",
+      "title": "Remix two projects",
+      "screen": "Build / Remix",
+      "summary": "Bring specified functionality from a reference into a target.",
+      "steps": [
+        "Open Remix an app.",
+        "Choose different target and reference projects.",
+        "Describe what to bring across and select Remix."
+      ],
+      "effect": "Requests a change to the target.",
+      "permission": "Submission modifies the target through the existing service; preserve source rights and recovery.",
+      "aliases": [
+        "merge",
+        "reference",
+        "bring across"
+      ],
+      "sourceEvidence": "ios/Sources/HomeView.swift",
+      "runtimeVerified": false
+    },
+    {
+      "id": "build.projects",
+      "title": "Open saved builds",
+      "screen": "Build / Project drawer",
+      "summary": "Open the saved project list and its deletion controls.",
+      "steps": [
+        "Open the main menu.",
+        "Choose a project to continue.",
+        "Review any delete action before using it."
+      ],
+      "effect": "Opens a project; delete removes the selected build.",
+      "permission": "Reading is separate from deletion, which needs the applicable approval.",
+      "aliases": [
+        "drawer",
+        "saved apps",
+        "delete build"
+      ],
+      "sourceEvidence": "ios/Sources/HomeView.swift",
+      "runtimeVerified": false
+    },
+    {
+      "id": "chat.follow-up",
+      "title": "Request a project change",
+      "screen": "Project chat",
+      "summary": "Send a follow-up or prepare one from a suggestion.",
+      "steps": [
+        "Enter a change or select a suggestion chip.",
+        "Review the model.",
+        "Send when the composer is available."
+      ],
+      "effect": "Requests another build iteration.",
+      "permission": "Submission sends the instruction and uses the service's actual allowance.",
+      "aliases": [
+        "edit",
+        "add feature",
+        "polish",
+        "follow-up"
+      ],
+      "sourceEvidence": "ios/Sources/ChatView.swift",
+      "runtimeVerified": false
+    },
+    {
+      "id": "chat.preview",
+      "title": "Open a preview",
+      "screen": "Project chat",
+      "summary": "Open a preview or copy an available project link.",
+      "steps": [
+        "Use the play control or plus → Open Preview.",
+        "Use the project-name menu for Open in Safari or Copy link when available."
+      ],
+      "effect": "Loads the preview or copies its address.",
+      "permission": "Opening contacts the preview host; copying does not approve external sharing.",
+      "aliases": [
+        "play",
+        "Safari",
+        "copy link",
+        "simulator"
+      ],
+      "sourceEvidence": "ios/Sources/ChatView.swift",
+      "runtimeVerified": false
+    },
+    {
+      "id": "chat.rebuild",
+      "title": "Rebuild or retry",
+      "screen": "Project chat",
+      "summary": "Request a fresh generation from the project menu or an error card.",
+      "steps": [
+        "Choose Rebuild from scratch in the project-name menu.",
+        "For failure, read the error before using Try again."
+      ],
+      "effect": "Requests another generation attempt.",
+      "permission": "Uses the existing route and allowance; avoid repeated unsuccessful retries.",
+      "aliases": [
+        "retry",
+        "try again",
+        "failure"
+      ],
+      "sourceEvidence": "ios/Sources/ChatView.swift",
+      "runtimeVerified": false
+    },
+    {
+      "id": "chat.copy",
+      "title": "Copy message text",
+      "screen": "Project chat",
+      "summary": "Copy a selected message to the clipboard.",
+      "steps": [
+        "Find the message.",
+        "Select its copy control."
+      ],
+      "effect": "Copies text locally.",
+      "permission": "Clipboard content may be sensitive; sending elsewhere needs separate authority.",
+      "aliases": [
+        "clipboard",
+        "copy response"
+      ],
+      "sourceEvidence": "ios/Sources/ChatView.swift",
+      "runtimeVerified": false
+    },
+    {
+      "id": "chat.github",
+      "title": "Sync source to GitHub",
+      "screen": "Project chat",
+      "summary": "The plus menu exposes the configured private-source sync.",
+      "steps": [
+        "Review the source.",
+        "Choose plus → Sync to GitHub only when authorised.",
+        "Read the result before opening the repository."
+      ],
+      "effect": "Requests an external repository write.",
+      "permission": "Requires applicable approval and a verified private destination; this guide grants no authority.",
+      "aliases": [
+        "repository",
+        "backup source",
+        "sync"
+      ],
+      "sourceEvidence": "ios/Sources/ChatView.swift",
+      "runtimeVerified": false
+    },
+    {
+      "id": "details.files",
+      "title": "Read generated source",
+      "screen": "Project chat / Files",
+      "summary": "Read the project's generated files.",
+      "steps": [
+        "Choose plus → View Code.",
+        "Select Files and open a file."
+      ],
+      "effect": "Displays source without running it.",
+      "permission": "Reads existing project source; no analysis engine starts.",
+      "aliases": [
+        "view code",
+        "source",
+        "files"
+      ],
+      "sourceEvidence": "ios/Sources/DetailsSheet.swift",
+      "runtimeVerified": false
+    },
+    {
+      "id": "details.history",
+      "title": "Restore saved source",
+      "screen": "Project chat / History",
+      "summary": "Restore a source version; rebuild separately to update its preview.",
+      "steps": [
+        "Open View Code, then History.",
+        "Review the version and select Restore source when intended.",
+        "Rebuild separately to update a preview or app."
+      ],
+      "effect": "Replaces current source with a saved version.",
+      "permission": "Restoration changes the project; retain a recoverable current version.",
+      "aliases": [
+        "versions",
+        "rollback",
+        "restore"
+      ],
+      "sourceEvidence": "ios/Sources/DetailsSheet.swift",
+      "runtimeVerified": false
+    },
+    {
+      "id": "demo.exercises",
+      "title": "Open an offline QA exercise",
+      "screen": "Demo Toolkit",
+      "summary": "Rehearse checkout, accessibility or recovery using synthetic content.",
+      "steps": [
+        "Choose an Offline exercise in Demo Toolkit.",
+        "Explore the fixture and checklist."
+      ],
+      "effect": "Loads bundled HTML in an isolated preview.",
+      "permission": "No live customer data or connected service is required.",
+      "aliases": [
+        "checkout",
+        "accessibility",
+        "recovery",
+        "synthetic"
+      ],
+      "sourceEvidence": "ios/Sources/DemoToolkitView.swift",
+      "runtimeVerified": false
+    },
+    {
+      "id": "demo.checklist",
+      "title": "Track manual observations",
+      "screen": "Demo Toolkit / Exercise",
+      "summary": "Mark the checklist as you observe the fixture.",
+      "steps": [
+        "Select a checklist item after observing it.",
+        "Select it again to clear the mark."
+      ],
+      "effect": "Changes local checklist state.",
+      "permission": "Manual observations are not automatically executed test results.",
+      "aliases": [
+        "checklist",
+        "rehearsal",
+        "completed"
+      ],
+      "sourceEvidence": "ios/Sources/DemoToolkitView.swift",
+      "runtimeVerified": false
+    },
+    {
+      "id": "demo.reset",
+      "title": "Reset an exercise",
+      "screen": "Demo Toolkit / Exercise",
+      "summary": "Start a fresh isolated preview and clear completion marks.",
+      "steps": [
+        "Open the exercise.",
+        "Select Reset."
+      ],
+      "effect": "Recreates its non-persistent session and clears the checklist.",
+      "permission": "Does not erase shared site data.",
+      "aliases": [
+        "reset",
+        "fresh session",
+        "start again"
+      ],
+      "sourceEvidence": "ios/Sources/DemoToolkitView.swift",
+      "runtimeVerified": false
+    },
+    {
+      "id": "demo.metadata",
+      "title": "Inspect exercise metadata",
+      "screen": "Demo Toolkit / Exercise",
+      "summary": "Read bounded redacted events from the local preview.",
+      "steps": [
+        "Select Inspect local metadata.",
+        "Read entries and choose Done."
+      ],
+      "effect": "Shows current-session console/error/request metadata.",
+      "permission": "Message text, bodies, headers and full URLs are excluded.",
+      "aliases": [
+        "console",
+        "events",
+        "metadata"
+      ],
+      "sourceEvidence": "ios/Sources/DemoToolkitView.swift",
+      "runtimeVerified": false
+    },
+    {
+      "id": "demo.references",
+      "title": "Read Google QA references",
+      "screen": "Demo Toolkit",
+      "summary": "Open the existing Google documentation references.",
+      "steps": [
+        "Open Demo Toolkit.",
+        "Choose a Google QA tools entry."
+      ],
+      "effect": "Opens official documentation.",
+      "permission": "Does not connect a service or execute a test; accounts and compute are separate.",
+      "aliases": [
+        "Google",
+        "Firebase",
+        "Lighthouse",
+        "Perfetto"
+      ],
+      "sourceEvidence": "ios/Sources/DemoToolkitView.swift",
+      "runtimeVerified": false
+    },
+    {
+      "id": "inspector.project",
+      "title": "Choose an inspected build",
+      "screen": "Inspector",
+      "summary": "Inspect a saved build's state, source, logs or preview.",
+      "steps": [
+        "Choose a build in Inspector.",
+        "Select Build, Source, Logs or Preview."
+      ],
+      "effect": "Reads existing project data.",
+      "permission": "No device test starts.",
+      "aliases": [
+        "inspect",
+        "project list"
+      ],
+      "sourceEvidence": "ios/Sources/InspectorWorkspaceView.swift",
+      "runtimeVerified": false
+    },
+    {
+      "id": "inspector.build",
+      "title": "Read reported build state",
+      "screen": "Inspector / Build",
+      "summary": "Review service-reported platform, stage, version, time and errors.",
+      "steps": [
+        "Select Build for a project.",
+        "Read the verification limitations beside the status."
+      ],
+      "effect": "Displays build metadata.",
+      "permission": "A status is not a passed test or verified device launch.",
+      "aliases": [
+        "status",
+        "version",
+        "error"
+      ],
+      "sourceEvidence": "ios/Sources/InspectorWorkspaceView.swift",
+      "runtimeVerified": false
+    },
+    {
+      "id": "inspector.source",
+      "title": "Inspect source files",
+      "screen": "Inspector / Source",
+      "summary": "Expand generated files to read their content.",
+      "steps": [
+        "Select Source.",
+        "Expand a file."
+      ],
+      "effect": "Displays project source.",
+      "permission": "Read-only view; no static-analysis or reverse-engineering engine starts.",
+      "aliases": [
+        "code",
+        "files"
+      ],
+      "sourceEvidence": "ios/Sources/InspectorWorkspaceView.swift",
+      "runtimeVerified": false
+    },
+    {
+      "id": "inspector.logs",
+      "title": "Read existing build logs",
+      "screen": "Inspector / Logs",
+      "summary": "Review recorded build-service log messages and timestamps.",
+      "steps": [
+        "Select Logs.",
+        "Read available entries."
+      ],
+      "effect": "Displays messages with the existing log role.",
+      "permission": "No additional device logs or chat prompts are captured.",
+      "aliases": [
+        "logs",
+        "timestamps"
+      ],
+      "sourceEvidence": "ios/Sources/InspectorWorkspaceView.swift",
+      "runtimeVerified": false
+    },
+    {
+      "id": "inspector.capture",
+      "title": "Capture web metadata locally",
+      "screen": "Inspector / Preview",
+      "summary": "Opt in to limited HTTPS web-preview diagnostics.",
+      "steps": [
+        "Choose a web build and Preview.",
+        "Enable Capture web metadata locally.",
+        "Use Reload for a fresh session; leave Preview to stop capture."
+      ],
+      "effect": "Captures up to 200 console-level/error-occurrence/request method/status/duration/hostname events.",
+      "permission": "Loading contacts the host. Paths, queries, headers, bodies and message text are excluded; no upload or native capture is added.",
+      "aliases": [
+        "network",
+        "console",
+        "reload",
+        "capture"
+      ],
+      "sourceEvidence": "ios/Sources/InspectorWorkspaceView.swift",
+      "runtimeVerified": false
+    },
+    {
+      "id": "skill.reverse-engineer",
+      "title": "Reverse Engineer",
+      "screen": "Build / Skills / Rebuild",
+      "summary": "Rebuild any site or app from what it shows. Instruction pack for generated output.",
+      "steps": [
+        "Open the wand skill menu.",
+        "Under Rebuild, select Reverse Engineer.",
+        "Describe the intended result and submit when ready."
+      ],
+      "effect": "Adds the reverse-engineer instruction pack; generated output needs verification.",
+      "permission": "Selection is local. Submission uses the existing service; the label does not connect a named external product.",
+      "aliases": [
+        "reverse-engineer",
+        "reverse engineering",
+        "Reverse Engineer",
+        "Rebuild"
+      ],
+      "sourceEvidence": "ios/Sources/VoiceRecorder.swift",
+      "runtimeVerified": false
+    },
+    {
+      "id": "skill.debrand",
+      "title": "Debrand",
+      "screen": "Build / Skills / Rebuild",
+      "summary": "Lift a site's colours, fonts and tokens. Instruction pack for generated output.",
+      "steps": [
+        "Open the wand skill menu.",
+        "Under Rebuild, select Debrand.",
+        "Describe the intended result and submit when ready."
+      ],
+      "effect": "Adds the debrand instruction pack; generated output needs verification.",
+      "permission": "Selection is local. Submission uses the existing service; the label does not connect a named external product.",
+      "aliases": [
+        "debrand",
+        "Debrand",
+        "Rebuild"
+      ],
+      "sourceEvidence": "ios/Sources/VoiceRecorder.swift",
+      "runtimeVerified": false
+    },
+    {
+      "id": "skill.clean-room",
+      "title": "Clean-room Rebuild",
+      "screen": "Build / Skills / Rebuild",
+      "summary": "Original reimplementation, behaviour only. Instruction pack for generated output.",
+      "steps": [
+        "Open the wand skill menu.",
+        "Under Rebuild, select Clean-room Rebuild.",
+        "Describe the intended result and submit when ready."
+      ],
+      "effect": "Adds the clean-room instruction pack; generated output needs verification.",
+      "permission": "Selection is local. Submission uses the existing service; the label does not connect a named external product.",
+      "aliases": [
+        "clean-room",
+        "Clean-room Rebuild",
+        "Rebuild"
+      ],
+      "sourceEvidence": "ios/Sources/VoiceRecorder.swift",
+      "runtimeVerified": false
+    },
+    {
+      "id": "skill.re-lab",
+      "title": "RE Lab",
+      "screen": "Build / Skills / Rebuild",
+      "summary": "Surface map + authorization audit; experimental instruction pack.",
+      "steps": [
+        "Open the wand skill menu.",
+        "Under Rebuild, select RE Lab.",
+        "Describe the intended result and submit when ready."
+      ],
+      "effect": "Adds the re-lab instruction pack; generated output needs verification.",
+      "permission": "Selection is local. Submission uses the existing service; the label does not connect a named external product.",
+      "aliases": [
+        "re-lab",
+        "RE Lab",
+        "Rebuild"
+      ],
+      "sourceEvidence": "ios/Sources/VoiceRecorder.swift",
+      "runtimeVerified": false
+    },
+    {
+      "id": "skill.polish",
+      "title": "Design Polish",
+      "screen": "Build / Skills / Design",
+      "summary": "Raise the bar on layout, type and motion. Instruction pack for generated output.",
+      "steps": [
+        "Open the wand skill menu.",
+        "Under Design, select Design Polish.",
+        "Describe the intended result and submit when ready."
+      ],
+      "effect": "Adds the polish instruction pack; generated output needs verification.",
+      "permission": "Selection is local. Submission uses the existing service; the label does not connect a named external product.",
+      "aliases": [
+        "polish",
+        "Design Polish",
+        "Design"
+      ],
+      "sourceEvidence": "ios/Sources/VoiceRecorder.swift",
+      "runtimeVerified": false
+    },
+    {
+      "id": "skill.lean",
+      "title": "Lean Build",
+      "screen": "Build / Skills / Design",
+      "summary": "Smallest, dependency-free, fast. Instruction pack for generated output.",
+      "steps": [
+        "Open the wand skill menu.",
+        "Under Design, select Lean Build.",
+        "Describe the intended result and submit when ready."
+      ],
+      "effect": "Adds the lean instruction pack; generated output needs verification.",
+      "permission": "Selection is local. Submission uses the existing service; the label does not connect a named external product.",
+      "aliases": [
+        "lean",
+        "Lean Build",
+        "Design"
+      ],
+      "sourceEvidence": "ios/Sources/VoiceRecorder.swift",
+      "runtimeVerified": false
+    },
+    {
+      "id": "skill.a11y",
+      "title": "A11y & Speed",
+      "screen": "Build / Skills / Design",
+      "summary": "Accessible, fast, polished. Instruction pack for generated output.",
+      "steps": [
+        "Open the wand skill menu.",
+        "Under Design, select A11y & Speed.",
+        "Describe the intended result and submit when ready."
+      ],
+      "effect": "Adds the a11y instruction pack; generated output needs verification.",
+      "permission": "Selection is local. Submission uses the existing service; the label does not connect a named external product.",
+      "aliases": [
+        "a11y",
+        "A11y & Speed",
+        "Design"
+      ],
+      "sourceEvidence": "ios/Sources/VoiceRecorder.swift",
+      "runtimeVerified": false
+    },
+    {
+      "id": "skill.add-auth",
+      "title": "Add Sign-in",
+      "screen": "Build / Skills / Add-ons",
+      "summary": "Accounts, login and private data. Instruction pack for generated output.",
+      "steps": [
+        "Open the wand skill menu.",
+        "Under Add-ons, select Add Sign-in.",
+        "Describe the intended result and submit when ready."
+      ],
+      "effect": "Adds the add-auth instruction pack; generated output needs verification.",
+      "permission": "Selection is local. Submission uses the existing service; the label does not connect a named external product.",
+      "aliases": [
+        "add-auth",
+        "Add Sign-in",
+        "Add-ons"
+      ],
+      "sourceEvidence": "ios/Sources/VoiceRecorder.swift",
+      "runtimeVerified": false
+    },
+    {
+      "id": "skill.add-ai",
+      "title": "Add AI Chat",
+      "screen": "Build / Skills / Add-ons",
+      "summary": "Embed an assistant in the app. Instruction pack for generated output.",
+      "steps": [
+        "Open the wand skill menu.",
+        "Under Add-ons, select Add AI Chat.",
+        "Describe the intended result and submit when ready."
+      ],
+      "effect": "Adds the add-ai instruction pack; generated output needs verification.",
+      "permission": "Selection is local. Submission uses the existing service; the label does not connect a named external product.",
+      "aliases": [
+        "add-ai",
+        "Add AI Chat",
+        "Add-ons"
+      ],
+      "sourceEvidence": "ios/Sources/VoiceRecorder.swift",
+      "runtimeVerified": false
+    },
+    {
+      "id": "skill.add-charts",
+      "title": "Add Charts",
+      "screen": "Build / Skills / Add-ons",
+      "summary": "Data visualisation, no dependencies. Instruction pack for generated output.",
+      "steps": [
+        "Open the wand skill menu.",
+        "Under Add-ons, select Add Charts.",
+        "Describe the intended result and submit when ready."
+      ],
+      "effect": "Adds the add-charts instruction pack; generated output needs verification.",
+      "permission": "Selection is local. Submission uses the existing service; the label does not connect a named external product.",
+      "aliases": [
+        "add-charts",
+        "Add Charts",
+        "Add-ons"
+      ],
+      "sourceEvidence": "ios/Sources/VoiceRecorder.swift",
+      "runtimeVerified": false
+    },
+    {
+      "id": "skill.add-payments",
+      "title": "Add Payments",
+      "screen": "Build / Skills / Add-ons",
+      "summary": "Stripe test-mode checkout. Instruction pack for generated output.",
+      "steps": [
+        "Open the wand skill menu.",
+        "Under Add-ons, select Add Payments.",
+        "Describe the intended result and submit when ready."
+      ],
+      "effect": "Adds the add-payments instruction pack; generated output needs verification.",
+      "permission": "Selection is local. Submission uses the existing service; the label does not connect a named external product.",
+      "aliases": [
+        "add-payments",
+        "Add Payments",
+        "Add-ons"
+      ],
+      "sourceEvidence": "ios/Sources/VoiceRecorder.swift",
+      "runtimeVerified": false
+    },
+    {
+      "id": "skill.audit",
+      "title": "Security Audit",
+      "screen": "Build / Skills / Add-ons",
+      "summary": "Review a build or target defensively. Instruction pack for generated output.",
+      "steps": [
+        "Open the wand skill menu.",
+        "Under Add-ons, select Security Audit.",
+        "Describe the intended result and submit when ready."
+      ],
+      "effect": "Adds the audit instruction pack; generated output needs verification.",
+      "permission": "Selection is local. Submission uses the existing service; the label does not connect a named external product.",
+      "aliases": [
+        "audit",
+        "Security Audit",
+        "Add-ons"
+      ],
+      "sourceEvidence": "ios/Sources/VoiceRecorder.swift",
+      "runtimeVerified": false
+    },
+    {
+      "id": "skill.research",
+      "title": "Research (Oracle)",
+      "screen": "Build / Skills / Research & Data",
+      "summary": "Gather and summarise a topic. Instruction pack for generated output.",
+      "steps": [
+        "Open the wand skill menu.",
+        "Under Research & Data, select Research (Oracle).",
+        "Describe the intended result and submit when ready."
+      ],
+      "effect": "Adds the research instruction pack; generated output needs verification.",
+      "permission": "Selection is local. Submission uses the existing service; the label does not connect a named external product.",
+      "aliases": [
+        "research",
+        "Research (Oracle)",
+        "Research & Data"
+      ],
+      "sourceEvidence": "ios/Sources/VoiceRecorder.swift",
+      "runtimeVerified": false
+    },
+    {
+      "id": "skill.extract",
+      "title": "Data Extract",
+      "screen": "Build / Skills / Research & Data",
+      "summary": "Turn a page or API into structured data; experimental instruction pack.",
+      "steps": [
+        "Open the wand skill menu.",
+        "Under Research & Data, select Data Extract.",
+        "Describe the intended result and submit when ready."
+      ],
+      "effect": "Adds the extract instruction pack; generated output needs verification.",
+      "permission": "Selection is local. Submission uses the existing service; the label does not connect a named external product.",
+      "aliases": [
+        "extract",
+        "Data Extract",
+        "Research & Data"
+      ],
+      "sourceEvidence": "ios/Sources/VoiceRecorder.swift",
+      "runtimeVerified": false
+    },
+    {
+      "id": "skill.docs",
+      "title": "Tech Docs",
+      "screen": "Build / Skills / Docs & Media",
+      "summary": "README, architecture + Mermaid diagrams. Instruction pack for generated output.",
+      "steps": [
+        "Open the wand skill menu.",
+        "Under Docs & Media, select Tech Docs.",
+        "Describe the intended result and submit when ready."
+      ],
+      "effect": "Adds the docs instruction pack; generated output needs verification.",
+      "permission": "Selection is local. Submission uses the existing service; the label does not connect a named external product.",
+      "aliases": [
+        "docs",
+        "Tech Docs",
+        "Docs & Media"
+      ],
+      "sourceEvidence": "ios/Sources/VoiceRecorder.swift",
+      "runtimeVerified": false
+    },
+    {
+      "id": "skill.pitch",
+      "title": "Pitch Deck",
+      "screen": "Build / Skills / Docs & Media",
+      "summary": "Any input → workflow, diagram, outcomes. Instruction pack for generated output.",
+      "steps": [
+        "Open the wand skill menu.",
+        "Under Docs & Media, select Pitch Deck.",
+        "Describe the intended result and submit when ready."
+      ],
+      "effect": "Adds the pitch instruction pack; generated output needs verification.",
+      "permission": "Selection is local. Submission uses the existing service; the label does not connect a named external product.",
+      "aliases": [
+        "pitch",
+        "Pitch Deck",
+        "Docs & Media"
+      ],
+      "sourceEvidence": "ios/Sources/VoiceRecorder.swift",
+      "runtimeVerified": false
+    },
+    {
+      "id": "skill.json-deck",
+      "title": "JSON → Deck",
+      "screen": "Build / Skills / Docs & Media",
+      "summary": "Turn any JSON into a deck or animation. Instruction pack for generated output.",
+      "steps": [
+        "Open the wand skill menu.",
+        "Under Docs & Media, select JSON → Deck.",
+        "Describe the intended result and submit when ready."
+      ],
+      "effect": "Adds the json-deck instruction pack; generated output needs verification.",
+      "permission": "Selection is local. Submission uses the existing service; the label does not connect a named external product.",
+      "aliases": [
+        "json-deck",
+        "JSON → Deck",
+        "Docs & Media"
+      ],
+      "sourceEvidence": "ios/Sources/VoiceRecorder.swift",
+      "runtimeVerified": false
+    },
+    {
+      "id": "skill.json-video",
+      "title": "JSON → Video",
+      "screen": "Build / Skills / Docs & Media",
+      "summary": "Animated scenes + one-tap video export. Instruction pack for generated output.",
+      "steps": [
+        "Open the wand skill menu.",
+        "Under Docs & Media, select JSON → Video.",
+        "Describe the intended result and submit when ready."
+      ],
+      "effect": "Adds the json-video instruction pack; generated output needs verification.",
+      "permission": "Selection is local. Submission uses the existing service; the label does not connect a named external product.",
+      "aliases": [
+        "json-video",
+        "JSON → Video",
+        "Docs & Media"
+      ],
+      "sourceEvidence": "ios/Sources/VoiceRecorder.swift",
+      "runtimeVerified": false
+    },
+    {
+      "id": "skill.promo",
+      "title": "Promo Kit",
+      "screen": "Build / Skills / Docs & Media",
+      "summary": "Screenshots, hero + social copy. Instruction pack for generated output.",
+      "steps": [
+        "Open the wand skill menu.",
+        "Under Docs & Media, select Promo Kit.",
+        "Describe the intended result and submit when ready."
+      ],
+      "effect": "Adds the promo instruction pack; generated output needs verification.",
+      "permission": "Selection is local. Submission uses the existing service; the label does not connect a named external product.",
+      "aliases": [
+        "promo",
+        "Promo Kit",
+        "Docs & Media"
+      ],
+      "sourceEvidence": "ios/Sources/VoiceRecorder.swift",
+      "runtimeVerified": false
+    },
+    {
+      "id": "skill.react",
+      "title": "Build in React",
+      "screen": "Build / Skills / Stacks",
+      "summary": "Modern component web app. Instruction pack for generated output.",
+      "steps": [
+        "Open the wand skill menu.",
+        "Under Stacks, select Build in React.",
+        "Describe the intended result and submit when ready."
+      ],
+      "effect": "Adds the react instruction pack; generated output needs verification.",
+      "permission": "Selection is local. Submission uses the existing service; the label does not connect a named external product.",
+      "aliases": [
+        "react",
+        "Build in React",
+        "Stacks"
+      ],
+      "sourceEvidence": "ios/Sources/VoiceRecorder.swift",
+      "runtimeVerified": false
+    },
+    {
+      "id": "skill.rust",
+      "title": "Build with Rust",
+      "screen": "Build / Skills / Stacks",
+      "summary": "Compiled Rust running as WebAssembly. Instruction pack for generated output.",
+      "steps": [
+        "Open the wand skill menu.",
+        "Under Stacks, select Build with Rust.",
+        "Describe the intended result and submit when ready."
+      ],
+      "effect": "Adds the rust instruction pack; generated output needs verification.",
+      "permission": "Selection is local. Submission uses the existing service; the label does not connect a named external product.",
+      "aliases": [
+        "rust",
+        "Build with Rust",
+        "Stacks"
+      ],
+      "sourceEvidence": "ios/Sources/VoiceRecorder.swift",
+      "runtimeVerified": false
+    },
+    {
+      "id": "skill.compare",
+      "title": "Compare (JS vs Rust)",
+      "screen": "Build / Skills / Stacks",
+      "summary": "Side-by-side speed demonstration. Instruction pack for generated output.",
+      "steps": [
+        "Open the wand skill menu.",
+        "Under Stacks, select Compare (JS vs Rust).",
+        "Describe the intended result and submit when ready."
+      ],
+      "effect": "Adds the compare instruction pack; generated output needs verification.",
+      "permission": "Selection is local. Submission uses the existing service; the label does not connect a named external product.",
+      "aliases": [
+        "compare",
+        "Compare (JS vs Rust)",
+        "Stacks"
+      ],
+      "sourceEvidence": "ios/Sources/VoiceRecorder.swift",
+      "runtimeVerified": false
+    },
+    {
+      "id": "skill.tests",
+      "title": "Test Engineering (COCO)",
+      "screen": "Build / Skills / Quality",
+      "summary": "Requirements → tests → automation → triage. Instruction pack for generated output.",
+      "steps": [
+        "Open the wand skill menu.",
+        "Under Quality, select Test Engineering (COCO).",
+        "Describe the intended result and submit when ready."
+      ],
+      "effect": "Adds the tests instruction pack; generated output needs verification.",
+      "permission": "Selection is local. Submission uses the existing service; the label does not connect a named external product.",
+      "aliases": [
+        "tests",
+        "Test Engineering (COCO)",
+        "Quality"
+      ],
+      "sourceEvidence": "ios/Sources/VoiceRecorder.swift",
+      "runtimeVerified": false
+    },
+    {
+      "id": "skill.ml",
+      "title": "ML Lifecycle (Qualisense)",
+      "screen": "Build / Skills / Quality",
+      "summary": "Build, validate, monitor a model. Instruction pack for generated output.",
+      "steps": [
+        "Open the wand skill menu.",
+        "Under Quality, select ML Lifecycle (Qualisense).",
+        "Describe the intended result and submit when ready."
+      ],
+      "effect": "Adds the ml instruction pack; generated output needs verification.",
+      "permission": "Selection is local. Submission uses the existing service; the label does not connect a named external product.",
+      "aliases": [
+        "ml",
+        "ML Lifecycle (Qualisense)",
+        "Quality"
+      ],
+      "sourceEvidence": "ios/Sources/VoiceRecorder.swift",
+      "runtimeVerified": false
+    },
+    {
+      "id": "skill.rag",
+      "title": "Knowledge (Qualibuddy)",
+      "screen": "Build / Skills / Quality",
+      "summary": "Grounded assistant over your documents. Instruction pack for generated output.",
+      "steps": [
+        "Open the wand skill menu.",
+        "Under Quality, select Knowledge (Qualibuddy).",
+        "Describe the intended result and submit when ready."
+      ],
+      "effect": "Adds the rag instruction pack; generated output needs verification.",
+      "permission": "Selection is local. Submission uses the existing service; the label does not connect a named external product.",
+      "aliases": [
+        "rag",
+        "Knowledge (Qualibuddy)",
+        "Quality"
+      ],
+      "sourceEvidence": "ios/Sources/VoiceRecorder.swift",
+      "runtimeVerified": false
+    }
+  ],
+  "tools": [
+    {
+      "id": "playwright",
+      "title": "Playwright",
+      "purpose": "Browser journey and cross-browser regression testing.",
+      "platforms": [
+        "Chrome",
+        "Web",
+        "Desktop"
+      ],
+      "categoryIDs": [
+        9,
+        10,
+        11,
+        12,
+        13,
+        18
+      ],
+      "url": "https://playwright.dev/docs/intro",
+      "cost": "Free/open-source engine; verify its licence. Execution, cloud compute and hardware costs are separate.",
+      "status": "Official reference; not connected"
+    },
+    {
+      "id": "lighthouse",
+      "title": "Lighthouse",
+      "purpose": "Chrome web performance and accessibility audits.",
+      "platforms": [
+        "Chrome",
+        "Web"
+      ],
+      "categoryIDs": [
+        14,
+        26,
+        33
+      ],
+      "url": "https://developer.chrome.com/docs/lighthouse/overview/",
+      "cost": "Free/open-source engine; verify its licence. Execution, cloud compute and hardware costs are separate.",
+      "status": "Official reference; not connected"
+    },
+    {
+      "id": "axe-core",
+      "title": "axe-core",
+      "purpose": "Automated web accessibility rules; manual testing remains necessary.",
+      "platforms": [
+        "Chrome",
+        "Web"
+      ],
+      "categoryIDs": [
+        14,
+        15
+      ],
+      "url": "https://github.com/dequelabs/axe-core",
+      "cost": "Free/open-source engine; verify its licence. Execution, cloud compute and hardware costs are separate.",
+      "status": "Official reference; not connected"
+    },
+    {
+      "id": "web-platform-tests",
+      "title": "web-platform-tests",
+      "purpose": "Browser standards and interoperability suite.",
+      "platforms": [
+        "Chrome",
+        "Web"
+      ],
+      "categoryIDs": [
+        12
+      ],
+      "url": "https://web-platform-tests.org/",
+      "cost": "Free/open-source engine; verify its licence. Execution, cloud compute and hardware costs are separate.",
+      "status": "Official reference; not connected"
+    },
+    {
+      "id": "android-testing",
+      "title": "Android testing",
+      "purpose": "Official local and instrumented Android test guidance.",
+      "platforms": [
+        "Android"
+      ],
+      "categoryIDs": [
+        2,
+        9,
+        13,
+        19,
+        20,
+        22,
+        23,
+        24
+      ],
+      "url": "https://developer.android.com/training/testing",
+      "cost": "Platform tooling; device access, execution capacity and any cloud service are separate.",
+      "status": "Official reference; not connected"
+    },
+    {
+      "id": "perfetto",
+      "title": "Perfetto",
+      "purpose": "Android and Chrome performance/resource tracing.",
+      "platforms": [
+        "Android",
+        "Chrome"
+      ],
+      "categoryIDs": [
+        25,
+        26,
+        27,
+        33,
+        70
+      ],
+      "url": "https://perfetto.dev/docs/",
+      "cost": "Free/open-source engine; verify its licence. Execution, cloud compute and hardware costs are separate.",
+      "status": "Official reference; not connected"
+    },
+    {
+      "id": "android-cts",
+      "title": "Android CTS",
+      "purpose": "Compatibility suite for applicable Android device/platform work.",
+      "platforms": [
+        "Android"
+      ],
+      "categoryIDs": [
+        12,
+        76
+      ],
+      "url": "https://source.android.com/docs/compatibility/cts",
+      "cost": "Open-source suite; compatible device/lab setup and compute are separate.",
+      "status": "Official reference; not connected"
+    },
+    {
+      "id": "appium",
+      "title": "Appium",
+      "purpose": "UI automation through separately supported platform drivers.",
+      "platforms": [
+        "Android",
+        "Apple",
+        "Web"
+      ],
+      "categoryIDs": [
+        9,
+        13,
+        19,
+        20,
+        23,
+        76
+      ],
+      "url": "https://appium.io/docs/en/latest/",
+      "cost": "Free/open-source engine; verify its licence. Execution, cloud compute and hardware costs are separate.",
+      "status": "Official reference; not connected"
+    },
+    {
+      "id": "xctest",
+      "title": "XCTest",
+      "purpose": "Apple unit, integration and UI testing framework.",
+      "platforms": [
+        "Apple",
+        "iOS",
+        "macOS"
+      ],
+      "categoryIDs": [
+        2,
+        7,
+        9,
+        10,
+        19,
+        20,
+        22,
+        23,
+        24
+      ],
+      "url": "https://developer.apple.com/documentation/xctest",
+      "cost": "Included with Xcode; compatible Mac/device hardware, signing and execution capacity are separate.",
+      "status": "Official reference; not connected"
+    },
+    {
+      "id": "swift-testing",
+      "title": "Swift Testing",
+      "purpose": "Swift test expectations and structured cases.",
+      "platforms": [
+        "Apple",
+        "iOS",
+        "macOS"
+      ],
+      "categoryIDs": [
+        2,
+        3,
+        7,
+        10
+      ],
+      "url": "https://developer.apple.com/documentation/testing",
+      "cost": "Open-source framework/Xcode tooling; Apple execution hardware and cloud charges are separate.",
+      "status": "Official reference; not connected"
+    },
+    {
+      "id": "xcode-diagnostics",
+      "title": "Xcode diagnostics",
+      "purpose": "Official Apple debugging, profiling and development documentation.",
+      "platforms": [
+        "Apple",
+        "iOS",
+        "macOS"
+      ],
+      "categoryIDs": [
+        25,
+        26,
+        27,
+        33
+      ],
+      "url": "https://developer.apple.com/documentation/xcode",
+      "cost": "Xcode tooling; compatible hardware, execution capacity and cloud charges are separate.",
+      "status": "Official reference; not connected"
+    },
+    {
+      "id": "visionos",
+      "title": "visionOS development and testing",
+      "purpose": "Apple spatial development, simulation and device evaluation guidance.",
+      "platforms": [
+        "Apple",
+        "visionOS",
+        "XR"
+      ],
+      "categoryIDs": [
+        13,
+        69,
+        70,
+        71,
+        72,
+        73
+      ],
+      "url": "https://developer.apple.com/visionos/get-started/",
+      "cost": "Public documentation; compatible Mac, simulator, headset and distribution requirements are separate.",
+      "status": "Official reference; not connected"
+    },
+    {
+      "id": "semgrep",
+      "title": "Semgrep",
+      "purpose": "Scoped static source analysis.",
+      "platforms": [
+        "Web",
+        "Android",
+        "Apple",
+        "Backend"
+      ],
+      "categoryIDs": [
+        6,
+        40
+      ],
+      "url": "https://github.com/semgrep/semgrep",
+      "cost": "Engine/rule licences differ; hosted analysis and commercial rules are separate.",
+      "status": "Official reference; not connected"
+    },
+    {
+      "id": "osv-scanner",
+      "title": "OSV-Scanner",
+      "purpose": "Dependency vulnerability checks for exact project inputs.",
+      "platforms": [
+        "Web",
+        "Android",
+        "Apple",
+        "Backend"
+      ],
+      "categoryIDs": [
+        41,
+        52
+      ],
+      "url": "https://google.github.io/osv-scanner/",
+      "cost": "Free/open-source engine; verify its licence. Execution, cloud compute and hardware costs are separate.",
+      "status": "Official reference; not connected"
+    },
+    {
+      "id": "zap",
+      "title": "ZAP",
+      "purpose": "Passive and explicitly scoped active web security testing.",
+      "platforms": [
+        "Chrome",
+        "Web",
+        "API"
+      ],
+      "categoryIDs": [
+        43,
+        45,
+        50
+      ],
+      "url": "https://www.zaproxy.org/",
+      "cost": "Free/open-source engine; verify its licence. Execution, cloud compute and hardware costs are separate.",
+      "status": "Official reference; not connected"
+    },
+    {
+      "id": "burp-community",
+      "title": "Burp Suite Community Edition",
+      "purpose": "Manual proxy-assisted web/API testing on authorised fixtures.",
+      "platforms": [
+        "Chrome",
+        "Web",
+        "API"
+      ],
+      "categoryIDs": [
+        45,
+        50,
+        51
+      ],
+      "url": "https://portswigger.net/burp/communitydownload",
+      "cost": "Community Edition is free; Professional automation and commercial features need separate entitlements.",
+      "status": "Official reference; not connected"
+    },
+    {
+      "id": "ghidra",
+      "title": "Ghidra",
+      "purpose": "Static native binary analysis and decompilation.",
+      "platforms": [
+        "Apple",
+        "Android",
+        "Native"
+      ],
+      "categoryIDs": [
+        47,
+        78
+      ],
+      "url": "https://github.com/NationalSecurityAgency/ghidra",
+      "cost": "Free/open-source engine; verify its licence. Execution, cloud compute and hardware costs are separate.",
+      "status": "Official reference; not connected"
+    },
+    {
+      "id": "frida",
+      "title": "Frida",
+      "purpose": "Dynamic instrumentation for supported owned app runtimes.",
+      "platforms": [
+        "Apple",
+        "Android",
+        "Native"
+      ],
+      "categoryIDs": [
+        48
+      ],
+      "url": "https://frida.re/docs/home/",
+      "cost": "Open-source toolkit; supported runtime/device setup is separate. No security-setting change is implied.",
+      "status": "Official reference; not connected"
+    },
+    {
+      "id": "jadx",
+      "title": "JADX",
+      "purpose": "Static Android package and DEX inspection.",
+      "platforms": [
+        "Android"
+      ],
+      "categoryIDs": [
+        47
+      ],
+      "url": "https://github.com/skylot/jadx",
+      "cost": "Free/open-source engine; verify its licence. Execution, cloud compute and hardware costs are separate.",
+      "status": "Official reference; not connected"
+    },
+    {
+      "id": "rea",
+      "title": "REA",
+      "purpose": "Evidence-led artifact, binary, package and JavaScript analysis workflows.",
+      "platforms": [
+        "Apple",
+        "Android",
+        "Web",
+        "Native"
+      ],
+      "categoryIDs": [
+        47,
+        54,
+        78
+      ],
+      "url": "https://github.com/morluto/rea",
+      "cost": "Framework, engines and optional model/provider calls have separate setup, licences and allowances.",
+      "status": "Official reference; not connected"
+    },
+    {
+      "id": "arcore",
+      "title": "ARCore recording and playback",
+      "purpose": "Repeatable Android spatial scene inputs.",
+      "platforms": [
+        "Android",
+        "XR"
+      ],
+      "categoryIDs": [
+        68,
+        71,
+        73
+      ],
+      "url": "https://developers.google.com/ar/develop/recording-and-playback",
+      "cost": "Public SDK documentation; compatible devices, approved recordings and execution capacity are separate.",
+      "status": "Official reference; not connected"
+    },
+    {
+      "id": "android-xr",
+      "title": "Android XR",
+      "purpose": "Official spatial app and input guidance.",
+      "platforms": [
+        "Android",
+        "XR"
+      ],
+      "categoryIDs": [
+        69,
+        70,
+        71,
+        72
+      ],
+      "url": "https://developer.android.com/develop/xr",
+      "cost": "Public documentation; compatible simulator/headset and hardware access are separate.",
+      "status": "Official reference; not connected"
+    },
+    {
+      "id": "openxr-cts",
+      "title": "OpenXR Conformance Test Suite",
+      "purpose": "Supported runtime/API conformance checks.",
+      "platforms": [
+        "XR"
+      ],
+      "categoryIDs": [
+        72
+      ],
+      "url": "https://github.com/KhronosGroup/OpenXR-CTS",
+      "cost": "Open-source suite; runtime/hardware setup and formal conformance requirements are separate.",
+      "status": "Official reference; not connected"
+    },
+    {
+      "id": "webxr-emulator",
+      "title": "Immersive Web Emulator",
+      "purpose": "Simulated WebXR inputs and environments in a supported browser.",
+      "platforms": [
+        "Chrome",
+        "Web",
+        "XR"
+      ],
+      "categoryIDs": [
+        69,
+        73
+      ],
+      "url": "https://github.com/meta-quest/immersive-web-emulator",
+      "cost": "Public open-source project; browser setup is separate. Simulation does not establish headset behaviour.",
+      "status": "Official reference; not connected"
+    },
+    {
+      "id": "inspect",
+      "title": "Inspect AI",
+      "purpose": "Evaluation framework for answers, agents, tools and multimodal tasks.",
+      "platforms": [
+        "AI",
+        "Research",
+        "Backend"
+      ],
+      "categoryIDs": [
+        55,
+        56,
+        59,
+        60,
+        63
+      ],
+      "url": "https://inspect.aisi.org.uk/",
+      "cost": "Open-source framework; selected-model inference, execution and dataset licences are separate.",
+      "status": "Official reference; not connected"
+    },
+    {
+      "id": "tfdv",
+      "title": "TensorFlow Data Validation",
+      "purpose": "Dataset quality, drift and training/serving skew checks.",
+      "platforms": [
+        "Data",
+        "AI",
+        "Research"
+      ],
+      "categoryIDs": [
+        36,
+        61
+      ],
+      "url": "https://www.tensorflow.org/tfx/guide/tfdv",
+      "cost": "Free/open-source engine; verify its licence. Execution, cloud compute and hardware costs are separate.",
+      "status": "Official reference; not connected"
+    },
+    {
+      "id": "scipy",
+      "title": "SciPy statistics",
+      "purpose": "Statistics for documented experiments and reproducible analysis.",
+      "platforms": [
+        "Research",
+        "Data"
+      ],
+      "categoryIDs": [
+        66,
+        67
+      ],
+      "url": "https://docs.scipy.org/doc/scipy/reference/stats.html",
+      "cost": "Free/open-source engine; verify its licence. Execution, cloud compute and hardware costs are separate.",
+      "status": "Official reference; not connected"
+    },
+    {
+      "id": "psychopy",
+      "title": "PsychoPy",
+      "purpose": "Behavioural/HCI experiments and controlled task presentation.",
+      "platforms": [
+        "Research",
+        "Desktop"
+      ],
+      "categoryIDs": [
+        65
+      ],
+      "url": "https://psychopy.org/",
+      "cost": "Local open-source capability and hosted study services have separate terms; calibration and lab hardware are separate.",
+      "status": "Official reference; not connected"
+    },
+    {
+      "id": "cvat",
+      "title": "CVAT",
+      "purpose": "Annotation workflows and dataset-quality review.",
+      "platforms": [
+        "Research",
+        "Data",
+        "AI"
+      ],
+      "categoryIDs": [
+        67
+      ],
+      "url": "https://www.cvat.ai/",
+      "cost": "Community capabilities depend on version/licence; hosted and enterprise features may require payment.",
+      "status": "Official reference; not connected"
+    },
+    {
+      "id": "qai-qualisense",
+      "title": "Quality AI Qualisense",
+      "purpose": "Public accelerator reference for ML lifecycle capabilities.",
+      "platforms": [
+        "AI",
+        "Data",
+        "Research"
+      ],
+      "categoryIDs": [
+        57,
+        61,
+        62
+      ],
+      "url": "https://www.quality-ai.com/accelerators/qualisense",
+      "cost": "Commercial/employer capability; verify approved existing entitlement. No personal licence or integration is assumed.",
+      "status": "Official reference; not connected"
+    },
+    {
+      "id": "qai-qualibuddy",
+      "title": "Quality AI Qualibuddy",
+      "purpose": "Public accelerator reference for knowledge-assistant capabilities.",
+      "platforms": [
+        "AI",
+        "Research"
+      ],
+      "categoryIDs": [
+        55,
+        56
+      ],
+      "url": "https://www.quality-ai.com/accelerators/qualibuddy",
+      "cost": "Commercial/employer capability; verify approved existing entitlement. No document transfer or integration is assumed.",
+      "status": "Official reference; not connected"
+    },
+    {
+      "id": "qai-tdm",
+      "title": "Quality AI TDM Self-Service",
+      "purpose": "Official portal reference for the listed test-data-management capability.",
+      "platforms": [
+        "Data",
+        "Research"
+      ],
+      "categoryIDs": [
+        39
+      ],
+      "url": "https://tools.quality-ai.com/",
+      "cost": "Portal listing only; employer-approved access, licence and execution costs are unverified.",
+      "status": "Official reference; not connected"
+    },
+    {
+      "id": "qai-qualicollect",
+      "title": "Quality AI QualiCollect",
+      "purpose": "Official portal reference; assess the listed product's documented scope before use.",
+      "platforms": [
+        "Data",
+        "Research"
+      ],
+      "categoryIDs": [
+        67
+      ],
+      "url": "https://tools.quality-ai.com/",
+      "cost": "Portal listing only; employer-approved access, licence and execution costs are unverified.",
+      "status": "Official reference; not connected"
+    },
+    {
+      "id": "qai-qtap",
+      "title": "Quality AI QTAP",
+      "purpose": "Official portal reference; assess the listed product's documented scope before use.",
+      "platforms": [
+        "Testing"
+      ],
+      "categoryIDs": [
+        82
+      ],
+      "url": "https://tools.quality-ai.com/",
+      "cost": "Portal listing only; employer-approved access, licence and execution costs are unverified.",
+      "status": "Official reference; not connected"
+    }
+  ],
+  "testingCategories": [
+    {
+      "id": 1,
+      "title": "Requirements and acceptance examples",
+      "family": "Core engineering and automation"
+    },
+    {
+      "id": 2,
+      "title": "Unit and component correctness",
+      "family": "Core engineering and automation"
+    },
+    {
+      "id": 3,
+      "title": "Property-based boundary testing",
+      "family": "Core engineering and automation"
+    },
+    {
+      "id": 4,
+      "title": "Mutation testing",
+      "family": "Core engineering and automation"
+    },
+    {
+      "id": 5,
+      "title": "Coverage-guided fuzzing",
+      "family": "Core engineering and automation"
+    },
+    {
+      "id": 6,
+      "title": "Syntax, type and static quality checks",
+      "family": "Core engineering and automation"
+    },
+    {
+      "id": 7,
+      "title": "Integration and service boundaries",
+      "family": "Core engineering and automation"
+    },
+    {
+      "id": 8,
+      "title": "Consumer/provider contract testing",
+      "family": "Core engineering and automation"
+    },
+    {
+      "id": 9,
+      "title": "End-to-end UI journeys",
+      "family": "Core engineering and automation"
+    },
+    {
+      "id": 10,
+      "title": "Regression and feature preservation",
+      "family": "Core engineering and automation"
+    },
+    {
+      "id": 11,
+      "title": "Visual/snapshot regression",
+      "family": "Core engineering and automation"
+    },
+    {
+      "id": 12,
+      "title": "Cross-browser standards and interoperability",
+      "family": "Core engineering and automation"
+    },
+    {
+      "id": 13,
+      "title": "Responsive/adaptive layout",
+      "family": "Human experience and inclusion"
+    },
+    {
+      "id": 14,
+      "title": "Automated accessibility",
+      "family": "Human experience and inclusion"
+    },
+    {
+      "id": 15,
+      "title": "Keyboard, screen reader and assistive interaction",
+      "family": "Human experience and inclusion"
+    },
+    {
+      "id": 16,
+      "title": "Localisation and internationalisation",
+      "family": "Human experience and inclusion"
+    },
+    {
+      "id": 17,
+      "title": "Discoverability, usability and task completion",
+      "family": "Human experience and inclusion"
+    },
+    {
+      "id": 18,
+      "title": "User-input robustness",
+      "family": "Human experience and inclusion"
+    },
+    {
+      "id": 19,
+      "title": "Install, update, migration and rollback",
+      "family": "Native/mobile lifecycle"
+    },
+    {
+      "id": 20,
+      "title": "Foreground/background and interruptions",
+      "family": "Native/mobile lifecycle"
+    },
+    {
+      "id": 21,
+      "title": "Offline, slow and unreliable networks",
+      "family": "Native/mobile lifecycle"
+    },
+    {
+      "id": 22,
+      "title": "Permissions, privacy and retention",
+      "family": "Native/mobile lifecycle"
+    },
+    {
+      "id": 23,
+      "title": "Deep links, app links, intents and sharing",
+      "family": "Native/mobile lifecycle"
+    },
+    {
+      "id": 24,
+      "title": "Notifications, background work and scheduling",
+      "family": "Native/mobile lifecycle"
+    },
+    {
+      "id": 25,
+      "title": "Energy, thermal and battery behaviour",
+      "family": "Native/mobile lifecycle"
+    },
+    {
+      "id": 26,
+      "title": "Startup, rendering and interaction latency",
+      "family": "Performance, reliability and operations"
+    },
+    {
+      "id": 27,
+      "title": "CPU, allocation, memory and leak testing",
+      "family": "Performance, reliability and operations"
+    },
+    {
+      "id": 28,
+      "title": "Load and throughput",
+      "family": "Performance, reliability and operations"
+    },
+    {
+      "id": 29,
+      "title": "Stress and spike",
+      "family": "Performance, reliability and operations"
+    },
+    {
+      "id": 30,
+      "title": "Soak/endurance and capacity",
+      "family": "Performance, reliability and operations"
+    },
+    {
+      "id": 31,
+      "title": "Resilience and fault injection",
+      "family": "Performance, reliability and operations"
+    },
+    {
+      "id": 32,
+      "title": "Backup, restore and disaster recovery",
+      "family": "Performance, reliability and operations"
+    },
+    {
+      "id": 33,
+      "title": "Observability, SLO and analytics validation",
+      "family": "Performance, reliability and operations"
+    },
+    {
+      "id": 34,
+      "title": "API functionality and schema conformance",
+      "family": "APIs, protocols and data"
+    },
+    {
+      "id": 35,
+      "title": "Streaming, WebSocket and message protocols",
+      "family": "APIs, protocols and data"
+    },
+    {
+      "id": 36,
+      "title": "ETL/pipeline and data quality",
+      "family": "APIs, protocols and data"
+    },
+    {
+      "id": 37,
+      "title": "Database integrity and transaction behaviour",
+      "family": "APIs, protocols and data"
+    },
+    {
+      "id": 38,
+      "title": "Migration and reconciliation",
+      "family": "APIs, protocols and data"
+    },
+    {
+      "id": 39,
+      "title": "Test data management and synthetic-data validity",
+      "family": "APIs, protocols and data"
+    },
+    {
+      "id": 40,
+      "title": "Static application security (SAST)",
+      "family": "Security, penetration testing and reverse engineering"
+    },
+    {
+      "id": 41,
+      "title": "Software composition/vulnerability analysis",
+      "family": "Security, penetration testing and reverse engineering"
+    },
+    {
+      "id": 42,
+      "title": "Secret detection",
+      "family": "Security, penetration testing and reverse engineering"
+    },
+    {
+      "id": 43,
+      "title": "Dynamic web application scanning (DAST)",
+      "family": "Security, penetration testing and reverse engineering"
+    },
+    {
+      "id": 44,
+      "title": "Interactive application security testing (IAST)",
+      "family": "Security, penetration testing and reverse engineering"
+    },
+    {
+      "id": 45,
+      "title": "Manual web/API and business-logic penetration testing",
+      "family": "Security, penetration testing and reverse engineering"
+    },
+    {
+      "id": 46,
+      "title": "Network discovery and service exposure",
+      "family": "Security, penetration testing and reverse engineering"
+    },
+    {
+      "id": 47,
+      "title": "Mobile package/static reverse engineering",
+      "family": "Security, penetration testing and reverse engineering"
+    },
+    {
+      "id": 48,
+      "title": "Mobile dynamic instrumentation",
+      "family": "Security, penetration testing and reverse engineering"
+    },
+    {
+      "id": 49,
+      "title": "Cloud, container and IaC misconfiguration",
+      "family": "Security, penetration testing and reverse engineering"
+    },
+    {
+      "id": 50,
+      "title": "Authentication, authorisation and tenant isolation",
+      "family": "Security, penetration testing and reverse engineering"
+    },
+    {
+      "id": 51,
+      "title": "Transport, cryptography and storage security",
+      "family": "Security, penetration testing and reverse engineering"
+    },
+    {
+      "id": 52,
+      "title": "Supply-chain, SBOM and build provenance",
+      "family": "Security, penetration testing and reverse engineering"
+    },
+    {
+      "id": 53,
+      "title": "Red/purple team and security-control effectiveness",
+      "family": "Security, penetration testing and reverse engineering"
+    },
+    {
+      "id": 54,
+      "title": "Packet/traffic analysis and incident evidence",
+      "family": "Security, penetration testing and reverse engineering"
+    },
+    {
+      "id": 55,
+      "title": "AI accuracy, hallucination and grounding",
+      "family": "AI, agents, ML and multimodal systems"
+    },
+    {
+      "id": 56,
+      "title": "RAG retrieval and knowledge permissions",
+      "family": "AI, agents, ML and multimodal systems"
+    },
+    {
+      "id": 57,
+      "title": "Bias, fairness and robustness",
+      "family": "AI, agents, ML and multimodal systems"
+    },
+    {
+      "id": 58,
+      "title": "Prompt injection, jailbreak and AI security",
+      "family": "AI, agents, ML and multimodal systems"
+    },
+    {
+      "id": 59,
+      "title": "Agent, MCP and consequential-action behaviour",
+      "family": "AI, agents, ML and multimodal systems"
+    },
+    {
+      "id": 60,
+      "title": "Judge reliability and evaluation validity",
+      "family": "AI, agents, ML and multimodal systems"
+    },
+    {
+      "id": 61,
+      "title": "ML data drift and training/serving skew",
+      "family": "AI, agents, ML and multimodal systems"
+    },
+    {
+      "id": 62,
+      "title": "Model validation, retraining and version regression",
+      "family": "AI, agents, ML and multimodal systems"
+    },
+    {
+      "id": 63,
+      "title": "Voice/vision and multimodal interaction",
+      "family": "AI, agents, ML and multimodal systems"
+    },
+    {
+      "id": 64,
+      "title": "Speech recognition, intent and EMEA language quality",
+      "family": "AI, agents, ML and multimodal systems"
+    },
+    {
+      "id": 65,
+      "title": "HCI, behavioural and usability experiments",
+      "family": "Research and experimental quality"
+    },
+    {
+      "id": 66,
+      "title": "A/B experiments and statistical validity",
+      "family": "Research and experimental quality"
+    },
+    {
+      "id": 67,
+      "title": "Dataset/annotation quality and reproducibility",
+      "family": "Research and experimental quality"
+    },
+    {
+      "id": 68,
+      "title": "Tracking, anchors and spatial understanding",
+      "family": "AR, VR, MR and spatial computing"
+    },
+    {
+      "id": 69,
+      "title": "Gaze, hand, controller and alternative inputs",
+      "family": "AR, VR, MR and spatial computing"
+    },
+    {
+      "id": 70,
+      "title": "XR frame time, latency and comfort",
+      "family": "AR, VR, MR and spatial computing"
+    },
+    {
+      "id": 71,
+      "title": "Spatial permissions, privacy and boundaries",
+      "family": "AR, VR, MR and spatial computing"
+    },
+    {
+      "id": 72,
+      "title": "XR runtime/API conformance and interoperability",
+      "family": "AR, VR, MR and spatial computing"
+    },
+    {
+      "id": 73,
+      "title": "Spatial replay, simulation and digital twins",
+      "family": "AR, VR, MR and spatial computing"
+    },
+    {
+      "id": 74,
+      "title": "Audio/video, captions, synchronisation and streaming",
+      "family": "Media, real-world devices and physical engineering"
+    },
+    {
+      "id": 75,
+      "title": "Real-device, crowd, field and network/carrier testing",
+      "family": "Media, real-world devices and physical engineering"
+    },
+    {
+      "id": 76,
+      "title": "TV, wearable, automotive and device compatibility",
+      "family": "Media, real-world devices and physical engineering"
+    },
+    {
+      "id": 77,
+      "title": "Connectivity and peripheral protocols",
+      "family": "Media, real-world devices and physical engineering"
+    },
+    {
+      "id": 78,
+      "title": "Firmware, robotics and hardware-in-loop",
+      "family": "Media, real-world devices and physical engineering"
+    },
+    {
+      "id": 79,
+      "title": "RF, sensor and gaze calibration",
+      "family": "Media, real-world devices and physical engineering"
+    },
+    {
+      "id": 80,
+      "title": "Silicon/RTL and low-level verification",
+      "family": "Media, real-world devices and physical engineering"
+    },
+    {
+      "id": 81,
+      "title": "Independent V&V, traceability and compliance evidence",
+      "family": "Assurance and release evidence"
+    },
+    {
+      "id": 82,
+      "title": "Model-based/risk-based coverage and test selection",
+      "family": "Assurance and release evidence"
+    },
+    {
+      "id": 83,
+      "title": "CI, reproducible packages and release readiness",
+      "family": "Assurance and release evidence"
+    },
+    {
+      "id": 84,
+      "title": "Argus app knowledge and action coverage",
+      "family": "Assurance and release evidence"
+    }
+  ],
+  "hosts": [
+    {
+      "id": "petrable",
+      "title": "Petrable",
+      "purpose": "Prompt-to-app building, synthetic demo rehearsal and bounded web inspection.",
+      "stage": "Existing release 1.2(3) retained. This guide is a source candidate; app-owned Argus execution, Android packaging and XR runtime integration are not established.",
+      "asOf": "2026-10-21"
+    },
+    {
+      "id": "kaf-store",
+      "title": "KAF Store",
+      "purpose": "Private app catalogue and owner-facing Argus knowledge, advice, research and maintenance evidence.",
+      "stage": "Dated bounded advice and one constrained source-change recipe have acceptance evidence. General arbitrary-app execution, universal installation and cross-device conversation sync remain unproven.",
+      "asOf": "2026-10-21"
+    },
+    {
+      "id": "relo-crm",
+      "title": "Relo CRM",
+      "purpose": "Relationship-management host with its own records, permissions and proposed Argus context adapter.",
+      "stage": "Scoped Argus source and synthetic checks are documented. Actual cloud connection, rendered acceptance and current runtime integration remain unverified; CRM records stay within their authorised host.",
+      "asOf": "2026-10-21"
+    }
+  ]
+}
