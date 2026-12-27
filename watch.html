@@ -9,22 +9,27 @@
 h2{font-size:clamp(26px,3vw,42px);letter-spacing:-.055em;margin:0 0 .65em}section{margin-top:48px;padding:30px 0;border-top:1px solid #12161c45}.gallery{display:grid;grid-template-columns:minmax(0,1fr) minmax(140px,29%);gap:clamp(10px,2vw,28px);margin-bottom:36px}.gallery a{display:block;text-decoration:none}.gallery img{display:block;width:100%;height:auto;border-radius:12px;margin-bottom:8px;box-shadow:0 2px 9px #12417724}.gallery small{font-size:15px}section p{max-width:72ch}nav{gap:clamp(14px,2.2vw,32px)}
 @media(max-width:660px){.gallery{grid-template-columns:1fr}.gallery a:nth-child(2){width:70%;margin:0 auto}nav a,footer a{font-size:14px}footer a:first-child{width:100%;text-align:center}}
 </style>
-<main><header><h1>Petrable</h1><nav><a id="short" href="watch.html">20s trailer</a><a id="tour" href="watch.html?tour">60s tour</a><a href="#screenshots">Screenshots</a></nav></header>
-<video controls playsinline preload="metadata" poster="cover.png?v=15" aria-label="Petrable product demonstration" src="petrable-short.mp4?v=15"></video>
-<footer><a href="./">Build your site ↗</a><a id="download" href="petrable-short.mp4?v=15" download>Download film</a><a href="https://github.com/kafworlddigital/petrable-open">Source on GitHub</a></footer>
-<p>Type a brief for Golden Hour, a bakery in Brighton. Watch the page take shape, preview it on a phone and download the HTML. The full tour also replays a saved £19 price edit in the Side B shop. Recorded in Petrable with edited timing and cursor movement. Music only.</p>
+<main><header><h1>Petrable</h1><nav><a id="short" href="watch.html?v=16ai">20s trailer</a><a id="tour" href="watch.html?tour&amp;v=16ai">60s tour</a><a href="#screenshots">Screenshots</a></nav></header>
+<video controls playsinline preload="metadata" poster="cover.png?v=16ai" aria-label="Petrable product demonstration" src="petrable-short.mp4?v=16ai"></video>
+<footer><a href="./ai/">Build with AI ↗</a><a id="download" href="petrable-short.mp4?v=16ai" download>Download film</a><a href="https://github.com/kafworlddigital/petrable-open">Source on GitHub</a></footer>
+<p>Watch Browser AI build a page for The Late Fees, then give the band a midnight gig in a library. Both films use the same session. The trailer shortens the waits. The tour shows the model loading, a second prompt, phone preview, code and the downloaded page running offline. Music only.</p>
 <section id="screenshots">
-<h2>Side B Records</h2>
-<div class="gallery"><a href="desktop.png"><img loading="lazy" width="1512" height="956" src="desktop.png" alt="Side B record shop in the desktop builder"><small>Desktop browser</small></a><a href="mobile-side.png"><img loading="lazy" width="390" height="844" src="mobile-side.png" alt="Record player and bag at phone width"><small>Phone width</small></a></div>
-<h2>Golden Hour</h2>
-<p>Try the same prompt in <a href="./">Petrable</a>. “Build a bakery called Golden Hour in Brighton with a menu and a booking button”</p>
-<div class="gallery"><a href="bakery.png"><img loading="lazy" width="1512" height="956" src="bakery.png" alt="Golden Hour bakery in the desktop builder"><small>Desktop browser</small></a><a href="mobile.png"><img loading="lazy" width="390" height="844" src="mobile.png" alt="Golden Hour bakery at phone width"><small>Phone width</small></a></div>
-<p>Captured in the browser at two viewport sizes. Instant build uses built-in page designs and sample text. The booking button prepares a draft. You can edit the source or <a href="https://github.com/kafworlddigital/petrable-open#run-local-ai">run a local AI model</a> for custom code.</p>
+<h2>Start with your own idea</h2>
+<p><a href="./ai/">Open Browser AI</a> and type below the sample shop. The first build loads about 247 MB. The model runs on your device. Timing and results vary.</p>
+<div class="gallery"><a href="desktop.png?v=16ai"><img loading="lazy" width="1600" height="900" src="desktop.png?v=16ai" alt="A new brief typed below the Side B Records sample shop"><small>The first prompt</small></a><a href="mobile-side.png?v=16ai"><img loading="lazy" width="390" height="844" src="mobile-side.png?v=16ai" alt="Side B Records and the input box at phone width"><small>Opening screen · phone width</small></a></div>
+<h2>Meet The Late Fees</h2>
+<p>“Build a website for a jazz band called The Late Fees with a booking button.”</p>
+<div class="gallery"><a href="ai-draft.png?v=16ai"><img loading="lazy" width="1600" height="900" src="ai-draft.png?v=16ai" alt="The Late Fees in orange with a Book now button"><small>First AI draft</small></a><a href="mobile-draft.png?v=16ai"><img loading="lazy" width="390" height="844" src="mobile-draft.png?v=16ai" alt="The first AI draft for The Late Fees at phone width"><small>First draft · phone width</small></a></div>
+<h2>Jazz Night in the Library</h2>
+<p>“Rewrite it for a midnight gig in a library. Make it blue.”</p>
+<div class="gallery"><a href="ai-edit.png?v=16ai"><img loading="lazy" width="1600" height="900" src="ai-edit.png?v=16ai" alt="A blue record sleeve beside the new headline and introduction"><small>After the second prompt</small></a><a href="mobile.png?v=16ai"><img loading="lazy" width="390" height="844" src="mobile.png?v=16ai" alt="Jazz Night in the Library at phone width"><small>Rewrite · phone width</small></a></div>
+<p>We captured the same builder at two browser widths. The small model chose the layout and wrote the copy. Petrable supplied the components. Check the details before sharing your site. In this take the model left out the start time. The booking button prepares a draft message.</p>
+<p><a href="generating.png?v=16ai">Model running</a> · <a href="responsive.png?v=16ai">Phone preview on desktop</a> · <a href="export.png?v=16ai">Downloaded page</a> · <a href="./ai/">Build your own ↗</a></p>
 </section>
 </main>
 <script>
 const tour = new URLSearchParams(location.search).has('tour');
 document.getElementById(tour?'tour':'short').setAttribute('aria-current','page');
-if (tour) document.querySelector('video').src=document.getElementById('download').href='petrable-tour.mp4?v=15';
+if (tour) document.querySelector('video').src=document.getElementById('download').href='petrable-tour.mp4?v=16ai';
 </script>
 </html>
