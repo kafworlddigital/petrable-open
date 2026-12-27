@@ -198,10 +198,11 @@ const Instant = (() => {
   const esc = x => String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
   const label = x => x.trim().replace(/^[“"‘']|[”"’.']$/g,'').trim();
   const cap = x => x.charAt(0).toUpperCase()+x.slice(1);
-  const colours = {navy:'#273797',blue:'#2456ef',ocean:'#1167ae',sky:'#7bceff',pink:'#f29cc5',coral:'#ff7767',purple:'#9259dc',lavender:'#bca8f9',violet:'#794bdd',teal:'#008784',turquoise:'#3bd8c7',mint:'#80efbd',sage:'#98ac7d',green:'#228253',lime:'#c9ed5b',red:'#d73324',burgundy:'#8c223e',maroon:'#822322',yellow:'#ffdd4c',gold:'#f3b442',orange:'#ff832e',brown:'#864323',cream:'#fff2cf',white:'#ffffff',black:'#141417',grey:'#767676',gray:'#767676'};
+  const colours = {terracotta:'#b6573c',navy:'#273797',blue:'#2456ef',ocean:'#1167ae',sky:'#7bceff',pink:'#f29cc5',coral:'#ff7767',purple:'#9259dc',lavender:'#bca8f9',violet:'#794bdd',teal:'#008784',turquoise:'#3bd8c7',mint:'#80efbd',sage:'#98ac7d',green:'#228253',lime:'#c9ed5b',red:'#d73324',burgundy:'#8c223e',maroon:'#822322',yellow:'#ffdd4c',gold:'#f3b442',orange:'#ff832e',brown:'#864323',cream:'#fff2cf',white:'#ffffff',black:'#141417',grey:'#767676',gray:'#767676'};
   function colour(text) {
     const hex=text.match(/#[a-f\d]{6}\b/i);
     if (hex) return hex[0];
+    if (/\bforest green\b/i.test(text)) return '#17543c';
     for (const word of text.toLowerCase().split(/[^a-z]+/)) if (Object.hasOwn(colours,word)) return colours[word];
   }
   // pattern, accent, headline, standfirst, section, sample items
@@ -220,7 +221,7 @@ const Instant = (() => {
     general:[/.*/,'#46bfab','Welcome.','Take a closer look.','Explore',['About|A short introduction.','Highlights|Discover what’s happening.','Get involved|Send us your questions or ideas.']]
   };
   function field(text, key) {
-    return label(text.match(new RegExp('\\b(?:'+key+')\\b\\s*(?:(?:is|to|that says|saying|of)\\s+|[:=]\\s*)?(?:["“]([^"”]+)["”]|(.+?)(?=\\s+(?:in|with|and|using|for|based|featuring|selling|offering|that|located|called|named|including|serving|from|speciali[sz]ing)\\b|[,.!;]|$))','i'))?.slice(1).find(Boolean)||'');
+    return label(text.match(new RegExp('\\b(?:'+key+')\\b\\s*(?:(?:is|to|that says|saying|of)\\s+|[:=]\\s*)?(?:["“]([^"”]+)["”]|(.+?)(?=\\s+(?:in|on a|on an|with|and|using|for|based|featuring|selling|offering|that|located|called|named|including|serving|from|speciali[sz]ing)\\b|[,.!;]|$))','i'))?.slice(1).find(Boolean)||'');
   }
   function sectionsOf(text) {
     return [...new Set(Array.from(text.toLowerCase().matchAll(/\b(faqs?|about(?: us)?|gallery|pricing|contact(?: us)?|testimonials|our story|opening hours|services|features|menu|products|team|portfolio|events|newsletter|(?:weekly )?(?:schedule|timetable))\b/g),m=>m[1].replace(/ us$/,'').replace(/^faqs$/,'faq').replace(/^(?:weekly )?(?:schedule|timetable)$/,'schedule')))];
@@ -349,6 +350,7 @@ const Instant = (() => {
     }
     const color=colour(clean(changes.color));
     if (color) s.color=color;
+    if (typeof changes.layout==='string' && Object.hasOwn(layouts,changes.layout)) s.layout=changes.layout;
     if (Array.isArray(changes.items)) {
       const items=changes.items.filter(i=>clean(i?.title)).slice(0,6);
       if (items.length) s.items=items.map((i,n)=>[clean(i.title,68),clean(i.description,160),Number(i.price)||s.items[n]?.[2]||0]);
@@ -395,6 +397,26 @@ ${half}<g transform="translate(400) scale(-1 1)">${half}</g>
     }
   }
   const icon=`<svg aria-hidden="true" viewBox="0 0 400 400"><polygon points="${burst(32,126,200)}" fill="var(--accent)"/><circle cx="200" cy="200" r="69" fill="currentColor"/></svg>`;
+  // AI may select from these surfaces. All CSS stays in the trusted renderer.
+  const layouts = {
+    editorial:'',
+    cards:`
+@media(min-width:721px){
+  #listing{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+  #listing .tops{grid-column:1/-1}
+  #listing .row{align-items:flex-start;flex-direction:column;border-top:6px solid var(--accent);padding:1.3em .25em}
+}
+#listing strong{font-size:clamp(24px,2.9vw,44px)}`,
+    poster:`
+@media(min-width:711px){
+  .hero{grid-template-columns:1fr 1.2fr;gap:4vw}
+  .art{grid-column:1;grid-row:1}
+  .hero>div{grid-column:2}
+}
+.hero{padding-block:4vw}
+h1{letter-spacing:-.065em}
+#listing .row{border-top:2px solid var(--accent)}`
+  };
   const css=`
 *{box-sizing:border-box}
 body{margin:0;padding:0 5vw;background:var(--paper);color:var(--ink);font:16px Arial,sans-serif;overflow-wrap:anywhere}
@@ -529,7 +551,7 @@ $('select').onclick=() => {$('draft').focus();$('draft').select()};
   --type:${type};
   --size:${size.toFixed(2)}vw;
 }
-${css}${s.mono?'body{filter:grayscale(1)}':''}</style>
+${css}${Object.hasOwn(layouts,s.layout)?layouts[s.layout]:''}${s.mono?'body{filter:grayscale(1)}':''}</style>
 </head>
 <body>
 <header><div class="brand">${icon}${esc(s.name)}</div>${action}</header>
@@ -859,6 +881,14 @@ async function status(explain=false) {
   if (explain) {
     writer = !live && await canWrite();
     if (writer) note('Your browser can rewrite the headline and introduction on this device. Build a site, then choose Rewrite with AI.');
+    if (location.protocol === 'https:' && location.pathname === '/petrable-open/') {
+      const link = document.createElement('a');
+      link.href = './ai/';
+      link.textContent = 'Open the generative AI builder ↗';
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      $('feedback').append(' ',link);
+    }
   }
   buttons();
 }

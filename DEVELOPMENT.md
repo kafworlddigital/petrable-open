@@ -1,5 +1,25 @@
 # Building Petrable
 
+## Generative browser edition
+
+From the project root, build the optional site with Node 24 or newer.
+
+```sh
+npm ci --prefix portable/ai --ignore-scripts
+npm run bundle
+npm run build:ai
+```
+
+Serve `dist` with a static HTTP server and visit `/ai/` on localhost. For other hosts use HTTPS. Serve .mjs as JavaScript and .wasm as application/wasm. The build copies the version-locked wllama runtime, compatibility build and notices into the output. The offline builder keeps its original network policy.
+
+The first AI submission fetches the publisher’s immutable LFM2.5-350M Q4_K_M revision from Hugging Face. This file request contains no prompt. The browser verifies the download using the pinned integrity value and tries to store it in Cache Storage. Clearing site data removes the cached model. Hosting the code does not host an inference API. The model uses WebAssembly on the visitor’s device and speed varies significantly. A low-memory browser can fail to load it.
+
+Structured answers select one of three layouts and provide text. The renderer owns HTML, styles and interactions. The optional rewrite changes the introduction and headline. Explicit colour edits and supported controls remain deterministic. A malformed generation gets one shorter AI attempt. If both fail the current page and prompt are kept. Switching to Instant build is a deliberate user choice.
+
+Run `npm test` for the renderer and response checks. With Playwright, Chromium and WebKit available, run `npm run test:ai` after the build. The automated failure and cancellation tests block the actual download. For a live check, submit an unfamiliar brief in a fresh browser. Disconnect after generation, ask for a rewrite, check that the content changed, and open the downloaded HTML offline.
+
+See [model terms](portable/ai/LFM-LICENSE.txt) and [notices](portable/ai/NOTICES.txt).
+
 ## Browser edition
 
 Open `portable/Petrable.html` directly. All the resources for Instant build are inside. The prompt and the resulting HTML stay in the tab. The public HTTPS version adds a link to the tour.

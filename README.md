@@ -2,15 +2,31 @@
 
 **Describe a website. Keep the code.**
 
-[**Build your site ↗**](https://kafworlddigital.github.io/petrable-open/)　·　[**20-second trailer**](https://kafworlddigital.github.io/petrable-open/watch.html)　·　[**One-minute tour**](https://kafworlddigital.github.io/petrable-open/watch.html?tour)　·　[**Screenshots**](#screenshots)
+[**Build with AI ↗**](https://kafworlddigital.github.io/petrable-open/ai/)　·　[**Instant build**](https://kafworlddigital.github.io/petrable-open/)　·　[**20-second trailer**](https://kafworlddigital.github.io/petrable-open/watch.html)　·　[**One-minute tour**](https://kafworlddigital.github.io/petrable-open/watch.html?tour)　·　[**Screenshots**](#screenshots)
 
 [![Petrable showing Side B Records in the live browser builder. The prompt box is at the bottom left.](media/desktop.png)](https://kafworlddigital.github.io/petrable-open/)
 
 **Codex and Claude built Petrable together.** Keith Fleishman directed the project and reviewed the results at [KAF World Digital](https://kafworlddigital.com/).
 
+## Build with AI in your browser
+
+[Open Browser AI](https://kafworlddigital.github.io/petrable-open/ai/), type a brief and send it. No account, installation or API key. Try a second prompt to change the emphasis.
+
+> Build a jazz club called Velvet Echo in Leeds with an evening programme and a reservation button.
+
+> Rewrite the introduction and headline to focus on Sunday saxophone sessions.
+
+[![A real Browser AI session showing two prompts and the generated Velvet Echo site](media/ai-edit.png)](https://kafworlddigital.github.io/petrable-open/ai/)
+
+The first AI build fetches roughly **240–247 MB** of model and runtime files. Wi-Fi is a good idea. The browser tries to cache the model for future visits. The AI runs on your device, and the app keeps your prompts here. A small model can miss details or invent facts. Review the result before sharing it.
+
+[Liquid AI’s LFM2.5 350M](https://huggingface.co/LiquidAI/LFM2.5-350M-GGUF) generates a headline, introduction, section content and a layout choice. Petrable turns those choices into a responsive page with built-in components. Ask for a rewrite, make direct edits to the colour or prices, then download the HTML. You can also open **Code** to make manual changes. For custom application logic use [local AI](#run-local-ai).
+
+The code is MIT. The model has a [separate licence](portable/ai/LFM-LICENSE.txt) with a commercial-use revenue threshold. If your device struggles, **Use instant** offers built-in designs with no model download.
+
 ## From record shop to bakery
 
-[Open Petrable](https://kafworlddigital.github.io/petrable-open/) on your phone or computer. Type your idea straight into the box below the sample shop. No install, account, API key or subscription. Here’s the prompt from both films.
+[Open Petrable](https://kafworlddigital.github.io/petrable-open/) on your phone or computer. This link opens **Instant build**, the lightweight mode shown in the films. Type your idea into the box below the sample shop. No install, account, API key or subscription. Here’s the prompt from both films.
 
 > Build a bakery called Golden Hour in Brighton with a menu and a booking button
 
@@ -30,7 +46,7 @@ These are browser captures at phone width. The same builder runs on desktop, whe
 
 **Instant build** runs entirely in the tab. A small text classifier helps choose the layout. The builder combines your details with built-in sections, illustrations and sample copy. Try a portfolio, café, small shop or event. Give it a name, a town and a colour. Use **New site** to start over, **Undo** to return, or **Code** to customise the HTML. [Download the whole builder](https://github.com/kafworlddigital/petrable-open/releases/latest/download/Petrable.html) for offline use.
 
-**Generative AI is optional.** Click **Instant build** to check for a compatible language model already available in your browser. If available, **Rewrite with AI** revises your draft’s headline and introduction on your device. For free-form code generation and more complex interactions, use [local AI](#run-local-ai) below.
+**Other ways to use AI** · In the lightweight version, click **Instant build** to check for a compatible language model already available in your browser. If available, **Rewrite with AI** revises your draft’s headline and introduction on your device. For free-form code generation and more complex interactions, use [local AI](#run-local-ai) below.
 
 **What to expect** · Instant build handles common one-page briefs and a limited set of edits. Unusual requests may get a generic layout. Review sample copy, products and prices. Bookings prepare a message. Bags calculate totals. No payments, reservations, hosting or accounts are connected. History lives in this tab until you reload or close it. Download your work to keep it.
 
@@ -71,6 +87,6 @@ Fork it, change it and show us what you build. Please credit Petrable and KAF Wo
 
 ## Credits
 
-Delivered by **Codex and Claude**, with human direction and review by **Keith Fleishman**. The promo films use an original instrumental made with Sound. Both films use the browser builder. The cursor and timing were edited for clarity. The long tour includes the saved price edit.
+Delivered by **Codex and Claude**, with human direction and review by **Keith Fleishman**. The promo films use an original instrumental made with Sound. Both films show Instant build. The jazz club screenshot above shows a separate live Browser AI session. The cursor and timing were edited for clarity. The long tour includes the saved price edit.
 
 Petrable builds on [Rilable by Riley Brown](https://github.com/rbrown101010/rilable), released under MIT. [Lovable](https://lovable.dev/) inspired the prompt-to-website workflow. Petrable is an independent project.

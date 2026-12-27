@@ -1,16 +1,18 @@
 {
   "name": "petrable",
   "private": true,
-  "version": "1.5.0",
-  "description": "Browser website builder with optional local AI",
+  "version": "1.6.0",
+  "description": "Browser website builder with no-install generative AI",
   "license": "MIT",
   "engines": {
     "node": ">=24"
   },
   "scripts": {
     "start": "node portable/server.mjs",
-    "test": "node scripts/bundle-browser.mjs --check && node --test tests/portable.test.mjs tests/brief.test.mjs tests/instant.test.mjs",
+    "test": "node scripts/bundle-browser.mjs --check && node --test tests/portable.test.mjs tests/brief.test.mjs tests/instant.test.mjs tests/ai.test.mjs",
     "test:browser": "node --test tests/portable.browser.mjs",
-    "bundle": "node scripts/bundle-browser.mjs"
+    "bundle": "node scripts/bundle-browser.mjs",
+    "build:ai": "node scripts/build-browser-ai.mjs dist/ai",
+    "test:ai": "node --test tests/ai.browser.mjs"
   }
 }
