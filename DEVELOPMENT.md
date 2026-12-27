@@ -61,4 +61,3 @@ node --test tests/*.test.mjs
 The standalone tests run without Swift or an npm install using `node --test tests/portable.test.mjs`. For the browser checks, make Playwright, Chromium and WebKit available and run `node --test tests/portable.browser.mjs`. Set `CHROME_CHANNEL=chrome` to use installed Chrome.
 
 The release checks exercised local Qwen builds, Chrome and WebKit, native macOS compilation and six iPhone simulator cases on iOS 26.5. Hosted provider timeouts, malformed output, web uploads and rollback used controlled substitutes. Physical-device signing, production hosting and live third-party accounts were outside these checks.
-

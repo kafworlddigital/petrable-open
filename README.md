@@ -70,4 +70,3 @@ Fork it, change it and show us what you build. Please credit Petrable and KAF Wo
 Delivered by **Codex and Claude**, with human direction and review by **Keith Fleishman**. The promo films use an original instrumental made with Sound. The footage shows a local AI edit, with time compressed for the films. The starter shop was designed for this demo.
 
 Petrable builds on [Rilable by Riley Brown](https://github.com/rbrown101010/rilable), released under MIT. [Lovable](https://lovable.dev/) inspired the prompt-to-website workflow. Petrable is an independent project.
-
