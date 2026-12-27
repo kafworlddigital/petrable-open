@@ -9,7 +9,7 @@
   },
   "scripts": {
     "start": "node portable/server.mjs",
-    "test": "node scripts/bundle-browser.mjs --check && node --test tests/portable.test.mjs tests/brief.test.mjs tests/instant.test.mjs tests/ai.test.mjs",
+    "test": "node scripts/bundle-browser.mjs --check && node --test tests/portable.test.mjs tests/brief.test.mjs tests/instant.test.mjs tests/ai.test.mjs tests/launch-media.test.mjs",
     "test:browser": "node --test tests/portable.browser.mjs",
     "bundle": "node scripts/bundle-browser.mjs",
     "build:ai": "node scripts/build-browser-ai.mjs dist/ai",

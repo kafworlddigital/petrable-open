@@ -20,6 +20,19 @@ Run `npm test` for the renderer and response checks. With Playwright, Chromium a
 
 See [model terms](portable/ai/LFM-LICENSE.txt) and [notices](portable/ai/NOTICES.txt).
 
+## Checking a media release
+
+Capture both films and the gallery in a fresh browser on the public AI link. Keep the prompt, loading state, first response and follow-up visible. Test the HTML export offline. Review both finished cuts and record the approved PNG and MP4 SHA-256 values in `media/launch-media.json`. Keep the model download and any timing edits clear in the captions.
+
+`npm test` checks the README screenshots and exercises failure cases with a small simulated player. Check the real player, poster, gallery and films against the reviewed files before and after publishing.
+
+```sh
+node scripts/check-launch-media.mjs media/launch-media.json --pages ../path-to-gh-pages
+node scripts/check-launch-media.mjs media/launch-media.json --live-readme
+```
+
+The second command reads the public main branch and both GitHub Pages player links. Separately play each cut, follow the build link and check the release downloads.
+
 ## Browser edition
 
 Open `portable/Petrable.html` directly. All the resources for Instant build are inside. The prompt and the resulting HTML stay in the tab. The public HTTPS version adds a link to the tour.

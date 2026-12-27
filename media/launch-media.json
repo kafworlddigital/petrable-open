@@ -1,0 +1,27 @@
+{
+  "readme": {
+    "media/desktop.png": "5549c9ce67ee4b7d6ee97fdcbc20e64182d5ef74196087dc890fb5cb34e45afa",
+    "media/generating.png": "621d2f21490ead4a96b04f9b4cde21b889c3d6fcff8571d54673a4c9db370178",
+    "media/ai-draft.png": "f1383a209d5beb708dd672edc3b4a2a8d4d0f9892a68fedd249da63cf6227ac1",
+    "media/ai-edit.png": "9c443eaa839e0b0449b2c2f1e6f058935dac7cc1416b1a3e0e3edab17139c5f2",
+    "media/mobile-side.png": "e9e682f5ab2814e6e415052428cb5e2ce7ffbd0aa67d712389e70188d9920b76",
+    "media/mobile-draft.png": "83347d4f18d1ceeec3ca32c140e3022e657e8840131f12631115f0671aeefcf0",
+    "media/mobile.png": "75b7893d0c359c3df357918f1c10a9954390aae1bf9978542ac333f95a9d341c",
+    "media/responsive.png": "d6b0e5fd284dcb9a325b2c4395c69e245ce6d1418719dd47508c52378a069221",
+    "media/export.png": "f267bd13a10849fdb9f819d196821107e903c122e192bd70492858d872b71fb1"
+  },
+  "pages": {
+    "desktop.png": "5549c9ce67ee4b7d6ee97fdcbc20e64182d5ef74196087dc890fb5cb34e45afa",
+    "generating.png": "621d2f21490ead4a96b04f9b4cde21b889c3d6fcff8571d54673a4c9db370178",
+    "ai-draft.png": "f1383a209d5beb708dd672edc3b4a2a8d4d0f9892a68fedd249da63cf6227ac1",
+    "ai-edit.png": "9c443eaa839e0b0449b2c2f1e6f058935dac7cc1416b1a3e0e3edab17139c5f2",
+    "mobile-side.png": "e9e682f5ab2814e6e415052428cb5e2ce7ffbd0aa67d712389e70188d9920b76",
+    "mobile-draft.png": "83347d4f18d1ceeec3ca32c140e3022e657e8840131f12631115f0671aeefcf0",
+    "mobile.png": "75b7893d0c359c3df357918f1c10a9954390aae1bf9978542ac333f95a9d341c",
+    "responsive.png": "d6b0e5fd284dcb9a325b2c4395c69e245ce6d1418719dd47508c52378a069221",
+    "export.png": "f267bd13a10849fdb9f819d196821107e903c122e192bd70492858d872b71fb1",
+    "cover.png": "908f8d711a2054f2ef24a57ffa6b6f43bc1b8b7d5bf1685df1030b448a90e814",
+    "petrable-short.mp4": "a33632d4ff36aef58f17fe6c7df91fcb4baa5dbb4e5c2f7ed4db5cf17e30d637",
+    "petrable-tour.mp4": "1e0bd26179deb32a972f4bfb50243a821d92fde1b275ee2b2d03dd175c80cde5"
+  }
+}
