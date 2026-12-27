@@ -28,7 +28,7 @@ export function taskFor(request,previous) {
 
 function copy(s,limit) {
   if(typeof s!=='string' || !s.trim() || /[<>]|https?:\/\/|[\u0000-\u0008]/i.test(s)) throw Error('Invalid text');
-  const value=s.trim().replace(/_+/g,' ').replace(/^(?:[.·•*]+\s*|\d{1,2}[.)]\s+)/,'').replace(/\s+/g,' ').slice(0,limit);
+  const value=s.trim().replace(/_+/g,' ').replace(/^(?:[.,:;·•*–—-]+\s*|\d{1,2}[.)]\s+)/,'').replace(/\s+/g,' ').slice(0,limit);
   if(!value) throw Error('Empty copy');
   return value;
 }
@@ -61,10 +61,15 @@ export function applyPlan(renderer,brief,original,plan,category) {
   if(!headline || !description) throw Error('Incomplete copy');
   description=description[0].toUpperCase()+description.slice(1);
   if(!/[.!?…]$/.test(description)) description+='.';
-  if(original) return renderer.update(original,{headline,description});
+  if(original) {
+    // Merge explicit style or section changes with the AI's rewritten text.
+    const edited=renderer.edit(original,brief) || original;
+    return renderer.update(edited,{headline,description});
+  }
   // Keep names, prices, locations and controls extracted from the brief.
   const base=renderer.build(brief,category ? {category}:{});
   const site=renderer.read(base);
+  if(!plan.items) return renderer.update(base,{headline,description});
   const changes={...plan,headline,description};
   const titles=plan.items.map(item=>clean(item.title));
   const valid=titles.every(title=>title && !/^(?:item|product|service|section)\s*\d+$/i.test(title)) &&
@@ -82,4 +87,23 @@ export function applyPlan(renderer,brief,original,plan,category) {
   if(/\b(?:card grid|cards)\b/i.test(brief)) changes.layout='cards';
   if(/\bposter\b/i.test(brief)) changes.layout='poster';
   return renderer.update(base,changes);
+}
+
+// A small model can run out of tokens or produce an invalid item list.
+// A single shorter model call can still supply a useful headline and intro.
+export async function writeDraft(engine,request,previous,signal,progress) {
+  const task=taskFor(request,previous);
+  const answer=await engine.createChatCompletion({...task,abortSignal:signal});
+  signal.throwIfAborted();
+  try {
+    return {plan:parsePlan(answer,previous),tokens:answer.usage?.completion_tokens};
+  } catch {
+    progress('Retrying with a shorter AI brief');
+    const short=taskFor(request,previous||{name:'New site',description:'Write original copy for this website brief.'});
+    if(!previous) short.messages[1].content='Website brief: '+request+'\nWrite a short headline and one sentence for the homepage.';
+    short.temperature=.25;
+    const second=await engine.createChatCompletion({...short,abortSignal:signal});
+    signal.throwIfAborted();
+    return {plan:parsePlan(second,true),tokens:second.usage?.completion_tokens};
+  }
 }

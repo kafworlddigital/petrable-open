@@ -71,10 +71,10 @@ composer.onsubmit=async event=>{
   if(!fresh) {
     const simple=Instant.edit(current,request);
     const copyRequest=/\b(?:rewrite|reword|tone|friendlier|playful|bolder|more professional|punchier|shorter|warmer|sound|copywriting)\b/i.test(request);
-    if(simple && !copyRequest) return save(simple,request,'Applied this edit directly. Your other content stays in place.');
     if(/\b(?:payment|checkout|stripe|database|backend|api key|publish|login|log in|authentication)\b/i.test(request)) {
       return note('This builder makes standalone pages. It can’t connect a live service. Your page is unchanged.',true);
     }
+    if(simple && !copyRequest) return save(simple,request,'Applied this edit directly. Your other content stays in place.');
   }
   const control=running=new AbortController();
   let timedOut=false;

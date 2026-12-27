@@ -207,10 +207,11 @@ const Instant = (() => {
   const esc = x => String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
   const label = x => x.trim().replace(/^[“"‘']|[”"’.']$/g,'').trim();
   const cap = x => x.charAt(0).toUpperCase()+x.slice(1);
-  const colours = {navy:'#273797',blue:'#2456ef',ocean:'#1167ae',sky:'#7bceff',pink:'#f29cc5',coral:'#ff7767',purple:'#9259dc',lavender:'#bca8f9',violet:'#794bdd',teal:'#008784',turquoise:'#3bd8c7',mint:'#80efbd',sage:'#98ac7d',green:'#228253',lime:'#c9ed5b',red:'#d73324',burgundy:'#8c223e',maroon:'#822322',yellow:'#ffdd4c',gold:'#f3b442',orange:'#ff832e',brown:'#864323',cream:'#fff2cf',white:'#ffffff',black:'#141417',grey:'#767676',gray:'#767676'};
+  const colours = {terracotta:'#b6573c',navy:'#273797',blue:'#2456ef',ocean:'#1167ae',sky:'#7bceff',pink:'#f29cc5',coral:'#ff7767',purple:'#9259dc',lavender:'#bca8f9',violet:'#794bdd',teal:'#008784',turquoise:'#3bd8c7',mint:'#80efbd',sage:'#98ac7d',green:'#228253',lime:'#c9ed5b',red:'#d73324',burgundy:'#8c223e',maroon:'#822322',yellow:'#ffdd4c',gold:'#f3b442',orange:'#ff832e',brown:'#864323',cream:'#fff2cf',white:'#ffffff',black:'#141417',grey:'#767676',gray:'#767676'};
   function colour(text) {
     const hex=text.match(/#[a-f\d]{6}\b/i);
     if (hex) return hex[0];
+    if (/\bforest green\b/i.test(text)) return '#17543c';
     for (const word of text.toLowerCase().split(/[^a-z]+/)) if (Object.hasOwn(colours,word)) return colours[word];
   }
   // pattern, accent, headline, standfirst, section, sample items

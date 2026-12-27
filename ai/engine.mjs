@@ -1,5 +1,5 @@
 import {Wllama} from './wllama.js';
-import {taskFor,parsePlan} from './plan.mjs';
+import {writeDraft} from './plan.mjs';
 
 const revision='657e078c94084481950a2d555a941481f715536b';
 const url='https://huggingface.co/LiquidAI/LFM2.5-350M-GGUF/resolve/'+revision+'/LFM2.5-350M-Q4_K_M.gguf';
@@ -53,8 +53,5 @@ export async function generate(request,previous,signal,progress) {
   const engine=await open(signal,progress);
   signal.throwIfAborted();
   progress(previous?'Rewriting your page':'Designing your website');
-  const answer=await engine.createChatCompletion({...taskFor(request,previous),abortSignal:signal});
-  signal.throwIfAborted();
-  const plan=parsePlan(answer,previous);
-  return {plan,tokens:answer.usage?.completion_tokens};
+  return writeDraft(engine,request,previous,signal,progress);
 }
