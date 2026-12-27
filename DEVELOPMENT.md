@@ -2,13 +2,28 @@
 
 ## Browser edition
 
-Open `portable/Petrable.html` directly for the offline demonstration. Follow the [local AI instructions](README.md#run-local-ai) for generation. The portable server binds to an ephemeral port on 127.0.0.1, checks request origins and accepts one build at a time. It talks only to Ollama on the same computer. The server does not install or start models. The model is distributed separately under its own terms.
+Open `portable/Petrable.html` directly. All the resources for Instant build are inside. The prompt and the resulting HTML stay in the tab. The public HTTPS version adds a link to the tour.
 
-The quick colour and headline controls make deterministic edits. The public demo replays a captured model edit on the included shop. The local AI button calls the model. The code editor and undo are available in both modes. An undo restores source, so transient page state such as the contents of the bag starts over.
+* Edit `portable/brief.js` for the layout classifier and intent rules. Its nearest-centroid classifier uses word and character features from a small set of original examples. Low-confidence cases fall back to the renderer’s own matching rules.
+* Edit `portable/instant.js` for the page renderer and follow-up edits. A generated page carries structured site data. After a manual code change, the renderer declines to overwrite the edited source. Continue in Code, or undo the manual change to resume structured edits.
+* Run `npm run bundle` to refresh the embedded modules, then `npm test`. The test command rejects an outdated bundle. Edit the workspace UI outside the generated script block in `portable/Petrable.html`.
+* **Instant build** checks the [browser Prompt API](https://developer.chrome.com/docs/ai/prompt-api) only on request. **Rewrite with AI** appears on generated drafts when the browser reports an already available text model. The writer accepts two plain text fields, stops after 20 seconds and preserves the current page on errors. Browser tests use a controlled stand-in for this optional API.
+
+Follow the [local AI instructions](README.md#run-local-ai) for full code generation. The portable server binds to an ephemeral port on 127.0.0.1, checks request origins and accepts one build at a time. It talks only to Ollama on the same computer. The server does not install or start models. The model is distributed separately under its own terms.
+
+The quick colour and headline controls make deterministic edits. The browser version replays a captured model edit on the included shop. The local AI button calls the model. The code editor and undo are available in both modes. An undo restores source, so transient page state such as the contents of the bag starts over.
 
 The preview runs generated JavaScript. Review the code before opening exports or hosting them. Use only non-sensitive data. A valid document and a successful render cannot guarantee that a model implements every requirement.
 
 ## Apple projects
+
+The iOS and macOS source projects have their own native interface. These older screens show developer builds with sample settings. There is no signed Apple installer or App Store release here.
+
+<img src="media/iphone.png" width="30%" alt="Petrable on the iPhone simulator"> <img src="media/models.png" width="30%" alt="Model picker"> <img src="media/checkout.png" width="30%" alt="Offline checkout test with a corrected £80 total">
+
+![Native macOS builder workspace](media/mac.png)
+
+The model switcher follows the chosen provider preference, skips unavailable options and can try another eligible route if the generated site fails checks or a request times out. The offline Demo Toolkit works with the sample configuration.
 
 On a Mac with Xcode, XcodeGen and an installed iOS simulator, run these commands in a fresh clone.
 
@@ -58,6 +73,6 @@ swiftc ios/Sources/DemoScenario.swift tests/SwiftDemoContract/main.swift -o "$PE
 node --test tests/*.test.mjs
 ```
 
-The standalone tests run without Swift or an npm install using `node --test tests/portable.test.mjs`. For the browser checks, make Playwright, Chromium and WebKit available and run `node --test tests/portable.browser.mjs`. Set `CHROME_CHANNEL=chrome` to use installed Chrome.
+The standalone tests run without Swift or an npm install using `npm test`. For the browser checks, make Playwright, Chromium and WebKit available and run `node --test tests/portable.browser.mjs`. Set `CHROME_CHANNEL=chrome` to use installed Chrome.
 
 The release checks exercised local Qwen builds, Chrome and WebKit, native macOS compilation and six iPhone simulator cases on iOS 26.5. Hosted provider timeouts, malformed output, web uploads and rollback used controlled substitutes. Physical-device signing, production hosting and live third-party accounts were outside these checks.

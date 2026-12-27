@@ -21,7 +21,7 @@ for (const engine of [chromium,webkit]) {
     const shop=page.frameLocator('#canvas');
     const click=id=>page.locator('#'+id).click();
     const wait=async (selector, text)=>shop.locator(selector).filter({hasText:text}).first().waitFor();
-    assert.equal(await page.locator('#mode').innerText(),'Offline demo');
+    assert.equal(await page.locator('#mode').innerText(),'Instant build');
     await wait('h1','After Hours');
     await shop.locator('#add').click();
     await shop.locator('.sleeve').first().click();
@@ -63,11 +63,123 @@ for (const engine of [chromium,webkit]) {
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
       assert.ok(await shop.locator('body').evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
     }
-    await page.locator('#prompt').fill('Invent a new site');
+    await page.fill('#prompt','Make the price £17');
     await click('submit');
-    await page.locator('#feedback').filter({hasText:'local Petrable server'}).waitFor();
-    await wait('h1','Sunrise');
+    await wait('#add','£17');
+    await shop.locator('#add').click();
+    await shop.locator('#bag').click();
+    await wait('#total','£17');
+    await page.fill('#prompt','Build a bakery called Golden Hour in Brighton with a menu and a booking button');
+    await click('submit');
+    await wait('header','Golden Hour');
+    await wait('main','Brighton');
+    await shop.locator('#book').click();
+    await shop.locator('#date').fill('2030-01-01');
+    await shop.locator('#prepare').click();
+    assert.match(await shop.locator('#draft').inputValue(),/for 2 on 2030-01-01/);
+    await shop.locator('#message [data-close]').click();
+    await click('tint');
+    assert.match(await source.inputValue(),/--accent:#[0-9a-f]+/i);
+    await click('faq');
+    await wait('summary','How do I get started');
+    await page.fill('#prompt','Change headline to Early risers');
+    await page.locator('#prompt').press('Enter');
+    await wait('h1','Early risers');
+    await click('undo');
+    await wait('h1','Fresh from the oven');
+    await click('redo');
+    await wait('h1','Early risers');
+    await page.fill('#prompt','Invent a database for all of my clients');
+    await click('new'); // retain a typed brief when switching modes
+    assert.match(await page.inputValue('#prompt'),/my clients/);
+    await click('new');
+    await page.fill('#prompt','Add a production database');
+    await click('submit');
+    await page.locator('#feedback').filter({hasText:'custom changes'}).waitFor();
+    await wait('h1','Early risers');
+    await click('code');
+    const old=await source.inputValue();
+    await source.fill(old.replace('Early risers','Hand edited'));
+    await click('new');
+    assert.match(await page.innerText('#feedback'),/Apply/);
+    assert.match(await source.inputValue(),/Hand edited/);
+    await click('apply');
+    await wait('h1','Hand edited');
+    await page.fill('#prompt','Make it green');
+    await click('submit');
+    await wait('h1','Hand edited');
+    await click('undo');
+    await wait('h1','Early risers');
+    await click('new');
+    await page.fill('#prompt','A shop called Glaze with a shopping bag and pottery at £29.95');
+    await click('submit');
+    await wait('header','Glaze');
+    await shop.locator('[data-add]').first().click();
+    await shop.locator('#bag').click();
+    await wait('#total','£29.95');
+    await shop.locator('#lines button').first().click();
+    await wait('#total','empty');
+    const [product]=await Promise.all([page.waitForEvent('download'),click('download')]);
+    assert.equal(product.suggestedFilename(),'glaze.html');
+    const exported=await readFile(await product.path(),'utf8');
+    assert.doesNotMatch(exported,/Website request|#composer|A shop called Glaze/);
+    const standalone=await browser.newPage();
+    standalone.setDefaultTimeout(4000);
+    standalone.on('pageerror',error=>errors.push(error.message));
+    standalone.on('request',r=>{if (/^https?:/.test(r.url())) outbound.push(r.url())});
+    await standalone.setContent(exported);
+    await standalone.locator('[data-add]').first().click();
+    await standalone.locator('#bag').click();
+    assert.equal(await standalone.innerText('#total'),'Total £29.95');
     assert.deepEqual(outbound,[]);
     assert.deepEqual(errors,[]);
   });
 }
+
+test('optional browser AI is gated by availability, accepts plain text only and leaves the old page on failure',async t=>{
+  const browser=await chromium.launch(process.env.CHROME_CHANNEL?{channel:process.env.CHROME_CHANNEL}:{});
+  t.after(()=>browser.close());
+  const page=await browser.newPage();
+  page.setDefaultTimeout(4000);
+  // Exercise the Prompt API boundary with no dependency on an installed model.
+  await page.addInitScript(()=>{
+    window.ready='downloadable';
+    window.creations=0;
+    window.releases=0;
+    Object.defineProperty(window,'LanguageModel',{value:{
+      availability:async()=>window.ready,
+      create:async()=>{
+        window.creations++;
+        return {
+          prompt:async(_,options)=>window.mockText==='wait'
+            ? new Promise((_,reject)=>options.signal.addEventListener('abort',()=>reject(Error('stop'))))
+            : window.mockText,
+          destroy:()=>window.releases++
+        };
+      }
+    }});
+  });
+  await page.goto(new URL('../portable/Petrable.html',import.meta.url).href);
+  await page.fill('#prompt','Build a bakery called Golden Hour');
+  await page.click('#submit');
+  await page.click('#mode');
+  assert.equal(await page.locator('#polish').isVisible(),false);
+  assert.equal(await page.evaluate(()=>window.creations),0);
+  await page.evaluate(()=>{window.ready='available';window.mockText='{"headline":"<b>Bad</b>","description":"text"}'});
+  await page.click('#mode');
+  await page.click('#polish');
+  assert.match(await page.innerText('#feedback'),/unchanged/);
+  const frame = page.frameLocator('#canvas');
+  await frame.locator('h1').filter({hasText:'Fresh from the oven'}).waitFor();
+  await page.evaluate(()=>window.mockText=JSON.stringify({headline:'Sunrise bakes',description:'Bread and pastries.'}));
+  await page.click('#polish');
+  await frame.locator('h1').filter({hasText:'Sunrise bakes'}).waitFor();
+  await page.evaluate(()=>window.mockText='wait');
+  await page.click('#polish');
+  await page.click('#submit');
+  await page.waitForFunction(()=>window.releases===3);
+  assert.match(await page.innerText('#feedback'),/Stopped/);
+  await frame.locator('h1').filter({hasText:'Sunrise bakes'}).waitFor();
+  await page.click('#undo');
+  await frame.locator('h1').filter({hasText:'Fresh from the oven'}).waitFor();
+});
