@@ -61,6 +61,8 @@ The Apple screenshots show the native workspace and an iPhone 17 simulator with 
 
 ## Make it yours
 
+From a clone, run `npm test` to check the local builder or `npm start` to launch it. Neither command requires installing packages.
+
 [Run the tests and see the limits](DEVELOPMENT.md) · [Read the MIT licence](LICENSE) · [Watch the full tour](https://kafworlddigital.github.io/petrable-open/watch.html?tour)
 
 Fork it, change it and show us what you build. Please credit Petrable and KAF World Digital, and retain the copyright and licence notices when redistributing the code. If you find a bug, send the smallest example that reproduces it and a regression test when you can. Use fictional data.

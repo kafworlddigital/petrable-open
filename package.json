@@ -1,0 +1,13 @@
+{
+  "name": "petrable",
+  "private": true,
+  "version": "1.4.0",
+  "description": "Local website builder and standalone browser demo",
+  "license": "MIT",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "start": "node portable/server.mjs",
+    "test": "node --test tests/portable.test.mjs",
+    "test:browser": "node --test tests/portable.browser.mjs"
+  }
+}
