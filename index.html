@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; frame-src 'self' about:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Petrable · Website builder</title>
+<link rel="icon" href="data:,">
+<style>
+:root{--sky:#9ccbff;--ink:#12161c;--secondary:#46546b;--blue:#1616ef;--ice:#e9eff7;--line:#c6d0df;--pad:clamp(14px,1.45vw,24px);--radius:13px;font:16px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:var(--ink)}
+*{box-sizing:border-box}
+body,h1,p{margin:0}
+body{display:grid;grid-template-rows:auto minmax(0,1fr);height:100vh;height:100dvh;overflow:hidden}
+button,textarea{font:inherit;letter-spacing:inherit;color:inherit}
+button{background:none;border:none;padding:8px 12px;border-radius:10px;min-height:40px;display:inline-flex;align-items:center;justify-content:center;gap:9px;cursor:pointer;font-weight:600;touch-action:manipulation}
+button:not(:disabled):hover{background-color:#0e347510}
+button:disabled{opacity:.37;cursor:default}
+:focus-visible{outline:3px solid #245df6;outline-offset:2px}
+[hidden]{display:none!important}
+svg{width:22px;height:22px;stroke:currentColor;stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+header,.brand,.controls,.heading,.bar,.tabs,.devices,.bottom,.examples{display:flex;align-items:center}
+header,.heading,.bottom{justify-content:space-between}
+header{min-height:65px;padding:9px var(--pad);background:var(--sky);border-bottom:1px solid #85b1de;gap:10px}
+.brand{font-weight:750;letter-spacing:-1.2px;font-size:29px;gap:10px;line-height:1.22}
+.brand svg{stroke:none;width:29px;height:34px}
+#name{margin-right:auto;margin-left:24px;border-left:1px solid #12161c55;padding-left:28px;font-size:21px;letter-spacing:-.6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
+.controls{gap:6px}
+.primary{background:var(--blue);color:white}
+.primary:not(:disabled):hover{background:#1010c8}
+#download{margin-left:10px;padding-inline:18px;font-size:17px}
+main{display:grid;grid-template-columns:clamp(310px,27vw,430px) minmax(0,1fr);min-height:0}
+aside{display:flex;flex-direction:column;padding:24px 14px 10px;min-height:0;min-width:0;border-right:1px solid var(--line)}
+.heading{padding:0 8px}
+h1{font-size:25px;letter-spacing:-.8px}
+#mode{display:flex;align-items:center;gap:8px;font-size:14px;min-height:34px;padding:0 4px}
+#mode:before{content:'';width:10px;height:10px;border-radius:100%;background:#497097}
+#mode.live:before{background:#168342}
+#thread{min-height:0;overflow:auto;flex:1;scrollbar-width:thin;padding:2px 4px 12px;font-size:clamp(16px,1.33vw,20px);letter-spacing:-.24px;overflow-wrap:anywhere}
+.mine{margin:24px 0 0 7%;padding:13px 16px;background:#dfebfe;border-radius:16px 16px 4px 16px}
+.reply{display:flex;gap:18px;margin:30px 6px 0}
+.reply:before{content:"";display:block;flex:none;background:var(--blue);width:16px;height:16px;transform:rotate(45deg);border-radius:2px;margin:5px 3px}
+#sale{align-self:flex-start;color:var(--blue);margin:0 4px;padding:6px 0;min-height:32px;font-size:15px}#sale:before{content:"▷";font-size:17px}.examples{gap:10px;padding:10px 4px 20px;flex-wrap:wrap}
+.examples button,.devices{border:1px solid #b9c3d2;background:#fff}
+.examples button{font-size:14px;min-height:37px;font-weight:500}
+#composer{border:1.5px solid var(--blue);border-radius:16px;display:flex;align-items:center;padding:10px 11px 10px 14px;gap:6px;box-shadow:0 3px 15px #1616ef20}
+#composer:focus-within{box-shadow:0 0 0 3px #1616ef23}
+#prompt{resize:none;width:100%;outline:none;border:none;line-height:1.45;padding:4px 0;height:59px}
+#submit{width:36px;min-height:36px;padding:0;flex-shrink:0}
+.bottom{padding-top:10px}
+#activity a{color:var(--blue);font-weight:600;text-decoration:none}#activity a:hover{text-decoration:underline}#feedback{color:#84220b;font-size:14px;padding:4px 6px;max-height:90px;overflow-y:auto}
+#activity{font-size:14px;color:var(--secondary);padding-right:3px}
+section{display:flex;flex-direction:column;min-width:0;min-height:0;background:var(--ice);padding:0 var(--pad) 14px}
+.bar{height:74px;flex-shrink:0;gap:12px}
+.tabs{gap:12px}
+.tabs button{color:var(--secondary);border-radius:0;border-bottom:3px solid transparent;font-size:18px;padding:7px 10px}
+.tabs [aria-pressed=true]{border-color:var(--blue);color:var(--ink)}
+.devices{margin-left:auto;border-radius:11px}
+.devices button{width:54px}
+.devices [aria-pressed=true]{background:#e2eeff;color:var(--blue);box-shadow:0 0 0 1px var(--blue)}
+#apply{margin-left:auto}
+iframe,#source{display:block;margin:auto;min-height:0;flex:1;width:100%;border-radius:var(--radius);border:1px solid var(--line);background:white;box-shadow:0 1px 2px #0918380a}
+iframe.phone{max-width:390px}
+#source{font:14px/1.55 Consolas,monospace;padding:20px;resize:none}
+@media(max-width:760px){
+  header{min-height:55px;padding:6px 10px}
+  .brand{font-size:23px;gap:6px}.brand svg{width:23px}
+  #name{display:none}
+  .controls{gap:0}.controls button{padding:6px 9px}
+  #download{font-size:13px;margin-left:4px;padding:6px 10px;gap:5px}#download svg{width:17px}
+  main{display:flex;flex-direction:column-reverse;min-height:0}
+  section{flex:1;padding:0 8px 8px}
+  .bar{height:48px}.tabs button{font-size:15px;min-height:36px;padding:5px 9px}
+  .devices button{width:42px;min-height:32px}
+  .devices svg{width:18px;height:18px}
+  aside{padding:6px 10px max(7px,env(safe-area-inset-bottom));border:0;display:grid;grid-template-columns:1fr auto;gap:5px;max-height:44dvh;overflow:auto}
+  .heading{grid-column:1;padding:0 2px;justify-content:flex-start;gap:12px}
+  h1{font-size:19px}
+  #mode,.bottom button{font-size:13px;min-height:32px;padding:2px 4px}
+  #thread{display:none}
+  #composer,.examples,#feedback{grid-column:1/-1}
+  #sale{grid-column:1/-1;margin:0 2px;justify-content:flex-start} .examples{padding:0 0 4px;gap:8px}
+  .examples button{min-height:33px;padding:4px 10px;font-size:13px}
+  #prompt{height:36px}
+  #composer{padding:7px 9px 7px 12px}
+  .bottom{grid-row:1;grid-column:2;padding:0;gap:4px}
+  #activity{font-size:12px}#apply{font-size:14px;min-height:32px;padding:4px 10px}
+}
+@media(max-width:375px){#activity a{display:none}#download span{display:none}.controls button{min-width:38px}.devices{display:none}}
+@media(max-height:540px){#sale,.examples{display:none}.bar{height:44px}header{min-height:48px;padding-block:4px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><svg viewBox="0 0 30 34" aria-hidden="true"><path fill="#1616ef" d="M2 6 8 0h21v12l-6 6h-7l-4-4v12L2 34z"/><path fill="#476aff" d="M8 0h21v12l-6 6z"/><path fill="#fff" d="m2 6 6-6 15 18h-7z" opacity=".56"/></svg>Petrable</div>
+ <div id="name"></div>
+ <div class="controls">
+  <button id="undo" aria-label="Undo" title="Undo"><svg viewBox="0 0 24 24"><path d="m9 4-6 6 6 6M4 10h11a6 6 0 0 1 0 12"/></svg></button>
+  <button id="redo" aria-label="Redo" title="Redo"><svg viewBox="0 0 24 24"><path d="m15 4 6 6-6 6m5-6H9a6 6 0 0 0 0 12"/></svg></button>
+  <button class="primary" id="download" aria-label="Download site" title="Download site"><svg viewBox="0 0 24 24"><path d="M12 2v14m-6-6 6 6 6-6M2 16v5h20v-5"/></svg><span>Download site</span></button>
+ </div>
+</header>
+<main>
+ <aside>
+  <div class="heading"><h1>Build</h1><button id="mode" title="Check local model">Offline demo</button></div>
+  <div id="thread" role="log"></div>
+  <button id="sale" hidden>Replay £19 edit</button>
+  <div class="examples" id="examples">
+   <button id="colour">Ocean blue</button><button id="headline">Change headline</button>
+  </div>
+  <div id="feedback" role="status" hidden></div>
+  <form id="composer">
+   <textarea id="prompt" maxlength="1600" placeholder="Describe a change…" aria-label="Website request"></textarea>
+   <button id="submit" class="primary" aria-label="Send request"><svg viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></button>
+  </form>
+  <div class="bottom"><button id="new"><svg viewBox="0 0 24 24"><path d="M3 12h18M12 3v18"/></svg>New site</button><span id="activity" aria-live="polite"></span></div>
+ </aside>
+ <section aria-label="Website workspace">
+  <div class="bar">
+   <div class="tabs"><button id="preview" aria-pressed="true">Preview</button><button id="code" aria-pressed="false">Code</button></div>
+   <div class="devices" id="devices">
+    <button id="wide" aria-pressed="true" title="Desktop" aria-label="Desktop"><svg viewBox="0 0 24 24"><rect x="1" y="2" width="22" height="15" rx="2"/><path d="M12 17v5M7 22h10"/></svg></button>
+    <button id="phone" aria-pressed="false" title="Phone" aria-label="Phone"><svg viewBox="0 0 24 24"><rect x="6" y="1" width="12" height="22" rx="2"/></svg></button>
+   </div>
+   <button id="apply" hidden class="primary">Apply code</button>
+  </div>
+  <iframe id="canvas" title="Site preview" sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe>
+  <textarea id="source" hidden spellcheck="false" aria-label="Website HTML"></textarea>
+ </section>
+</main>
+<script>
+const starter = `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Side B Records</title>
+<style>
+*{box-sizing:border-box}
+:root{--accent:#fa590d;--paper:#fff7e9}
+body{background:var(--paper);color:#0a0908;margin:auto;padding:3% 3.6%;max-width:1400px;font-family:Arial,sans-serif}
+nav,section,.line,.logo,button{display:flex;align-items:center;justify-content:space-between}
+nav{border-bottom:3px solid;padding-bottom:2%}
+.logo,h1,h2{font-family:"Arial Black","Arial",sans-serif;letter-spacing:-.063em;font-weight:1000;margin:0;line-height:1.06}
+.logo{font-size:clamp(26px,5.2vw,68px);gap:.25em}
+.logo i{width:1.09em;height:1.09em;background:radial-gradient(var(--paper) 19%,#080706 21%);margin-right:1.05em;border-radius:50%;box-shadow:.53em 0 var(--accent),1.06em 0 #c43306}
+button{font:bold clamp(15px,2vw,27px) Arial;cursor:pointer;padding:.55em 1.45em;border:2px solid;border-radius:9em;background:transparent;gap:.65em;color:inherit;min-height:42px}
+button:hover{background:#0b0b0b;color:white;border-color:#0b0b0b}
+section{isolation:isolate;position:relative;padding:2.3% 0;margin:0 0 1.6%;border-bottom:3px solid;overflow:hidden}
+article{width:48%;padding:1.4% 0 2%}
+small{display:block;font-size:clamp(12px,1.85vw,26px);text-transform:uppercase;letter-spacing:.12em;font-weight:700;margin-bottom:4%}
+h1{font-size:min(13vw,174px);line-height:.86;letter-spacing:-.052em;overflow-wrap:anywhere;margin-left:0}
+h1.long{font-size:min(8vw,110px)}article p{font-size:clamp(14px,2.44vw,32px);letter-spacing:-.03em;font-weight:600;margin:5% 0 6%}
+article button{background:#080808;color:white;border:0;font-size:clamp(15px,2.36vw,30px)}
+article button:hover{background:var(--accent);color:black}
+.vinyl{position:relative;width:46%;margin-right:5%;aspect-ratio:1;border-radius:50%;box-shadow:0 0 0 2px #151515,1.7vw 2.4vw 3vw #32170055;
+background:radial-gradient(circle,#ffe1c4 2%,#732605 2.45%,var(--accent) 2.7% 25%,#080808 25.3% 31%,transparent 32%),
+repeating-radial-gradient(#0002 0 .5px,#fff1 1px,transparent 1.7px,#1113 2px),
+conic-gradient(#0c0c0c,#060606 22%,#333 27%,#bfbfbf 35%,#474747 39%,#080808 44%,#020202 71%,#3c3c3c 80%,#aaa 88%,#262626 92%,#0c0c0c)}
+.vinyl:after{content:"";position:absolute;width:148%;height:100%;top:0;left:50%;z-index:-1;transform-origin:left center;transform:rotate(45deg);background:linear-gradient(90deg,#391d051f,transparent)}
+h2{font-size:clamp(28px,4.35vw,60px);margin-bottom:2%}
+.sleeves{display:grid;grid-template-columns:repeat(3,1fr);gap:4%}
+.sleeve{padding:0;display:block;border:0;border-radius:0;font-size:clamp(14px,2.1vw,26px);text-align:left}
+.sleeve:hover{background:none;color:inherit;text-decoration:underline}
+.sleeve i{display:block;aspect-ratio:1;margin-bottom:.4em;transition:transform .2s}
+.sleeve:hover i{transform:translateY(-4px)}
+.indigo{background:radial-gradient(circle at 85% 85%,#f9ead2 51%,transparent 51.4%),repeating-linear-gradient(90deg,#104784 0 10%,#f9ead2 10% 20%) 10% 0/24% 56% no-repeat,#104784}
+.dawn{background:radial-gradient(circle at 13% 95%,#191919 48%,transparent 48.4%),radial-gradient(circle at 68% 30%,#faebcf 23%,var(--accent) 23.5%)}
+.stack{background:radial-gradient(ellipse at 50% 0,#111 53%,transparent 54%) 0 6%/100% 40% no-repeat,radial-gradient(ellipse at 50% 0,var(--accent) 53%,transparent 54%) 0 54%/100% 40% no-repeat,radial-gradient(ellipse at 50% 0,#d43806 53%,transparent 54%) 0 100%/100% 40% no-repeat,#f8e9cd}
+dialog{background:var(--paper);color:#121212;border:2px solid;width:min(420px,94%);padding:24px}
+dialog::backdrop{background:#10090077}
+dialog button{font-size:16px}
+.line{margin:12px 0;gap:12px}
+.line button{padding:6px 14px}
+@media(max-width:580px){
+body{padding:16px}nav{padding-bottom:12px}
+section{display:block;padding:22px 0 80px}article{width:100%}
+h1{font-size:14.2vw}h1.long{font-size:12vw}small{font-size:11px;margin-bottom:12px}article p{margin:14px 0 10px}
+article button{position:absolute;bottom:14px;justify-content:center;width:100%;height:48px;font-size:18px}
+.vinyl{width:55%;margin:0 auto}h2{margin:12px 0}.sleeves{gap:8px}
+}
+</style>
+</head>
+<body>
+<nav><div class="logo"><i></i>Side B</div>
+<button id="bag"><svg aria-hidden="true" width="1.2em" height="1.2em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="18" height="15" rx="2"/><path d="M8 8V6a4 4 0 0 1 8 0v2"/></svg><span id="count" aria-live="polite">Bag (0)</span></button></nav>
+<section>
+<article>
+<small>Record of the week</small>
+<h1>After Hours</h1>
+<p>Mara Vale • Jazz • 12″ LP</p>
+<button id="add">Add to bag <span>£24</span></button>
+</article>
+<div class="vinyl" aria-hidden="true"></div>
+</section>
+<h2>In the crates</h2>
+<div class="sleeves">
+<button class="sleeve"><i class="indigo"></i>Blue Note · £18</button>
+<button class="sleeve"><i class="dawn"></i>Daybreak · £20</button>
+<button class="sleeve"><i class="stack"></i>Overtone · £22</button>
+</div>
+<dialog aria-label="Your bag">
+<h2>Your bag</h2>
+<div id="items"></div><p id="total" aria-live="polite"></p>
+<button id="close">Keep browsing</button>
+</dialog>
+<script>
+const el = id => document.getElementById(id);
+const cart = [];
+const headline = document.querySelector('h1');
+if (headline.textContent.split(' ').some(word=>word.length>5)) headline.className = 'long';
+const panel = document.querySelector('dialog');
+function render() {
+  el('count').textContent = 'Bag ('+cart.length+')';
+  el('items').replaceChildren();
+  cart.forEach(([title,price],i) => {
+    const row = document.createElement('div');
+    row.className = 'line';
+    row.textContent = title+' · £'+price;
+    const remove = document.createElement('button');
+    remove.textContent = 'Remove';
+    remove.onclick = () => {cart.splice(i,1);render()};
+    row.append(remove);
+    el('items').append(row);
+  });
+  el('total').textContent = cart.length ? 'Total £'+cart.reduce((n,item)=>n+item[1],0) : 'Your bag is empty.';
+}
+el('bag').onclick = () => {render();panel.showModal()};
+el('close').onclick = () => panel.close();
+el('add').onclick = () => {cart.push([document.querySelector('h1').textContent,24]);render()};
+document.querySelectorAll('.sleeve').forEach(button => button.onclick = () => {
+  const [name,price] = button.textContent.split(' · £');
+  cart.push([name,Number(price)]);render();
+});
+<\/script>
+</body>
+</html>`;
+
+const $ = id => document.getElementById(id);
+const promptBox = $('prompt');
+const pages = [];
+let index = -1, live = false, running, creating = false;
+const local = location.protocol === 'http:' && location.hostname === '127.0.0.1';
+
+function note(message = '') {
+  $('feedback').textContent = message;
+  $('feedback').hidden = !message;
+}
+function addLine(kind,text) {
+  const line = document.createElement('p');
+  line.className = kind;
+  line.textContent = text;
+  $('thread').append(line);
+}
+function plain(text) {
+  const span = document.createElement('span');
+  span.textContent = text;
+  return span.innerHTML;
+}
+function check(html) {
+  if (!/^(?:<!doctype\s+html[^>]*>\s*)?<html\b/i.test(html.trim()) ||
+      !/<body\b[^>]*>\s*\S[\s\S]*<\/body>\s*<\/html>\s*$/i.test(html) ||
+      (html.match(/<\/html>/gi) || []).length !== 1) throw Error('Use a complete HTML document with a body.');
+  // Install this before the generated head. The iframe has no same-origin access.
+  return html.replace(/<html\b[^>]*>/i, tag => tag +
+    '<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'; script-src \'unsafe-inline\'; img-src data:; form-action \'none\'; base-uri \'none\'">');
+}
+function buttons() {
+  const busy = Boolean(running);
+  $('undo').disabled = busy || index < 1;
+  $('redo').disabled = busy || index === pages.length-1;
+  $('new').disabled = $('apply').disabled = $('mode').disabled = busy;
+  $('submit').setAttribute('aria-label',busy ? 'Stop generation' : 'Send request');
+  $('submit').querySelector('path').setAttribute('d',busy ? 'M6 6h12v12H6Z' : 'M12 20V4m-7 7 7-7 7 7');
+  $('prompt').readOnly = $('source').readOnly = busy;
+  $('examples').hidden = busy || creating || !pages[index]?.html.includes('class="vinyl"');
+  const shop = pages[index]?.html ?? '';
+  $('sale').hidden = $('examples').hidden || !shop.includes('<span>£24</span>') || !shop.includes('.textContent,24]');
+  $('sale').textContent = live ? 'Try a £19 sale with AI' : 'Replay £19 edit';
+  $('colour').textContent = pages[index]?.html.includes('--accent:#fa590d') ? 'Ocean blue' : 'Warm orange';
+}
+function showCode(visible) {
+  $('canvas').hidden = visible;
+  $('source').hidden = $('apply').hidden = !visible;
+  $('devices').hidden = visible;
+  $('preview').setAttribute('aria-pressed',String(!visible));
+  $('code').setAttribute('aria-pressed',String(visible));
+}
+function draw(next) {
+  index = next;
+  const {html} = pages[index];
+  showCode(false);
+  $('canvas').srcdoc = check(html);
+  $('source').value = html;
+  $('name').textContent = html.match(/<title>([^<]+)<\/title>/i)?.[1] || 'Untitled';
+  $('thread').replaceChildren();
+  for (let i=index; i>=0; i--) {
+    if (pages[i].start || i===0) {
+      for (const page of pages.slice(i,index+1)) {
+        addLine('mine',page.request);
+        addLine('reply',page.reply);
+      }
+      break;
+    }
+  }
+  $('thread').scrollTop = $('thread').scrollHeight;
+  creating = false;
+  $('new').lastChild.textContent = 'New site';
+  promptBox.placeholder = live ? 'Describe a change…' : 'Try “Change headline to Midnight”';
+  buttons();
+  note();
+}
+function save(html,request,reply,start=false) {
+  check(html);
+  pages.splice(index+1);
+  pages.push({html,request,reply,start});
+  if (pages.length > 24) pages.shift();
+  draw(pages.length-1);
+  promptBox.value = '';
+}
+function switchSize(phone) {
+  $('canvas').classList.toggle('phone',phone);
+  $('wide').setAttribute('aria-pressed',String(!phone));
+  $('phone').setAttribute('aria-pressed',String(phone));
+}
+$('wide').onclick = () => switchSize(false);
+$('phone').onclick = () => switchSize(true);
+$('preview').onclick = () => {
+  if ($('source').value !== pages[index].html) return $('apply').click();
+  showCode(false);
+};
+$('code').onclick = () => showCode(true);
+$('apply').onclick = () => {
+  if ($('source').value === pages[index].html) return draw(index);
+  try { save($('source').value, creating ? 'Start from my HTML' : 'Apply my code changes','Updated the preview.', creating); }
+  catch (err) { note(err.message); }
+};
+$('undo').onclick = () => draw(index-1);
+$('redo').onclick = () => draw(index+1);
+$('download').onclick = () => {
+  if ($('source').value !== pages[index].html) return note('Apply your code before downloading.');
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(new Blob([check(pages[index].html)],{type:'text/html;charset=utf-8'}));
+  link.download = ($('name').textContent.toLowerCase().replace(/[^a-z0-9]+/g,'-').slice(0,60) || 'site')+'.html';
+  link.click();
+  setTimeout(()=>URL.revokeObjectURL(link.href),30000);
+};
+$('sale').onclick = () => {
+  const request = 'Put the featured record on sale for £19 instead of £24. Update the Add to bag button and the cart calculation. Keep all other prices and design unchanged.';
+  if ($('source').value !== pages[index].html) return note('Apply your code changes first.');
+  if (live) { promptBox.value=request; $('composer').requestSubmit(); return; }
+  // The two exact substitutions from the saved local Qwen run, applied to this version.
+  const result = pages[index].html.replace('<span>£24</span>','<span>£19</span>').replace('.textContent,24]', '.textContent,19]');
+  save(result,request,'Replayed a saved Qwen edit. Add the record and check the £19 total in the bag.');
+  note('Saved AI edit replayed. Check the price in your bag.');
+};
+$('colour').onclick = () => {
+  promptBox.value = $('colour').textContent;
+  $('composer').requestSubmit();
+};
+$('headline').onclick = () => {
+  promptBox.value = 'Change headline to Midnight';
+  promptBox.focus();
+  promptBox.setSelectionRange(promptBox.value.indexOf('Midnight'),promptBox.value.length);
+};
+$('new').onclick = () => {
+  creating = !creating;
+  $('new').lastChild.textContent = creating ? 'Keep editing' : 'New site';
+  promptBox.value = '';
+  promptBox.placeholder = creating ? 'Describe your website…' : 'Describe a change…';
+  note(creating ? live ? 'Your new site will replace the preview. Undo returns here.'
+       : 'Offline demo. Open Code and paste a complete page, or use the local server for AI generation.' : '');
+  if (creating && !live) {showCode(true);$('source').focus();$('source').select();}
+  else {if (!creating) $('source').value=pages[index].html;showCode(false);promptBox.focus();}
+  buttons();
+};
+async function status(explain=false) {
+  const previous = live;
+  try { live = local && (await (await fetch('/status')).json()).ready; }
+  catch { live = false; }
+  $('mode').textContent = live ? 'Local AI' : 'Offline demo';
+  $('mode').classList.toggle('live',live);
+  if (previous !== live && !creating) promptBox.placeholder = live ? 'Describe a change…' : 'Try “Change headline to Midnight”';
+  buttons();
+  if (explain) note(live ? 'Qwen 2.5 Coder 14B runs locally. The two quick edits are instant.'
+    : 'Use the quick edits or Code. Free-form prompts need the local Petrable server and Qwen 2.5 Coder 14B in Ollama.');
+}
+$('mode').onclick = () => status(true);
+promptBox.onkeydown = event => {
+  if (event.key === 'Enter' && !event.shiftKey && !event.isComposing) {
+    event.preventDefault();
+    if (!running) $('composer').requestSubmit();
+  }
+};
+$('composer').onsubmit = async event => {
+  event.preventDefault();
+  if (running) return running.abort();
+  const request = promptBox.value.trim();
+  if (!request) return promptBox.focus();
+  if ($('source').value !== pages[index].html) return note('Apply your code changes first.');
+  const previous = creating ? '' : pages[index].html;
+  const title = request.match(/^(?:change |set )?(?:the )?headline (?:to )?(.{1,60})$/i);
+  if (title && /<h1>[^<]*<\/h1>/i.test(previous)) {
+    return save(previous.replace(/<h1>[^<]*<\/h1>/i,()=>'<h1>'+plain(title[1])+'</h1>'),request,'Changed the headline.');
+  }
+  if (/^(ocean blue|warm orange)$/i.test(request) && previous.includes('--accent:')) {
+    const value = /blue/i.test(request) ? '#2376eb' : '#fa590d';
+    return save(previous.replace(/--accent:#[a-f0-9]{6}/i,'--accent:'+value),request,'Changed the accent colour.');
+  }
+  if (!live) return status(true);
+  running = new AbortController();
+  buttons();note();
+  const start = performance.now();
+  const seconds = () => Math.round((performance.now()-start)/1000);
+  const progress = () => $('activity').textContent = (creating ? 'Building' : 'Editing')+' · '+seconds()+'s';
+  progress();
+  const clock = setInterval(progress,500);
+  try {
+    const response = await fetch('/build',{method:'POST',headers:{'Content-Type':'application/json'},
+      signal:running.signal,body:JSON.stringify({prompt:request,previous})});
+    const data = await response.json();
+    if (!response.ok) throw Error(data.error || 'Try a shorter request or site.');
+    save(data.html,request,'Updated your preview in '+seconds()+'s with '+data.model+'.',creating);
+  } catch (error) { note(running.signal.aborted ? 'Stopped. Your last version is safe.' : error.message); }
+  finally { clearInterval(clock);$('activity').textContent='';running=null;buttons(); }
+};
+// The public demo links back to the source. A downloaded copy needs no network.
+if (location.protocol === 'https:' && location.pathname.startsWith('/petrable-open/')) {
+  const link = document.createElement('a');
+  link.href = 'https://github.com/kafworlddigital/petrable-open#run-local-ai';
+  link.textContent = 'Run local AI ↗';
+  link.target = '_blank';
+  link.rel = 'noopener noreferrer';
+  $('activity').append(link);
+}
+save(starter,'Make a vinyl shop for Side B Records. Feature a record of the week and a working bag.',
+     'Your sample shop is ready. Try the £19 edit, then add a record to the bag.',true);
+status();
+</script>
+</body>
+</html>
