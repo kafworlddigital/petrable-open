@@ -44,3 +44,14 @@ test('a stale gallery link or an older tour fails the release check', async () =
   stale.pages[tour] = stale.pages[video];
   await assert.rejects(check(watch, stale), /SHA-256 mismatch/);
 });
+
+test('the storefront credits upstream before the first screenshot and links the native build guide', async () => {
+  const readme = (await repo('README.md')).toString();
+  const guide = (await repo('DEVELOPMENT.md')).toString();
+  const intro = readme.split('[![')[0];
+  assert.match(intro, /\[Rilable\]\(https:\/\/github\.com\/rbrown101010\/rilable\)/);
+  assert.match(intro, /Riley Brown/);
+  assert.match(readme, /\(DEVELOPMENT\.md#apple-projects\)/);
+  assert.match(guide, /^## Apple projects$/m);
+  assert.match(readme, /^## Mac and iPhone$/m);
+});

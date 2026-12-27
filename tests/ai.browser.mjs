@@ -7,7 +7,7 @@ import test from 'node:test';
 const {chromium,webkit}=createRequire(import.meta.url)('playwright');
 const base='https://example.test/ai/';
 const root=resolve(process.env.PETRABLE_AI_DIR||'dist/ai');
-const types={mjs:'text/javascript',js:'text/javascript',wasm:'application/wasm',html:'text/html;charset=utf-8'};
+const types={webmanifest:'application/manifest+json',png:'image/png',mjs:'text/javascript',js:'text/javascript',wasm:'application/wasm',html:'text/html;charset=utf-8'};
 for(const engine of [chromium,webkit]){
   test('no automatic weights, no hidden fallback, stop and explicit switching in '+engine.name(),async t=>{
     const browser=await engine.launch(engine===chromium && process.env.CHROME_CHANNEL ? {channel:process.env.CHROME_CHANNEL}:{});
@@ -29,6 +29,25 @@ for(const engine of [chromium,webkit]){
       return route.abort('failed').catch(()=>{});
     });
     await page.goto(base);
+    const home = await page.locator('link[rel=manifest]').getAttribute('href');
+    assert.equal(home, './app.webmanifest');
+    const metadata = JSON.parse(readFileSync(resolve(root,home),'utf8'));
+    assert.equal(metadata.display,'standalone');
+    assert.equal(metadata.name,'Petrable');
+    for (const path of [metadata.scope, metadata.start_url, metadata.id]) {
+      assert.equal(new URL(path, new URL(home, base)).href, base, 'Launch the AI edition, including at a subpath');
+    }
+    const touch = await page.locator('link[rel=apple-touch-icon]').getAttribute('href');
+    assert.equal(touch,'./petrable-180.png');
+    for (const icon of [...metadata.icons, {src:touch,sizes:'180x180'}]) {
+      const size = await page.evaluate(async src => {
+        const image = new Image();
+        image.src = src;
+        await image.decode();
+        return image.naturalWidth+'x'+image.naturalHeight;
+      },icon.src);
+      assert.equal(size,icon.sizes);
+    }
     await page.locator('#mode').filter({hasText:'Browser AI'}).waitFor();
     assert.equal(other.length,0);
     const prompt='Build a bakery called North Star in Glasgow';

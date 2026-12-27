@@ -50,7 +50,9 @@ The preview runs generated JavaScript. Review the code before opening exports or
 
 ## Apple projects
 
-The iOS and macOS source projects have their own native interface. These older screens show developer builds with sample settings. There is no signed Apple installer or App Store release here.
+These are native Swift apps. The screenshots below show development builds with sample settings. The [web app](https://kafworlddigital.github.io/petrable-open/ai/) in the films runs separately in the browser. To add it to the Dock or Home Screen, see [Mac and iPhone](README.md#mac-and-iphone).
+
+The native projects target Apple silicon Macs running macOS 14 or later and iPhones running iOS 17 or later. We compiled an unsigned Mac release and ran six offline tests in the iPhone 17 simulator on iOS 26.5. We haven’t verified a physical iPhone installation or tested every supported OS version.
 
 <img src="media/iphone.png" width="30%" alt="Petrable on the iPhone simulator"> <img src="media/models.png" width="30%" alt="Model picker"> <img src="media/checkout.png" width="30%" alt="Offline checkout test with a corrected £80 total">
 
@@ -58,7 +60,7 @@ The iOS and macOS source projects have their own native interface. These older s
 
 The model switcher follows the chosen provider preference, skips unavailable options and can try another eligible route if the generated site fails checks or a request times out. The offline Demo Toolkit works with the sample configuration.
 
-On a Mac with Xcode, XcodeGen and an installed iOS simulator, run these commands in a fresh clone.
+Use a fresh clone of this repository. The local web ZIP does not include these projects. Install Xcode and XcodeGen on a Mac, then run these commands. Allow Xcode to resolve the ConvexMobile Swift package.
 
 ```sh
 cd ios
@@ -67,7 +69,11 @@ xcodegen generate
 open Forge.xcodeproj
 ```
 
-Choose **Forge** and an iPhone simulator for iOS, or **KeithableMac** and My Mac for macOS. For an unsigned local Mac build from the same folder, run the following.
+* For Mac, choose **KeithableMac → My Mac** in Xcode and click Run.
+* For an iPhone simulator, install the iOS runtime, select **Forge** and choose an iPhone simulator.
+* To try a physical iPhone, set your own bundle identifier and signing team in **Signing & Capabilities**. Follow [Apple’s device setup](https://developer.apple.com/documentation/xcode/running-your-app-on-simulated-or-physical-devices), including Developer Mode, then choose the connected device and run **Forge**.
+
+For an unsigned local Mac build from the same folder, run the following.
 
 ```sh
 xcodebuild -project Forge.xcodeproj -scheme KeithableMac -configuration Release -destination 'generic/platform=macOS' CODE_SIGNING_ALLOWED=NO build
