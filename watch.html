@@ -2,19 +2,29 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Petrable · Films</title>
+<title>Petrable · Films and screenshots</title>
 <link rel="icon" href="data:,">
 <style>
 *{box-sizing:border-box}body{margin:0;color:#12161c;background:#9ccbff;font:500 18px/1.35 system-ui,sans-serif}main{margin:auto;width:min(94%,1260px);padding:3vh 0}header,footer,nav{display:flex;gap:12px 22px;justify-content:space-between;align-items:center;flex-wrap:wrap}h1{font-size:clamp(29px,4vw,54px);letter-spacing:-.06em;margin:0;font-weight:850}a{color:inherit;font-weight:650;text-underline-offset:.25em}nav a{font-size:16px;text-decoration:none;padding:.6em 0}a[aria-current]{border-bottom:3px solid #1616ef}video{display:block;margin:2.4vh auto;width:100%;height:auto;max-height:71vh;aspect-ratio:16/9;border-radius:14px;background:#0d0d10}footer a:first-child{color:#fff;background:#1616ef;padding:.7em 1.4em;border-radius:12px;text-decoration:none}p{font-size:15px;color:#20344d;margin-top:20px}
+h2{font-size:clamp(26px,3vw,42px);letter-spacing:-.055em;margin:0 0 .65em}section{margin-top:48px;padding:30px 0;border-top:1px solid #12161c45}.gallery{display:grid;grid-template-columns:minmax(0,1fr) minmax(140px,29%);gap:clamp(10px,2vw,28px);margin-bottom:36px}.gallery a{display:block;text-decoration:none}.gallery img{display:block;width:100%;height:auto;border-radius:12px;margin-bottom:8px;box-shadow:0 2px 9px #12417724}.gallery small{font-size:15px}section p{max-width:72ch}nav{gap:clamp(14px,2.2vw,32px)}
+@media(max-width:660px){.gallery{grid-template-columns:1fr}.gallery a:nth-child(2){width:70%;margin:0 auto}nav a,footer a{font-size:14px}footer a:first-child{width:100%;text-align:center}}
 </style>
-<main><header><h1>Petrable</h1><nav><a id="short" href="watch.html">20s trailer</a><a id="tour" href="watch.html?tour">60s tour</a></nav></header>
-<video controls playsinline preload="metadata" poster="cover.png" aria-label="Petrable product demonstration" src="petrable-short.mp4"></video>
-<footer><a href="./">Try the demo ↗</a><a id="download" href="petrable-short.mp4" download>Download film</a><a href="https://github.com/kafworlddigital/petrable-open">Source on GitHub</a></footer>
-<p>Watch a local AI edit take a record from £24 to £19. The bag reflects the new price. The tour also shows the phone preview, code editor, HTML export and Apple developer builds. Instrumental soundtrack. No dialogue.</p>
+<main><header><h1>Petrable</h1><nav><a id="short" href="watch.html">20s trailer</a><a id="tour" href="watch.html?tour">60s tour</a><a href="#screenshots">Screenshots</a></nav></header>
+<video controls playsinline preload="metadata" poster="cover.png?v=15" aria-label="Petrable product demonstration" src="petrable-short.mp4?v=15"></video>
+<footer><a href="./">Build your site ↗</a><a id="download" href="petrable-short.mp4?v=15" download>Download film</a><a href="https://github.com/kafworlddigital/petrable-open">Source on GitHub</a></footer>
+<p>Type a brief for Golden Hour, a bakery in Brighton. Watch the page take shape, preview it on a phone and download the HTML. The full tour also replays a saved £19 price edit in the Side B shop. Recorded in Petrable with edited timing and cursor movement. Music only.</p>
+<section id="screenshots">
+<h2>Side B Records</h2>
+<div class="gallery"><a href="desktop.png"><img loading="lazy" width="1512" height="956" src="desktop.png" alt="Side B record shop in the desktop builder"><small>Desktop browser</small></a><a href="mobile-side.png"><img loading="lazy" width="390" height="844" src="mobile-side.png" alt="Record player and bag at phone width"><small>Phone width</small></a></div>
+<h2>Golden Hour</h2>
+<p>Try the same prompt in <a href="./">Petrable</a>. “Build a bakery called Golden Hour in Brighton with a menu and a booking button”</p>
+<div class="gallery"><a href="bakery.png"><img loading="lazy" width="1512" height="956" src="bakery.png" alt="Golden Hour bakery in the desktop builder"><small>Desktop browser</small></a><a href="mobile.png"><img loading="lazy" width="390" height="844" src="mobile.png" alt="Golden Hour bakery at phone width"><small>Phone width</small></a></div>
+<p>Captured in the browser at two viewport sizes. Instant build uses built-in page designs and sample text. The booking button prepares a draft. You can edit the source or <a href="https://github.com/kafworlddigital/petrable-open#run-local-ai">run a local AI model</a> for custom code.</p>
+</section>
 </main>
 <script>
-const tour = location.search === '?tour';
+const tour = new URLSearchParams(location.search).has('tour');
 document.getElementById(tour?'tour':'short').setAttribute('aria-current','page');
-if (tour) document.querySelector('video').src=document.getElementById('download').href='petrable-tour.mp4';
+if (tour) document.querySelector('video').src=document.getElementById('download').href='petrable-tour.mp4?v=15';
 </script>
 </html>
