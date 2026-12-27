@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'unsafe-inline'; img-src data:; frame-src 'self' about:; connect-src 'self' https://huggingface.co https://*.cdn.hf.co https://*.xethub.hf.co; base-uri 'none'; form-action 'none'">
+<title>Petrable · Browser AI</title>
+<link rel="icon" href="data:,">
+<style>
+:root{--sky:#9ccbff;--ink:#12161c;--secondary:#46546b;--blue:#1616ef;--ice:#e9eff7;--line:#c6d0df;--pad:clamp(14px,1.45vw,24px);--radius:13px;font:16px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:var(--ink)}
+*{box-sizing:border-box}
+body,h1,p{margin:0}
+body{display:grid;grid-template-rows:auto minmax(0,1fr);height:100vh;height:100dvh;overflow:hidden}
+button,textarea{font:inherit;letter-spacing:inherit;color:inherit}
+button{background:none;border:none;padding:8px 12px;border-radius:10px;min-height:40px;display:inline-flex;align-items:center;justify-content:center;gap:9px;cursor:pointer;font-weight:600;touch-action:manipulation}
+button:not(:disabled):hover{background-color:#0e347510}
+button:disabled{opacity:.37;cursor:default}
+:focus-visible{outline:3px solid #245df6;outline-offset:2px}
+[hidden]{display:none!important}
+svg{width:22px;height:22px;stroke:currentColor;stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+header,.brand,.controls,.heading,.bar,.tabs,.devices,.bottom,.examples{display:flex;align-items:center}
+header,.heading,.bottom{justify-content:space-between}
+header{min-height:65px;padding:9px var(--pad);background:var(--sky);border-bottom:1px solid #85b1de;gap:10px}
+.brand{font-weight:750;letter-spacing:-1.2px;font-size:29px;gap:10px;line-height:1.22}
+.brand svg{stroke:none;width:29px;height:34px}
+#name{margin-right:auto;margin-left:24px;border-left:1px solid #12161c55;padding-left:28px;font-size:21px;letter-spacing:-.6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
+.controls{gap:6px}
+.primary{background:var(--blue);color:white}
+.primary:not(:disabled):hover{background:#1010c8}
+#download{margin-left:10px;padding-inline:18px;font-size:17px}
+main{display:grid;grid-template-columns:clamp(310px,27vw,430px) minmax(0,1fr);min-height:0}
+aside{display:flex;flex-direction:column;padding:24px 14px 10px;min-height:0;min-width:0;border-right:1px solid var(--line)}
+.heading{padding:0 8px}
+h1{font-size:25px;letter-spacing:-.8px}
+#mode{display:flex;align-items:center;gap:8px;font-size:14px;min-height:34px;padding:0 4px}
+#mode:before{content:'';width:10px;height:10px;border-radius:100%;background:#497097}
+#mode.ready:before{background:#168342}
+#thread{min-height:0;overflow:auto;flex:1;scrollbar-width:thin;padding:2px 4px 12px;font-size:clamp(16px,1.33vw,20px);letter-spacing:-.24px;overflow-wrap:anywhere}
+.mine{margin:24px 0 0 7%;padding:13px 16px;background:#dfebfe;border-radius:16px 16px 4px 16px}
+.reply{display:flex;gap:18px;margin:30px 6px 0}
+.reply:before{content:"";display:block;flex:none;background:var(--blue);width:16px;height:16px;transform:rotate(45deg);border-radius:2px;margin:5px 3px}
+#sale{align-self:flex-start;color:var(--blue);margin:0 4px;padding:6px 0;min-height:32px;font-size:15px}#sale:before{content:"▷";font-size:17px}.examples{gap:10px;padding:10px 4px 20px;flex-wrap:wrap}
+.examples button,.devices{border:1px solid #b9c3d2;background:#fff}
+.examples button{font-size:14px;min-height:37px;font-weight:500}
+#composer{border:1.5px solid var(--blue);border-radius:16px;display:flex;align-items:center;padding:10px 11px 10px 14px;gap:6px;box-shadow:0 3px 15px #1616ef20}
+#composer:focus-within{box-shadow:0 0 0 3px #1616ef23}
+#prompt{resize:none;width:100%;outline:none;border:none;line-height:1.45;padding:4px 0;height:67px}
+#submit{width:36px;min-height:36px;padding:0;flex-shrink:0}
+.bottom{padding-top:10px}
+#activity a{color:var(--blue);font-weight:600;text-decoration:none}#activity a:hover{text-decoration:underline}#feedback.error{color:#84220b}#feedback{color:#29486a;font-size:14px;padding:4px 6px;max-height:90px;overflow-y:auto}
+#activity{font-size:14px;color:var(--secondary);padding-right:3px}
+section{display:flex;flex-direction:column;min-width:0;min-height:0;background:var(--ice);padding:0 var(--pad) 14px}
+.bar{height:74px;flex-shrink:0;gap:12px}
+.tabs{gap:12px}
+.tabs button{color:var(--secondary);border-radius:0;border-bottom:3px solid transparent;font-size:18px;padding:7px 10px}
+.tabs [aria-pressed=true]{border-color:var(--blue);color:var(--ink)}
+.devices{margin-left:auto;border-radius:11px}
+.devices button{width:54px}
+.devices [aria-pressed=true]{background:#e2eeff;color:var(--blue);box-shadow:0 0 0 1px var(--blue)}
+#apply{margin-left:auto}
+iframe,#source{display:block;margin:auto;min-height:0;flex:1;width:100%;border-radius:var(--radius);border:1px solid var(--line);background:white;box-shadow:0 1px 2px #0918380a}
+iframe.phone{max-width:390px}
+#source{font:14px/1.55 Consolas,monospace;padding:20px;resize:none}
+@media(max-width:760px){
+  header{min-height:55px;padding:6px 10px}
+  .brand{font-size:23px;gap:6px}.brand svg{width:23px}
+  #name{display:none}
+  .controls{gap:0}.controls button{padding:6px 9px}
+  #download{font-size:13px;margin-left:4px;padding:6px 10px;gap:5px}#download svg{width:17px}
+  main{display:flex;flex-direction:column-reverse;min-height:0}
+  section{flex:1;padding:0 8px 8px}
+  .bar{height:48px}.tabs button{font-size:15px;min-height:36px;padding:5px 9px}
+  .devices button{width:42px;min-height:32px}
+  .devices svg{width:18px;height:18px}
+  aside{padding:6px 10px max(7px,env(safe-area-inset-bottom));border:0;display:grid;grid-template-columns:1fr auto;gap:5px;max-height:44dvh;overflow:auto}
+  .heading{grid-column:1;padding:0 2px;justify-content:flex-start;gap:12px}
+  h1{font-size:19px}
+  #mode,.bottom button{font-size:13px;min-height:32px;padding:2px 4px}
+  #thread{display:none}
+  #composer,.examples,#feedback{grid-column:1/-1}
+  #sale{grid-column:1/-1;margin:0 2px;justify-content:flex-start} .examples{padding:0 0 4px;gap:8px}
+  .examples button{min-height:33px;padding:4px 10px;font-size:13px}
+  #prompt{height:36px}
+  #composer{padding:7px 9px 7px 12px}
+  .bottom{grid-row:1;grid-column:2;padding:0;gap:4px}
+  #activity{font-size:12px}#apply{font-size:14px;min-height:32px;padding:4px 10px}
+}
+@media(max-width:375px){#activity a{display:none}#download span{display:none}.controls button{min-width:38px}.devices{display:none}}
+@media(max-height:540px){#sale,.examples{display:none}.bar{height:44px}header{min-height:48px;padding-block:4px}}
+
+#aiInfo{font-size:13px;color:var(--secondary);padding:4px 3px 12px;display:flex;flex-wrap:wrap;align-items:center;gap:3px 12px;grid-column:1/-1}
+#aiInfo button,#alternate{font-size:14px;color:var(--blue);min-height:34px;padding:4px 0}
+#aiInfo button{border:1px solid #b9c3d2;border-radius:10px;padding:6px 11px}
+#aiHelp{display:block;margin-top:2px}#termsAI{font-size:12px;color:var(--secondary)}
+#mode:before{background:#1616ef}
+#feedback{font-variant-numeric:tabular-nums}
+@media(max-width:760px){#aiInfo{padding:0 2px;gap:4px 8px;font-size:12px}#aiHelp{margin:0;width:auto}#aiInfo button{padding:4px 8px;font-size:12px;min-height:30px}#alternate{font-size:12px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><svg viewBox="0 0 30 34" aria-hidden="true"><path fill="#1616ef" d="M2 6 8 0h21v12l-6 6h-7l-4-4v12L2 34z"/><path fill="#476aff" d="M8 0h21v12l-6 6z"/><path fill="#fff" d="m2 6 6-6 15 18h-7z" opacity=".56"/></svg>Petrable</div>
+ <div id="name"></div>
+ <div class="controls">
+  <button id="undo" aria-label="Undo" title="Undo"><svg viewBox="0 0 24 24"><path d="m9 4-6 6 6 6M4 10h11a6 6 0 0 1 0 12"/></svg></button>
+  <button id="redo" aria-label="Redo" title="Redo"><svg viewBox="0 0 24 24"><path d="m15 4 6 6-6 6m5-6H9a6 6 0 0 0 0 12"/></svg></button>
+  <button class="primary" id="download" aria-label="Download site" title="Download site"><svg viewBox="0 0 24 24"><path d="M12 2v14m-6-6 6 6 6-6M2 16v5h20v-5"/></svg><span>Download site</span></button>
+ </div>
+</header>
+<main>
+ <aside>
+  <div class="heading"><h1>Build</h1><button id="mode" title="How it works and check for on-device AI">Instant build</button></div>
+  <div id="thread" role="log"></div>
+  <button id="sale" hidden>Replay £19 edit</button>
+  <div class="examples" id="examples">
+   <button id="colour">Ocean blue</button><button id="headline">Change headline</button>
+  </div>
+  <div id="suggestions" class="examples" hidden>
+   <button id="tint">Make it blue</button><button id="faq">Add an FAQ</button><button id="polish" hidden>Rewrite with AI</button>
+  </div>
+  <div id="aiInfo"><button id="exampleAI" type="button">Try an idea</button><span id="aiHelp">First AI build loads about 247 MB</span><a id="termsAI" href="./LFM-LICENSE.txt" target="_blank" rel="noopener">Model licence ↗</a></div>
+  <div id="feedback" role="status" hidden></div>
+  <form id="composer">
+   <textarea id="prompt" maxlength="1600" placeholder="Describe a website or a change…" aria-label="Website request"></textarea>
+   <button id="submit" class="primary" aria-label="Send request"><svg viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></button>
+  </form>
+  <div class="bottom"><button id="new"><svg viewBox="0 0 24 24"><path d="M3 12h18M12 3v18"/></svg>New site</button><span id="activity" aria-live="polite"></span></div>
+ </aside>
+ <section aria-label="Website workspace">
+  <div class="bar">
+   <div class="tabs"><button id="preview" aria-pressed="true">Preview</button><button id="code" aria-pressed="false">Code</button></div>
+   <div class="devices" id="devices">
+    <button id="wide" aria-pressed="true" title="Desktop" aria-label="Desktop"><svg viewBox="0 0 24 24"><rect x="1" y="2" width="22" height="15" rx="2"/><path d="M12 17v5M7 22h10"/></svg></button>
+    <button id="phone" aria-pressed="false" title="Phone" aria-label="Phone"><svg viewBox="0 0 24 24"><rect x="6" y="1" width="12" height="22" rx="2"/></svg></button>
+   </div>
+   <button id="apply" hidden class="primary">Apply code</button>
+  </div>
+  <iframe id="canvas" title="Site preview" sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe>
+  <textarea id="source" hidden spellcheck="false" aria-label="Website HTML"></textarea>
+ </section>
+</main>
+<script id="browser-modules">
+// A small nearest-centroid text classifier for layout selection. The training
+// examples are part of the app. No model files, providers or user data needed.
+const Brief = (() => {
+  const examples = {
+    bakery: 'bakery baker patisserie bakeshop baking pastries patissier bread brioche sourdough bagels cupcakes cakes croissants dough buns biscuits pies bakehouse loaves cookies confectionery wedding cakes',
+    restaurant: 'restaurant bistro trattoria pizzeria takeaway catering supper club fine dining sushi burgers tacos pizza curry noodle steakhouse kitchen food truck pasta vegan chef diner brunch tapas seafood ramen pub eatery',
+    cafe: 'coffee roastery espresso cafe café tea tearoom latte beans roasters matcha barista cappuccino chai brew coffeehouse café coffee shop',
+    portfolio: 'photography photographer designer design studio creative portfolio wedding portraits artist illustration illustrator filmmaker cinematographer videographer architect artwork gallery paintings painter graphic designer visual work projects freelancer ceramics exhibition showreel prints',
+    fitness: 'gym yoga pilates personal training wellness fitness classes boxing workout cycling running studio trainer strength coach stretching crossfit martial arts meditation exercise spin sports club',
+    service: 'plumber plumbing professional roofing repairs electrician gardener landscaping agency cleaning consultant accountants legal lawyers construction landscaping window washing barber hair salon tattoo spa massage dentist therapist clinic tutoring freelance services dog grooming pet sitter dog walker car detailing decorating mechanic handyman contractor removals boiler repairs get a quote',
+    event: 'conference festival meetup wedding invitation event tickets gathering speaker talks workshops fair convention market party anniversary rsvp birthday ceremony conference summit venue fundraiser programme lineup concert weekend',
+    travel: 'travel hotel stays cottage getaway destination camping tours accommodation lodge coastal retreat cabins holiday resort beach trip hostel adventure mountain rental guesthouse tourism glamping rooms',
+    store: 'shop ecommerce store online shopping products selling sell catalogue boutique clothing brand sneakers checkout cart jewellery candles furniture fashion merch gifts apparel order bags florist flowers pottery skateboard sneakers trainers skincare baskets watches tshirts handmade',
+    music: 'band musician singer songwriter dj music album records vinyl gig songs artist sound producer tour band rehearsal concert studio recording podcast audio radio tracks sessions jazz listening releases',
+    tech: 'app software launch SaaS productivity developer startup digital AI platform newsletter analytics tool technology tools dashboard automation developer waitlist cloud mobile API tracker teams plugin early access beta calendar code open source',
+  };
+  const words = s => s.normalize('NFKC').toLowerCase().match(/\p{L}{2,}/gu) || [];
+  function features(text) {
+    const counts = new Map();
+    for (const w of words(text)) {
+      const stem = w.length>4 ? w.replace(/s$/,'') : w;
+      const add = (k,v) => counts.set(k, (counts.get(k)||0)+v);
+      add(stem,1);
+      const padded = '^'+stem+'$';
+      for (let i=0;i+3<=padded.length;i++) add('~'+padded.slice(i,i+3),.18);
+    }
+    return counts;
+  }
+  const docs = Object.entries(examples).map(([label,text])=>[label,features(text)]);
+  const weights = new Map();
+  for (const [,doc] of docs) for (const term of doc.keys()) weights.set(term,1+(weights.get(term)||0));
+  const idf = k => Math.log(1+docs.length/weights.get(k));
+  function vector(doc) {
+    const v = new Map();
+    for (const [k,n] of doc) if (weights.has(k)) v.set(k, Math.sqrt(n)*idf(k));
+    const norm = Math.hypot(...v.values()) || 1;
+    for (const [k,n] of v) v.set(k,n/norm);
+    return v;
+  }
+  const centers = docs.map(([k,d])=>[k,vector(d)]);
+  function category(text) {
+    text = text.replace(/^(?:(?:please|can you|could you)\s+)?(?:design|build|make|create|generate)\s+/i,'');
+    // Give the primary subject more weight than incidental details or names.
+    const subject = text.split(/\s+(?:called|named|with|featuring|including)\s+|[.,!]/i)[0];
+    const q = features(subject+' '+text);
+    if (![...q.keys()].some(k=>!k.startsWith('~') && weights.has(k))) return;
+    const v = vector(q);
+    const scores = centers.map(([k,d])=>[k, [...v].reduce((sum,[term,n])=>sum+n*(d.get(term)||0),0)])
+      .sort((a,b)=>b[1]-a[1]);
+    if (scores[0][1]>.085 && scores[0][1]-scores[1][1]>.012) return scores[0][0];
+  }
+  // A new brief and a follow-up edit should never replace each other silently.
+  function startsSite(text, sample) {
+    if (/^(?:please\s+)?(?:change|replace|update|add|remove|set|switch|turn|rename|delete|rework|edit|swap|show|hide|use|move|increase|reduce|put|adjust|give (?:it|this)|make (?:it|this|the|that|everything)|can you (?:add|change|set|remove|make it))\b/i.test(text)) return false;
+    if (/^(?:(?:please|can you|could you|i(?:'d|’d) like (?:you )?to)\s+)*(?:build|create|design|generate|make|start|invent|i want|i need|new (?:site|website))\b/i.test(text)) return true;
+    return /^(?:an? |my |our )?.{0,68}\b(?:website|web site|landing page|homepage|site for|portfolio for|called|named)\b/i.test(text) ||
+      (sample && !/^(?:the |more |less |bigger|smaller|dark|light|background|headline|price|colou?r|title|accent)/i.test(text));
+  }
+  return {category,startsSite};
+})();
+
+// Small offline compiler for Petrable. The optional plan supplies text, never markup.
+const Instant = (() => {
+  const clean = (x,n=120) => typeof x === 'string' ? x.replace(/\s+/g,' ').trim().slice(0,n) : '';
+  const esc = x => String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+  const label = x => x.trim().replace(/^[“"‘']|[”"’.']$/g,'').trim();
+  const cap = x => x.charAt(0).toUpperCase()+x.slice(1);
+  const colours = {navy:'#273797',blue:'#2456ef',ocean:'#1167ae',sky:'#7bceff',pink:'#f29cc5',coral:'#ff7767',purple:'#9259dc',lavender:'#bca8f9',violet:'#794bdd',teal:'#008784',turquoise:'#3bd8c7',mint:'#80efbd',sage:'#98ac7d',green:'#228253',lime:'#c9ed5b',red:'#d73324',burgundy:'#8c223e',maroon:'#822322',yellow:'#ffdd4c',gold:'#f3b442',orange:'#ff832e',brown:'#864323',cream:'#fff2cf',white:'#ffffff',black:'#141417',grey:'#767676',gray:'#767676'};
+  function colour(text) {
+    const hex=text.match(/#[a-f\d]{6}\b/i);
+    if (hex) return hex[0];
+    for (const word of text.toLowerCase().split(/[^a-z]+/)) if (Object.hasOwn(colours,word)) return colours[word];
+  }
+  // pattern, accent, headline, standfirst, section, sample items
+  const styles = {
+    bakery:[/\b(baker(?:y|ies|s)?|pastr(?:y|ies)|bread|cakes?|croissants?|sourdough|patisserie)\b/i,'#ff922e','Fresh from the oven.','Slow-fermented loaves, golden croissants and a little something sweet.','On the menu',['Butter croissant|Flaky layers, golden tips and a soft centre.|3.5','Country sourdough|Stoneground flour and a dark, caramelised crust.|5','Cardamom bun|Freshly ground spice and a twist of orange zest.|4']],
+    cafe:[/\b(caf[eé]s?|coffee|espresso|roaster[s y]?|tea shop)\b/i,'#efa059','One more cup.','Small-batch coffee, loose-leaf teas and something sweet to go with them.','At the counter',['Flat white|Double espresso and silky steamed milk.|3','Cold brew|Slow steeped, poured over ice.|4','Chai|Black tea, ginger and cinnamon.|3.5']],
+    restaurant:[/\b(restaurants?|bistros?|diner|pizza|burgers?|sushi|food|kitchen|brunch|bar|pub|tacos?|menu|dining)\b/i,'#fa5534','Pull up a chair.','Share a few plates, stay for dessert.','Menu',['To start|A small plate to share.|6','The main event|Our pick of the day with seasonal sides.|14','Something sweet|A little extra for the table.|7']],
+    store:[/\b(stores?|shops?|shopfront|sell\w*|buy|boutique|products?|e-?commerce|merch\w*|clothing|jewell?ery|pottery|ceramics|cart)\b/i,'#f3714b','The collection.','Choose a favourite or put a set together.','Shop the range',['Original|The classic edition.|24','Mini|A smaller version for the road.|15','The duo|Two favourites in one set.|35']],
+    fitness:[/\b(yoga|fitness|gym|pilates|training|trainer|boxing|wellness|dance|workout|running)\b/i,'#d5fa46','Find your pace.','Start slow, build strength and make time for movement.','Classes',['Foundations|Start with the essential movements.','Flow|Link the movements into a continuous sequence.','Reset|Slow stretches and a little breathing space.']],
+    music:[/\b(music\w*|dj|band|vinyl|concerts?|albums?|records?)\b/i,'#fa6839','Turn it up.','From the first soundcheck to the final encore.','On rotation',['Side A|The opening set.','Side B|Late night selections.','Encore|One more for the road.']],
+    travel:[/\b(travel|tours?|holiday|hotel|adventures?|hiking|airbnb|villa|cabin|retreat|stay|surf|camping)\b/i,'#ffb23d','Out of office.','Plan a few days away from the everyday.','Plan your trip',['Morning|Head out before the crowds.','Afternoon|Take the scenic route back.','Evening|Settle in and watch the sun go down.']],
+    portfolio:[/\b(portfolio|creative|artists?|illustrat\w+|architect\w*|design\w*|photograph\w*|freelance\w*|developer|videograph\w*)\b/i,'#ef6338','Selected work.','A collection of independent projects, commissions and experiments.','Projects',['01 / Personal|An ongoing study in light and shadow.','02 / Commissions|Work made in collaboration.','03 / Studies|Small experiments in form and colour.']],
+    event:[/\b(events?|conference|festivals?|meetup|workshop|tickets?|wedding|party|rsvp)\b/i,'#aa81f9','See you there.','Join us for a day of conversation and good company.','Programme',['Gather|Arrive, settle in and say hello.','Main session|The centrepiece of the day.','Afterwards|Stay for an informal get-together.']],
+    tech:[/\b(app|software|startup|saas|platform|tool|tech\w*|ai)\b/i,'#5799ff','Make it click.','Bring your ideas together in one workspace.','How it works',['Collect|Keep your notes together.','Organise|Turn loose ideas into a plan.','Share|Show your team what comes next.']],
+    service:[/\b(services?|consult\w*|plumb\w*|electric\w*|carpent\w*|salon|barber\w*|hair\w*|clean\w*|agency|landscap\w*|garden\w*|repair\w*|detail\w*|groom\w*|mechanic|dental|dentist|lawyer|coach\w*|dog walk\w*|business)\b/i,'#ffc541','Let’s get started.','Tell us what you need and choose the right service for you.','Services',['Consultation|Talk through the options.','Individual visit|Arrange a one-off appointment.','Regular care|Plan a series of visits.']],
+    general:[/.*/,'#46bfab','Welcome.','Take a closer look.','Explore',['About|A short introduction.','Highlights|Discover what’s happening.','Get involved|Send us your questions or ideas.']]
+  };
+  function field(text, key) {
+    return label(text.match(new RegExp('\\b(?:'+key+')\\b\\s*(?:(?:is|to|that says|saying|of)\\s+|[:=]\\s*)?(?:["“]([^"”]+)["”]|(.+?)(?=\\s+(?:in|on a|on an|with|and|using|for|based|featuring|selling|offering|that|located|called|named|including|serving|from|speciali[sz]ing)\\b|[,.!;]|$))','i'))?.slice(1).find(Boolean)||'');
+  }
+  function sectionsOf(text) {
+    return [...new Set(Array.from(text.toLowerCase().matchAll(/\b(faqs?|about(?: us)?|gallery|pricing|contact(?: us)?|testimonials|our story|opening hours|services|features|menu|products|team|portfolio|events|newsletter|(?:weekly )?(?:schedule|timetable))\b/g),m=>m[1].replace(/ us$/,'').replace(/^faqs$/,'faq').replace(/^(?:weekly )?(?:schedule|timetable)$/,'schedule')))];
+  }
+  function build(brief, plan={}) {
+    const b=clean(brief,1600);
+    if (!b) return null;
+    plan=plan||{};
+    const category=Object.hasOwn(styles,plan.category)?plan.category:Object.keys(styles).find(k=>styles[k][0].test(b));
+    let [,accent,headline,standfirst,section,samples]=styles[category];
+    const given=field(b,'called|named|titled|brand name|site name|name it');
+    const intro=b.split(/\s+(?:with|called|named|located|featuring|using|selling|offering|in|that|based|including|serving)\b|[.,;!]/i)[0];
+    const subject=label(intro.replace(/^.*\b(?:for|about)\s+/i,'').replace(/^(?:please |can you |i (?:need|want) |build |make |create |design |me |a |an |the |my )+/i,'')
+      .replace(/\s+(?:landing page|web ?site|home ?page|page|site)$/i,''));
+    const pottery=/\b(pottery|ceramics?|stoneware)\b/i.test(b);
+    const chess=/\bchess\b/i.test(b);
+    const mono=/\b(black and white|black & white|monochrome)\b/i.test(b);
+    const shopName=b.match(/^([A-Z][^.,!?]{0,28}?)\s+for\s+(?:hand[- ]thrown )?(?:ceramics|pottery)\b/)?.[1];
+    const name=clean(given || clean(plan.name) || shopName || cap(subject) || 'Home',58);
+    const location=clean(field(b,'in|based in|located in')||plan.location,45);
+    const shopping=category==='store'||/\b(cart|basket|bag|add to (?:order|cart)|online shop)\b/i.test(b);
+    const booking=/\b(book(?:ing|ings)?|reserve|reservation|rsvp|tickets?|appointment)\b/i.test(b);
+    const food=['bakery','cafe','restaurant'].includes(category);
+    if (pottery && shopping) {
+      headline='From the wheel.';
+      standfirst='Hand-thrown pottery for everyday rituals, from the first coffee to the last plate.';
+      samples=['Stoneware mug|A wide handle and a satin glaze.|24','Breakfast bowl|Speckled clay with a soft rolled rim.|32','Bud vase|A narrow neck for a single stem.|39'];
+    }
+    if (chess) {
+      headline='Your move.';
+      standfirst='Bring a board or find a partner. Play a friendly game, learn a new opening or take on a puzzle.';
+      section='At the club';
+      samples=['Open play|Sit down for a casual game.','Study group|Work through an opening or a tricky endgame together.','Blitz|Short games against the clock.'];
+    }
+    if (category==='portfolio' && /\b(photo\w*|portraits?)\b/i.test(b)) {
+      standfirst='Portraits, street photography and quiet studies of light.';
+      samples=['01 / Portraits|Faces in natural light.','02 / Streets|Small moments between the crowds.','03 / Still life|Light and shadow in everyday objects.'];
+    }
+    const offering=field(b,'selling|featuring|serving|to sell|offering');
+    if (shopping && !pottery && offering && !/\b(?:cart|contact|book|menu|button|section|page)\b/i.test(offering)) {
+      const product=cap(offering.split(/[£$€]/)[0].trim()).slice(0,52);
+      if (product) {
+        headline=product;
+        standfirst='Explore '+name+' and choose a favourite.';
+        samples=[product+'|The original edition.|24',product+' · Duo|A matching pair.|42',product+' · Gift set|A selection to share.|58'];
+      }
+    }
+    const prices=[...b.matchAll(/([£$€])\s*(\d{1,6}(?:\.\d{1,2})?)/g)];
+    const supplied=Array.isArray(plan.items)?plan.items.filter(item=>clean(item?.title)).slice(0,6):[];
+    let items=supplied.length?supplied.map(i=>[clean(i.title,68),clean(i.description,160),Number(i.price)||0]):samples.map(s=>s.split('|'));
+    if (!supplied.length && prices.length>1) {
+      const priced=prices.map((match,i)=>{
+        const prefix=b.slice(i?prices[i-1].index+prices[i-1][0].length:0,match.index);
+        return label(prefix.split(/[,.:;]|\b(?:menu|featuring|includes?|with|and|serving|selling|offers?)\b/i).at(-1).replace(/(?:\s+(?:for|at)|[–-])?\s*$/i,''));
+      });
+      if (priced.every(x=>x && x.length<54)) items=priced.slice(0,8).map(x=>[cap(x),'']);
+    }
+    items.forEach((row,i)=>{row[2]=Number(prices[i]?.[2]??row[2])||(shopping?24:0)});
+    const description=clean(field(b,'description|subheading|tagline')||clean(plan.description,220)||standfirst,220);
+    const custom=clean(field(b,'headline|heading')||clean(plan.headline),92);
+    const cta=clean(field(b,'(?:cta|button) (?:text|label|saying|that says)')||clean(plan.cta),36);
+    const extra=sectionsOf(b).filter(x=>!section.toLowerCase().includes(x)&&!(food&&x==='menu')&&!(shopping&&x==='products')&&!(category==='portfolio'&&x==='portfolio'));
+    const state={category, name, location, shopping, booking, food, mono,
+      headline:custom || (!chess && (category==='general'||category==='service') ? cap(subject)||name : headline),
+      description, cta:cta || (shopping?'Shop now':food?'View menu':category==='event'?'See programme':category==='portfolio'?'View work':'Explore'),
+      section, items, currency:prices[0]?.[1]||'£', extra, color:colour(b)||colour(clean(plan.color))||accent,
+      dark:/\bdark\b|\bblack background\b/i.test(b), email:b.match(/[\w.+-]+@[\w.-]+\.[a-z]{2,}/i)?.[0]||''};
+    return render(state);
+  }
+  function isSite(html) {return typeof html==='string' && html.includes('id="site-data"')}
+  function edit(html, request) {
+    const s=current(html);
+    if (!s) return null;
+    const b=clean(request,1600);
+    try {
+      const update=colour(b);
+      const change=b.match(/^(?:please )?(?:change |set |update |make |rename |replace )?(?:the |my )?(headline|heading|name|(?:site|brand|business) name|title|button(?: text)?|cta|description|tagline|subheading|location|rename)(?: to| is| as|:)?\s+(.+)$/i);
+      const remove=/\b(remove|delete|hide|drop)\b/i.test(b);
+      if (change&&!/^(?:colou?r|background)\b/i.test(change[2])) {
+        const key=change[1].toLowerCase();
+        const prop=/headline|heading$/.test(key)&&key!=='subheading'?'headline':/name|title/.test(key)?'name':/button|cta/.test(key)?'cta':key==='location'?key:'description';
+        s[prop]=label(change[2]).slice(0,prop==='description'?220:92);
+      } else {
+        if (update) {s.color=update;s.mono=false;}
+        if (/\bdark\b|black background/i.test(b)) s.dark=true;
+        if (/\blight (?:theme|mode|background)|white background/i.test(b)) s.dark=false;
+        if (/\b(book(?:ing|ings)?|reserve|reservation|rsvp|tickets?)\b/i.test(b)) s.booking=!remove;
+        if (/\b(cart|basket|bag|shop)\b/i.test(b)) s.shopping=!remove;
+        const price=b.match(/([£$€])\s*(\d{1,6}(?:\.\d{1,2})?)/);
+        if (price) {
+          s.currency=price[1];
+          const row=s.items.find(r=>b.toLowerCase().includes(r[0].toLowerCase()))||s.items[0];
+          row[2]=Number(price[2]);
+        }
+        for(const x of sectionsOf(b)) {
+          if (remove) s.extra=s.extra.filter(y=>y!==x);
+          else if(!s.extra.includes(x)&&!s.section.toLowerCase().includes(x)) s.extra.push(x);
+        }
+        const email=b.match(/[\w.+-]+@[\w.-]+\.[a-z]{2,}/i);
+        if(email) s.email=email[0];
+      }
+      const next=render(s);
+      return next===html?null:next;
+    } catch {return null}
+  }
+
+  // Hand edits take priority over stale structured data.
+  function current(html) {
+    const data=html?.match(/<script type="application\/json" id="site-data">([^<]+)<\/script>/);
+    if (!data) return null;
+    try {
+      const s=JSON.parse(data[1]);
+      return render(s)===html?s:null;
+    } catch {return null}
+  }
+  function read(html) {
+    const s=current(html);
+    if (!s) return null;
+    return {...s,items:s.items.map(([title,description,price])=>({title,description,price}))};
+  }
+  function update(html, changes) {
+    const s=current(html);
+    if (!s || !changes) return null;
+    for (const k of ['name','headline','description','cta','location','section']) {
+      if (clean(changes[k])) s[k]=clean(changes[k],k==='description'?220:92);
+    }
+    const color=colour(clean(changes.color));
+    if (color) s.color=color;
+    if (typeof changes.layout==='string' && Object.hasOwn(layouts,changes.layout)) s.layout=changes.layout;
+    if (Array.isArray(changes.items)) {
+      const items=changes.items.filter(i=>clean(i?.title)).slice(0,6);
+      if (items.length) s.items=items.map((i,n)=>[clean(i.title,68),clean(i.description,160),Number(i.price)||s.items[n]?.[2]||0]);
+    }
+    return render(s);
+  }
+  const repeat=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
+  const burst=(n,r,R)=>repeat(n,(i)=>{
+    const angle=i*Math.PI*2/n, radius=i%2===0?r:R;
+    return `${Math.round(200+radius*Math.sin(angle))},${Math.round(200+radius*Math.cos(angle))} `;
+  });
+  function bakery() {
+    // Laminated layers repeat on each side of a curved croissant.
+    const half=`<path fill="#c96317" d="M91 153Q29 192 40 258Q43 286 76 313Q100 330 128 311Q80 299 109 264Z"/>
+<path d="M58 219Q28 250 79 291Q91 306 128 311Q96 293 100 254Z" fill="#f69024"/>
+<path d="M107 135Q45 156 49 216Q49 231 61 246Q82 270 112 270Q133 253 149 222Z" fill="#ed8726"/>
+<path d="M80 181Q51 208 60 243Q92 241 109 257L135 222Z" fill="#ffc154" stroke="none"/>
+<path d="M91 178Q47 181 53 221Q92 219 108 250L136 213Z" fill="#ffbd4c"/>
+<path d="M157 106Q84 107 71 177Q70 187 78 194Q107 202 121 237Q128 252 145 250L180 215Z" fill="#ee8124"/>
+<path d="M87 184Q95 138 143 132L159 217L129 234Q113 194 87 184" fill="#ffc352" stroke="none"/>
+<path d="M139 216Q118 173 94 176Q92 151 124 139M126 226Q106 188 82 189M103 258Q79 236 61 237M134 234Q112 197 97 193M61 257Q74 276 93 277M79 287L99 298M101 307L111 311" fill="none" stroke-width="2.5"/>
+<path d="M109 167L111 158M88 209L80 206M77 224L71 223M126 182L121 174M114 211L112 209" stroke="#fff1ac" stroke-width="6"/>`;
+    return `<polygon points="${burst(84,159,181)}" fill="var(--accent)"/>
+<g transform="rotate(-13 200 200)" stroke="#3f2213" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round">
+${half}<g transform="translate(400) scale(-1 1)">${half}</g>
+<path d="M118 123C137 84 257 82 282 123Q267 211 239 235Q200 223 161 235Q126 193 118 123Z" fill="#e8771e"/>
+<path d="M128 120Q201 87 271 123Q259 196 234 223Q191 214 167 225Q145 202 128 120" stroke="none" fill="#ffbf49"/>
+<path d="M153 193Q197 159 247 193M162 207Q193 188 235 202M137 151Q193 103 265 150M141 166Q160 148 192 146M210 145Q236 145 256 159M178 215L188 212M230 211L236 213" fill="none" stroke-width="2.7"/>
+<path d="M155 129L167 123M185 117L192 116M176 168L181 166M211 162L216 163M237 126L242 128" stroke="#fff4ae" stroke-width="7"/>
+</g>`;
+  }
+  function artwork(k) {
+    switch (k) {
+      case 'bakery': return bakery();
+      case 'cafe': return `<circle cx="200" cy="200" r="174" fill="var(--accent)"/><g transform="rotate(-19 200 200)" stroke="#321d18" stroke-width="7"><ellipse cx="200" cy="206" rx="130" ry="127" fill="#ffeccd"/><rect x="277" y="187" width="82" height="37" rx="17" fill="#fff6ed"/><circle cx="200" cy="200" r="103" fill="#fff6ed"/><circle cx="200" cy="200" r="86" fill="#9b4921"/><path fill="#ffe3b8" stroke="none" d="M200 266C178 218 127 243 133 181Q149 212 186 209Q134 179 158 157Q165 182 196 191C136 128 223 116 200 163C186 116 245 134 209 190Q231 183 245 153Q262 192 215 210Q253 204 269 181C276 233 224 215 200 266Z"/></g>`;
+      case 'restaurant': return `<circle cx="200" cy="200" r="177" fill="var(--accent)"/><g fill="#fff0cb" stroke="#30261e" stroke-width="5"><circle cx="200" cy="200" r="141"/><circle cx="200" cy="200" r="109"/><g transform="rotate(-20 200 200)"><ellipse cx="198" cy="203" rx="93" ry="82" fill="#e94f2b"/>${repeat(8,i=>`<path d="M200 197Q144 134 211 127Q242 155 200 197" fill="none" stroke="#ffd659" stroke-width="9" transform="rotate(${i*45} 200 199)"/>`)}<path fill="#498466" d="M200 200Q120 178 145 135Q189 130 200 200M200 200Q205 146 265 169Q260 210 200 200"/></g></g>`;
+      case 'portfolio': return `<rect x="31" y="28" width="337" height="344" fill="var(--accent)"/><circle cx="151" cy="141" r="82" fill="#ffe37d"/><path d="M31 372V215Q236 202 246 372" fill="#1638af"/><path d="M368 61Q189 70 185 372H368" fill="currentColor"/>${repeat(12,i=>`<path d="M206 ${160+i*16}L368 ${44+i*23}" stroke="var(--paper)" stroke-width="4"/>`)}`;
+      case 'music': return `<rect x="36" y="36" width="328" height="328" fill="var(--accent)"/><circle cx="218" cy="203" r="169" fill="#171618"/>${repeat(24,i=>`<circle cx="218" cy="203" r="${74+i*4}" fill="none" stroke="#414145"/>`)}<circle cx="218" cy="203" r="65" fill="#fff3d0"/><circle cx="218" cy="203" r="7" fill="#15161a"/>`;
+      case 'travel': return `<clipPath id="view"><rect x="43" y="8" width="314" height="384" rx="156"/></clipPath><g clip-path="url(#view)"><path fill="#89cdd9" d="M0 0H400V400H0Z"/><circle cx="213" cy="148" r="84" fill="var(--accent)"/><path d="M0 236L95 142L195 216L330 166L400 220V400H0" fill="#276059"/><path d="M0 242L400 219V400H0" fill="#efce8d"/><path d="M0 245L400 224Q93 258 195 282Q400 334 208 400H42Q313 337 154 298Q29 261 0 245" fill="#28889e"/><path d="M0 222L98 291L191 305L0 400M400 249L238 289L319 319L400 343" fill="#123f36"/></g>`;
+      case 'store': return `<polygon points="${burst(36,145,187)}" fill="var(--accent)"/><g stroke="#23201c" stroke-width="5" stroke-linejoin="round" transform="rotate(-15 200 200)"><path d="M144 177Q137 53 200 53T252 177" fill="none"/><path d="M95 143L153 168L161 335L76 303Z" fill="#e88635"/><path d="M95 143L235 124L302 146L153 168Z" fill="#422710"/><path d="M153 168L302 146L321 314L161 335Z" fill="#ffecbf"/><path d="M180 181Q169 77 219 77T267 172" fill="none"/><path d="M229 200L240 236L280 239L248 261L261 299L229 275L195 302L205 263L178 244L219 238Z" fill="var(--accent)"/></g>`;
+      case 'tech':
+      case 'service': return `${repeat(4,i=>`<g transform="translate(0,${51*i})"><path d="M29 132L201 46L370 132L201 216Z" stroke="currentColor" stroke-width="4" fill="${i%2?'var(--accent)':'var(--paper)'}"/></g>`)}`;
+      default: return `${repeat(18,i=>`<ellipse cx="200" cy="200" rx="82" ry="176" transform="rotate(${i*10} 200 200)" fill="var(--accent)" stroke="currentColor" stroke-width="2"/>`)}<circle cx="200" cy="200" r="47" fill="var(--paper)"/>`;
+    }
+  }
+  const icon=`<svg aria-hidden="true" viewBox="0 0 400 400"><polygon points="${burst(32,126,200)}" fill="var(--accent)"/><circle cx="200" cy="200" r="69" fill="currentColor"/></svg>`;
+  // AI may select from these surfaces. All CSS stays in the trusted renderer.
+  const layouts = {
+    editorial:'',
+    cards:`
+@media(min-width:721px){
+  #listing{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+  #listing .tops{grid-column:1/-1}
+  #listing .row{align-items:flex-start;flex-direction:column;border-top:6px solid var(--accent);padding:1.3em .25em}
+}
+#listing strong{font-size:clamp(24px,2.9vw,44px)}`,
+    poster:`
+@media(min-width:711px){
+  .hero{grid-template-columns:1fr 1.2fr;gap:4vw}
+  .art{grid-column:1;grid-row:1}
+  .hero>div{grid-column:2}
+}
+.hero{padding-block:4vw}
+h1{letter-spacing:-.065em}
+#listing .row{border-top:2px solid var(--accent)}`
+  };
+  const css=`
+*{box-sizing:border-box}
+body{margin:0;padding:0 5vw;background:var(--paper);color:var(--ink);font:16px Arial,sans-serif;overflow-wrap:anywhere}
+header,footer,.actions,.row,.tops{display:flex;align-items:center;justify-content:space-between;gap:1em}
+header,footer{padding:1.6em 0;border-bottom:2px solid}
+footer{border:0}
+h1,h2,.brand{margin:0;font:var(--type);letter-spacing:-.052em;text-wrap:balance}
+.brand{display:flex;align-items:center;font-size:clamp(24px,3.2vw,44px);gap:.28em;line-height:1}
+.brand svg{width:1.08em;flex:none}
+button,input,textarea,select{font:inherit;color:inherit;max-width:100%}
+button{cursor:pointer;border:1.7px solid var(--ink);padding:.8em 1.35em;font-weight:700;border-radius:2em;background:none;line-height:1.1}
+button:hover,summary:hover{color:var(--paper);background:var(--ink)}
+button.main{background:var(--ink);color:var(--paper)}
+button.main:hover{background:var(--accent);color:var(--contrast)}
+header button{flex-shrink:0}
+.hero{display:grid;grid-template-columns:1.04fr 1fr;gap:1vw;align-items:center;padding:2vw 0 2.7vw}
+.hero>div{padding:1.5em 0;min-width:0}
+h1{font-size:clamp(44px,var(--size),165px);line-height:.9}
+h2{font-size:clamp(32px,5vw,80px);line-height:1}
+p{font-size:clamp(16px,1.85vw,25px);max-width:38ch;line-height:1.36;margin:1.25em 0}
+.art{width:100%;max-height:610px}
+.actions{justify-content:flex-start;flex-wrap:wrap}
+section{border-block:2px solid;padding:2.5em 0}
+section+section{border-top:0}
+.tops{padding-bottom:1.25em}
+.row,details{padding:1.25em 0;border-top:1px solid}
+.row p,dialog p,details p{font-size:1em;line-height:1.4;margin:.5em 0 0;max-width:64ch}
+strong,summary{font-size:clamp(18px,2.1vw,32px);letter-spacing:-.035em}
+.row>span:last-child,.row button{white-space:nowrap}
+summary{cursor:pointer}
+dialog{background:var(--paper);color:inherit;border:2px solid;padding:1.5em;width:min(92vw,450px);max-height:90dvh}
+dialog::backdrop{background:#16142288}
+dialog h2{font-size:34px}
+input,select,textarea{display:block;width:100%;border:1px solid;border-radius:0;background:var(--paper);padding:.6em;margin:.33em 0 1em}
+label{display:block;font-weight:700}
+textarea{min-height:6em}
+.artset{display:grid;grid-template-columns:repeat(3,1fr);gap:2vw}
+.artset svg{width:100%}
+@media(max-width:630px){
+header{padding:1.1em 0;gap:.5em}header button{padding:.7em 1em;font-size:14px}
+.hero{grid-template-columns:1fr;padding:1em 0}.hero>div{padding:.75em 0 0}
+.art{width:74%;margin:auto}
+h1{font-size:clamp(36px,calc(var(--size) * 1.7),86px)}p{margin:1em 0}section{padding:1.5em 0}
+button{padding:.7em 1.1em}.row button{padding:.65em;font-size:14px}
+}
+`;
+
+  function extraBlock(x,s) {
+    const title=x==='faq'?'FAQ':cap(x);
+    const contact=`<button data-contact>Write a message</button>`;
+    const column=`<p>${esc(s.description)}</p>`;
+    const blocks={
+      faq:`<details><summary>How do I get started?</summary><p>Explore ${esc(s.section.toLowerCase())} and choose what interests you.</p></details>
+<details><summary>Can I ask a question?</summary><p>Prepare a message here with any questions for ${esc(s.name)}.</p>${contact}</details>`,
+      gallery:`<div class="artset">${['portfolio','store','service'].map(k=>`<svg viewBox="0 0 400 400" aria-hidden="true">${artwork(k)}</svg>`).join('')}</div>`,
+      contact:`<p>${esc(s.email||'Have a question? Get in touch.')}</p>${contact}`,
+      schedule:s.items.map(([title,text],i)=>`<div class="row"><strong>${['Monday','Wednesday','Saturday','Sunday','Tuesday','Thursday','Friday'][i%7]}</strong><span>${esc(title)} · ${i%2?'18:00':'10:00'}</span></div>`).join(''),
+      newsletter:`<p>Interested in updates from ${esc(s.name)}? Ask to join our mailing list.</p>${contact}`,
+      pricing:`<p>Tell us what you have in mind for a tailored quote.</p>${contact}`,
+      testimonials:`<p>Want to share your experience?</p>${contact}`,
+      'opening hours':`<p>Check the hours for your visit with ${esc(s.name)}.</p>${contact}`
+    };
+    return `<section><div class="tops"><h2>${esc(title)}</h2></div>${Object.hasOwn(blocks,x)?blocks[x]:column}</section>`;
+  }
+  const cartScript=`
+const state=JSON.parse($('site-data').textContent);
+const bag=[];
+function refresh() {
+  $('bag').textContent='Bag ('+bag.length+')';
+  $('lines').replaceChildren();
+  let total=0;
+  bag.forEach((i,n)=>{
+    const [title,,price]=state.items[i];
+    total+=Math.round(price*100);
+    const row=document.createElement('div');
+    row.className='row';
+    row.textContent=title+' · '+state.currency+price.toFixed(2);
+    const remove=document.createElement('button');
+    remove.textContent='Remove';
+    remove.onclick=()=>{bag.splice(n,1);refresh()};
+    row.append(remove);
+    $('lines').append(row);
+  });
+  $('total').textContent=bag.length?'Total '+state.currency+(total/100).toFixed(2):'Your bag is empty.';
+}
+$('bag').onclick=()=>{refresh();$('basket').showModal()};
+document.querySelectorAll('[data-add]').forEach(el=>el.onclick=()=>{bag.push(Number(el.dataset.add));refresh()});
+`;
+  const script=`
+const $=id=>document.getElementById(id);
+const open=id=>$(id).showModal();
+const book=() => open('booking');
+if ($('book')) $('book').onclick=book;
+document.querySelectorAll('[data-contact]').forEach(el=>el.onclick=()=>open('message'));
+document.querySelectorAll('[data-close]').forEach(el=>el.onclick=()=>el.closest('dialog').close());
+$('top').onclick=()=>window.scrollTo(0,0);
+if ($('prepare')) $('prepare').onclick=()=>{
+  if (!$('date').reportValidity() || !$('party').reportValidity()) return;
+  $('draft').value='I would like to book for '+$('party').value+' on '+$('date').value+'. Is that possible?';
+  $('booking').close(); open('message');
+};
+$('select').onclick=() => {$('draft').focus();$('draft').select()};
+`;
+  function render(s) {
+    const {category:k,color,items,headline,shopping,booking,food}=s;
+    if (!Object.hasOwn(styles,k)||!/^#[a-f\d]{6}$/i.test(color)) throw Error('Invalid site palette');
+    const [r,g,b]=color.slice(1).match(/../g).map(x=>parseInt(x,16));
+    const contrast=r*.299+g*.587+b*.114>150?'#111':'#fff';
+    const ink=s.dark?'#fff7e9':food?'#331e16':'#181820';
+    const paper=s.dark?'#171717':food?'#fff5df':'#f7f6f0';
+    const type=food||k==='travel'?'bold 1em Georgia,serif':'bold 1em Arial,sans-serif';
+    const size=Math.min(headline.length>40?6:headline.length>25?7.6:8.60,85/Math.max(...headline.split(' ').map(w=>w.length)));
+    const action=shopping?'<button id="bag" aria-live="polite">Bag (0)</button>':booking?`<button id="book">${food?'Book a table':'Book now'}</button>`:'<button data-contact>Get in touch</button>';
+    const close='<button data-close>Close</button>';
+    const rows=items.map(([title,text,price],i)=>{
+      const amount=price?esc(s.currency)+Number(price).toFixed(2):'';
+      return `<div class="row"><div><strong>${esc(title)}</strong><p>${esc(text)}</p></div>${shopping?`<button data-add="${i}">Add ${amount}</button>`:`<span>${amount}</span>`}</div>`;
+    }).join('\n');
+    const primary=booking&&/book|reserve|appointment|rsvp/i.test(s.cta)?'book':/contact|quote|message|enquir/i.test(s.cta)?"()=>open('message')":"()=>$('listing').scrollIntoView()";
+    return `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(s.name)}</title>
+<style>
+:root{
+  --ink:${ink};
+  --paper:${paper};
+  --accent:${color};
+  --contrast:${contrast};
+  --type:${type};
+  --size:${size.toFixed(2)}vw;
+}
+${css}${Object.hasOwn(layouts,s.layout)?layouts[s.layout]:''}${s.mono?'body{filter:grayscale(1)}':''}</style>
+</head>
+<body>
+<header><div class="brand">${icon}${esc(s.name)}</div>${action}</header>
+<main>
+<div class="hero">
+  <div>
+    <h1>${esc(headline)}</h1>
+    <p>${esc(s.description)}</p>
+    <div class="actions"><button id="primary" class="main">${esc(s.cta)} &nbsp;↘</button>${s.location?`<b>${esc(s.location)}</b>`:''}</div>
+  </div>
+  <svg class="art" viewBox="0 0 400 400" aria-hidden="true">${artwork(k)}</svg>
+</div>
+<section id="listing">
+<div class="tops"><h2>${esc(s.section)}</h2>${booking&&shopping?'<button id="book">Book now</button>':''}</div>
+${rows}
+</section>
+${s.extra.map(x=>extraBlock(x,s)).join('\n')}
+</main>
+<footer><b>${esc(s.name)}</b><button id="top">Back to top ↑</button></footer>
+
+<dialog id="message" aria-labelledby="messageTitle">
+<div class="tops"><h2 id="messageTitle">Get in touch</h2>${close}</div>
+<label>Message<textarea id="draft"></textarea></label>
+<button id="select">Select to copy</button>
+<p>${s.email?`Copy and send to ${esc(s.email)}.`:'Copy this draft into your preferred messaging app.'} Nothing is sent here.</p>
+</dialog>
+${booking?`<dialog id="booking" aria-labelledby="bookingTitle">
+<div class="tops"><h2 id="bookingTitle">Booking request</h2>${close}</div>
+<label>Preferred date<input type="date" id="date" required></label>
+<label>People<input type="number" id="party" value="2" min="1" required></label>
+<button id="prepare" class="main">Prepare message</button><p>Draft only. No booking is made here.</p>
+</dialog>`:''}
+${shopping?`<dialog id="basket" aria-labelledby="basketTitle">
+<div class="tops"><h2 id="basketTitle">Your bag</h2>${close}</div>
+<div id="lines"></div>
+<p id="total" aria-live="polite"></p>
+</dialog>`:''}
+<script type="application/json" id="site-data">${JSON.stringify(s).replaceAll('<','\\u003c')}<\/script>
+<script>
+${script}
+$('primary').onclick=${primary};
+${shopping?cartScript:''}<\/script>
+</body>
+</html>`;
+  }
+  return {build,edit,isSite,read,update};
+})();
+</script>
+<script>
+const starter = `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Side B Records</title>
+<style>
+*{box-sizing:border-box}
+:root{--accent:#fa590d;--paper:#fff7e9}
+body{background:var(--paper);color:#0a0908;margin:auto;padding:3% 3.6%;max-width:1400px;font-family:Arial,sans-serif}
+nav,section,.line,.logo,button{display:flex;align-items:center;justify-content:space-between}
+nav{border-bottom:3px solid;padding-bottom:2%}
+.logo,h1,h2{font-family:"Arial Black","Arial",sans-serif;letter-spacing:-.063em;font-weight:1000;margin:0;line-height:1.06}
+.logo{font-size:clamp(26px,5.2vw,68px);gap:.25em}
+.logo i{width:1.09em;height:1.09em;background:radial-gradient(var(--paper) 19%,#080706 21%);margin-right:1.05em;border-radius:50%;box-shadow:.53em 0 var(--accent),1.06em 0 #c43306}
+button{font:bold clamp(15px,2vw,27px) Arial;cursor:pointer;padding:.55em 1.45em;border:2px solid;border-radius:9em;background:transparent;gap:.65em;color:inherit;min-height:42px}
+button:hover{background:#0b0b0b;color:white;border-color:#0b0b0b}
+section{isolation:isolate;position:relative;padding:2.3% 0;margin:0 0 1.6%;border-bottom:3px solid;overflow:hidden}
+article{width:48%;padding:1.4% 0 2%}
+small{display:block;font-size:clamp(12px,1.85vw,26px);text-transform:uppercase;letter-spacing:.12em;font-weight:700;margin-bottom:4%}
+h1{font-size:min(13vw,174px);line-height:.86;letter-spacing:-.052em;overflow-wrap:anywhere;margin-left:0}
+h1.long{font-size:min(8vw,110px)}article p{font-size:clamp(14px,2.44vw,32px);letter-spacing:-.03em;font-weight:600;margin:5% 0 6%}
+article button{background:#080808;color:white;border:0;font-size:clamp(15px,2.36vw,30px)}
+article button:hover{background:var(--accent);color:black}
+.vinyl{position:relative;width:46%;margin-right:5%;aspect-ratio:1;border-radius:50%;box-shadow:0 0 0 2px #151515,1.7vw 2.4vw 3vw #32170055;
+background:radial-gradient(circle,#ffe1c4 2%,#732605 2.45%,var(--accent) 2.7% 25%,#080808 25.3% 31%,transparent 32%),
+repeating-radial-gradient(#0002 0 .5px,#fff1 1px,transparent 1.7px,#1113 2px),
+conic-gradient(#0c0c0c,#060606 22%,#333 27%,#bfbfbf 35%,#474747 39%,#080808 44%,#020202 71%,#3c3c3c 80%,#aaa 88%,#262626 92%,#0c0c0c)}
+.vinyl:after{content:"";position:absolute;width:148%;height:100%;top:0;left:50%;z-index:-1;transform-origin:left center;transform:rotate(45deg);background:linear-gradient(90deg,#391d051f,transparent)}
+h2{font-size:clamp(28px,4.35vw,60px);margin-bottom:2%}
+.sleeves{display:grid;grid-template-columns:repeat(3,1fr);gap:4%}
+.sleeve{padding:0;display:block;border:0;border-radius:0;font-size:clamp(14px,2.1vw,26px);text-align:left}
+.sleeve:hover{background:none;color:inherit;text-decoration:underline}
+.sleeve i{display:block;aspect-ratio:1;margin-bottom:.4em;transition:transform .2s}
+.sleeve:hover i{transform:translateY(-4px)}
+.indigo{background:radial-gradient(circle at 85% 85%,#f9ead2 51%,transparent 51.4%),repeating-linear-gradient(90deg,#104784 0 10%,#f9ead2 10% 20%) 10% 0/24% 56% no-repeat,#104784}
+.dawn{background:radial-gradient(circle at 13% 95%,#191919 48%,transparent 48.4%),radial-gradient(circle at 68% 30%,#faebcf 23%,var(--accent) 23.5%)}
+.stack{background:radial-gradient(ellipse at 50% 0,#111 53%,transparent 54%) 0 6%/100% 40% no-repeat,radial-gradient(ellipse at 50% 0,var(--accent) 53%,transparent 54%) 0 54%/100% 40% no-repeat,radial-gradient(ellipse at 50% 0,#d43806 53%,transparent 54%) 0 100%/100% 40% no-repeat,#f8e9cd}
+dialog{background:var(--paper);color:#121212;border:2px solid;width:min(420px,94%);padding:24px}
+dialog::backdrop{background:#10090077}
+dialog button{font-size:16px}
+.line{margin:12px 0;gap:12px}
+.line button{padding:6px 14px}
+@media(max-width:580px){
+body{padding:16px}nav{padding-bottom:12px}
+section{display:block;padding:22px 0 80px}article{width:100%}
+h1{font-size:14.2vw}h1.long{font-size:12vw}small{font-size:11px;margin-bottom:12px}article p{margin:14px 0 10px}
+article button{position:absolute;bottom:14px;justify-content:center;width:100%;height:48px;font-size:18px}
+.vinyl{width:55%;margin:0 auto}h2{margin:12px 0}.sleeves{gap:8px}
+}
+</style>
+</head>
+<body>
+<nav><div class="logo"><i></i>Side B</div>
+<button id="bag"><svg aria-hidden="true" width="1.2em" height="1.2em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="18" height="15" rx="2"/><path d="M8 8V6a4 4 0 0 1 8 0v2"/></svg><span id="count" aria-live="polite">Bag (0)</span></button></nav>
+<section>
+<article>
+<small>Record of the week</small>
+<h1>After Hours</h1>
+<p>Mara Vale • Jazz • 12″ LP</p>
+<button id="add">Add to bag <span>£24</span></button>
+</article>
+<div class="vinyl" aria-hidden="true"></div>
+</section>
+<h2>In the crates</h2>
+<div class="sleeves">
+<button class="sleeve"><i class="indigo"></i>Blue Note · £18</button>
+<button class="sleeve"><i class="dawn"></i>Daybreak · £20</button>
+<button class="sleeve"><i class="stack"></i>Overtone · £22</button>
+</div>
+<dialog aria-label="Your bag">
+<h2>Your bag</h2>
+<div id="items"></div><p id="total" aria-live="polite"></p>
+<button id="close">Keep browsing</button>
+</dialog>
+<script>
+const el = id => document.getElementById(id);
+const cart = [];
+const headline = document.querySelector('h1');
+if (headline.textContent.split(' ').some(word=>word.length>5)) headline.className = 'long';
+const panel = document.querySelector('dialog');
+function render() {
+  el('count').textContent = 'Bag ('+cart.length+')';
+  el('items').replaceChildren();
+  cart.forEach(([title,price],i) => {
+    const row = document.createElement('div');
+    row.className = 'line';
+    row.textContent = title+' · £'+price;
+    const remove = document.createElement('button');
+    remove.textContent = 'Remove';
+    remove.onclick = () => {cart.splice(i,1);render()};
+    row.append(remove);
+    el('items').append(row);
+  });
+  el('total').textContent = cart.length ? 'Total £'+cart.reduce((n,item)=>n+item[1],0) : 'Your bag is empty.';
+}
+el('bag').onclick = () => {render();panel.showModal()};
+el('close').onclick = () => panel.close();
+el('add').onclick = () => {cart.push([document.querySelector('h1').textContent,24]);render()};
+document.querySelectorAll('.sleeve').forEach(button => button.onclick = () => {
+  const [name,price] = button.textContent.split(' · £');
+  cart.push([name,Number(price)]);render();
+});
+<\/script>
+</body>
+</html>`;
+
+const $ = id => document.getElementById(id);
+const promptBox = $('prompt');
+const pages = [];
+let index = -1, live = false, running, creating = false, writer = false;
+const local = false;
+
+function note(message = '', error = false) {
+  $('feedback').classList.toggle('error',error);
+  $('feedback').textContent = message;
+  $('feedback').hidden = !message;
+}
+function addLine(kind,text) {
+  const line = document.createElement('p');
+  line.className = kind;
+  line.textContent = text;
+  $('thread').append(line);
+}
+function plain(text) {
+  const span = document.createElement('span');
+  span.textContent = text;
+  return span.innerHTML;
+}
+function check(html) {
+  if (!/^(?:<!doctype\s+html[^>]*>\s*)?<html\b/i.test(html.trim()) ||
+      !/<body\b[^>]*>\s*\S[\s\S]*<\/body>\s*<\/html>\s*$/i.test(html) ||
+      (html.match(/<\/html>/gi) || []).length !== 1) throw Error('Use a complete HTML document with a body.');
+  // Install this before the generated head. The iframe has no same-origin access.
+  return html.replace(/<html\b[^>]*>/i, tag => tag +
+    '<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'; script-src \'unsafe-inline\'; img-src data:; form-action \'none\'; base-uri \'none\'">');
+}
+function buttons() {
+  const busy = Boolean(running);
+  $('undo').disabled = busy || index < 1;
+  $('redo').disabled = busy || index === pages.length-1;
+  $('new').disabled = $('apply').disabled = $('mode').disabled = busy;
+  $('submit').setAttribute('aria-label',busy ? 'Stop generation' : 'Send request');
+  $('submit').querySelector('path').setAttribute('d',busy ? 'M6 6h12v12H6Z' : 'M12 20V4m-7 7 7-7 7 7');
+  $('prompt').readOnly = $('source').readOnly = busy;
+  const current = pages[index]?.html || '';
+  $('examples').hidden = busy || creating || !current.includes('class="vinyl"');
+  $('suggestions').hidden = busy || creating || live || !Instant.read(current);
+  $('polish').hidden = !writer;
+  $('tint').textContent = pages[index]?.request === 'Make it blue' ? 'Make it orange' : 'Make it blue';
+  $('faq').hidden = /<summary[ >]/i.test(current);
+  const shop = pages[index]?.html ?? '';
+  $('sale').hidden = $('examples').hidden || !shop.includes('<span>£24</span>') || !shop.includes('.textContent,24]');
+  $('sale').textContent = live ? 'Try a £19 sale with AI' : 'Replay £19 edit';
+  $('colour').textContent = pages[index]?.html.includes('--accent:#fa590d') ? 'Ocean blue' : 'Warm orange';
+}
+function showCode(visible) {
+  $('canvas').hidden = visible;
+  $('source').hidden = $('apply').hidden = !visible;
+  $('devices').hidden = visible;
+  $('preview').setAttribute('aria-pressed',String(!visible));
+  $('code').setAttribute('aria-pressed',String(visible));
+}
+function placeholder() {
+  if (creating) return 'Describe your new website…';
+  return live || !pages[index]?.html.includes('class="vinyl"') ? 'Describe a change…' : 'Describe a website or a change…';
+}
+function draw(next) {
+  index = next;
+  const {html} = pages[index];
+  showCode(false);
+  $('canvas').srcdoc = check(html);
+  $('source').value = html;
+  const title = document.createElement('textarea');
+  title.innerHTML = html.match(/<title>([^<]+)<\/title>/i)?.[1] || 'Untitled';
+  $('name').textContent = title.value;
+  $('thread').replaceChildren();
+  for (let i=index; i>=0; i--) {
+    if (pages[i].start || i===0) {
+      for (const page of pages.slice(i,index+1)) {
+        addLine('mine',page.request);
+        addLine('reply',page.reply);
+      }
+      break;
+    }
+  }
+  $('thread').scrollTop = $('thread').scrollHeight;
+  creating = false;
+  $('new').lastChild.textContent = 'New site';
+  promptBox.placeholder = placeholder();
+  buttons();
+  note();
+}
+function save(html,request,reply,start=false) {
+  check(html);
+  pages.splice(index+1);
+  pages.push({html,request,reply,start});
+  if (pages.length > 24) pages.shift();
+  draw(pages.length-1);
+  promptBox.value = '';
+  if (matchMedia('(max-width:760px)').matches) promptBox.blur();
+}
+function switchSize(phone) {
+  $('canvas').classList.toggle('phone',phone);
+  $('wide').setAttribute('aria-pressed',String(!phone));
+  $('phone').setAttribute('aria-pressed',String(phone));
+}
+$('wide').onclick = () => switchSize(false);
+$('phone').onclick = () => switchSize(true);
+$('preview').onclick = () => {
+  if ($('source').value !== pages[index].html) return $('apply').click();
+  showCode(false);
+};
+$('code').onclick = () => showCode(true);
+$('apply').onclick = () => {
+  if ($('source').value === pages[index].html) return draw(index);
+  try { save($('source').value, creating ? 'Start from my HTML' : 'Apply my code changes','Updated the preview.', creating); }
+  catch (err) { note(err.message,true); }
+};
+$('undo').onclick = () => draw(index-1);
+$('redo').onclick = () => draw(index+1);
+$('download').onclick = () => {
+  if ($('source').value !== pages[index].html) return note('Apply your code before downloading.');
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(new Blob([check(pages[index].html)],{type:'text/html;charset=utf-8'}));
+  link.download = ($('name').textContent.toLowerCase().replace(/[^a-z0-9]+/g,'-').slice(0,60) || 'site')+'.html';
+  link.click();
+  setTimeout(()=>URL.revokeObjectURL(link.href),30000);
+};
+$('sale').onclick = () => {
+  const request = 'Put the featured record on sale for £19 instead of £24. Update the Add to bag button and the cart calculation. Keep all other prices and design unchanged.';
+  if ($('source').value !== pages[index].html) return note('Apply your code changes first.');
+  if (live) { promptBox.value=request; $('composer').requestSubmit(); return; }
+  // The two exact substitutions from the saved local Qwen run, applied to this version.
+  const result = pages[index].html.replace('<span>£24</span>','<span>£19</span>').replace('.textContent,24]', '.textContent,19]');
+  save(result,request,'Replayed a saved Qwen edit. Add the record and check the £19 total in the bag.');
+  if (matchMedia('(max-width:760px)').matches) note('Saved edit replayed. Check the £19 price in your bag.');
+};
+$('colour').onclick = () => {
+  promptBox.value = $('colour').textContent;
+  $('composer').requestSubmit();
+};
+$('headline').onclick = () => {
+  promptBox.value = 'Change headline to Midnight';
+  promptBox.focus();
+  promptBox.setSelectionRange(promptBox.value.indexOf('Midnight'),promptBox.value.length);
+};
+$('new').onclick = () => {
+  if ($('source').value !== pages[index].html) return note('Apply your code changes first.',true);
+  creating = !creating;
+  $('new').lastChild.textContent = creating ? 'Keep editing' : 'New site';
+  promptBox.placeholder = placeholder();
+  note(creating ? 'Describe a new site. Undo will bring this one back.' : '');
+  showCode(false);
+  promptBox.focus();
+  buttons();
+};
+for (const id of ['tint','faq']) $(id).onclick = () => {
+  promptBox.value = $(id).textContent;
+  $('composer').requestSubmit();
+};
+
+// The optional writer only uses a model the browser already has. Never
+// request a download. Ordinary site creation always works without this API.
+const language = {expectedInputs:[{type:'text',languages:['en']}],expectedOutputs:[{type:'text',languages:['en']}]};
+async function canWrite() {
+  try { return !!globalThis.LanguageModel && await LanguageModel.availability(language)==='available'; }
+  catch { return false; }
+}
+async function status(explain=false) {
+  try { live = local && !!(await (await fetch('/status')).json()).ready; }
+  catch { live = false; }
+  $('mode').textContent = live ? 'Local AI' : 'Instant build';
+  $('mode').classList.add('ready');
+  promptBox.placeholder = placeholder();
+  if (explain) note(live ? 'Qwen 2.5 Coder runs on this computer. Use New site for a fresh build.'
+    : 'Your browser matches your brief to a layout and fills it in here. Try a name, colour and location. No cloud AI or account required.');
+  if (explain) {
+    writer = !live && await canWrite();
+    if (writer) note('Your browser can rewrite the headline and introduction on this device. Build a site, then choose Rewrite with AI.');
+    if (location.protocol === 'https:' && location.pathname === '/petrable-open/') {
+      const link = document.createElement('a');
+      link.href = './ai/';
+      link.textContent = 'Open the generative AI builder ↗';
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      $('feedback').append(' ',link);
+    }
+  }
+  buttons();
+}
+$('mode').onclick = () => status(true);
+$('polish').onclick = async () => {
+  const original = pages[index].html;
+  if (running || !Instant.isSite(original)) return;
+  if ($('source').value !== original) return note('Apply your code changes first.',true);
+  const model = Instant.read(original);
+  if (!model) return note('This page has manual changes. Use Code to keep editing them.',true);
+  const request = promptBox.value.trim() || 'Write a more specific and inviting headline and introduction.';
+  const control = running = new AbortController();
+  const timer = setTimeout(()=>control.abort(),20000);
+  let session;
+  buttons();
+  note('Writing on this device… Press stop to cancel.');
+  try {
+    if (!await canWrite() || control.signal.aborted) throw Error();
+    session = await LanguageModel.create({...language,signal:control.signal});
+    const result = await session.prompt(
+      'Edit only the headline (up to 8 words) and introductory description (up to 30 words) for this website in English. Use plain text. Keep the supplied facts. No new claims or contact details. Return JSON.\n'+
+      JSON.stringify({name:model.name,category:model.category,headline:model.headline,description:model.description,request}),
+      {signal:control.signal,responseConstraint:{type:'object',properties:{headline:{type:'string'},description:{type:'string'}},required:['headline','description']}});
+    const {headline,description} = JSON.parse(result);
+    if (control.signal.aborted || ![headline,description].every(s=>typeof s==='string' && s.trim() && !/[<>]/.test(s)) ||
+        headline.length>90 || description.length>260) throw Error();
+    const changed = Instant.update(original,{headline:headline.trim(),description:description.trim()});
+    if (!changed || changed===original) throw Error();
+    save(changed,request,'Rewrote the headline and introduction with your browser’s AI.');
+  } catch {
+    note(control.signal.aborted ? 'Stopped. Your last version is safe.' : 'The browser writer could not finish. Your page is unchanged.',true);
+  } finally {
+    clearTimeout(timer);
+    running = null;
+    buttons();
+    session?.destroy();
+  }
+};
+promptBox.onkeydown = event => {
+  if (event.key === 'Enter' && !event.shiftKey && !event.isComposing) {
+    event.preventDefault();
+    if (!running) $('composer').requestSubmit();
+  }
+};
+$('composer').onsubmit = async event => {
+  event.preventDefault();
+  if (running) return running.abort();
+  const request = promptBox.value.trim();
+  if (!request) return promptBox.focus();
+  if ($('source').value !== pages[index].html) return note('Apply your code changes first.');
+  const previous = creating ? '' : pages[index].html;
+  if (!live) {
+    try {
+      const sample = previous.includes('class="vinyl"');
+      if (sample) {
+        const accent = request.match(/^(?:(?:make (?:it|the site)|change (?:the )?(?:accent|colou?r)(?: to)?) )?(?:ocean |warm )?(blue|orange|green|pink|purple|red|yellow|teal|#[\da-f]{6})[.!]?$/i);
+        if (accent) {
+          const colors = {blue:'#2376eb',orange:'#fa590d',green:'#249450',pink:'#ff5599',purple:'#7852eb',red:'#dc3021',yellow:'#ffb500',teal:'#03817f'};
+          const key = accent[1].toLowerCase();
+          return save(previous.replace(/--accent:#[a-f0-9]{6}/i,'--accent:'+(colors[key]||key)),request,'Changed the accent colour.');
+        }
+        const price = request.match(/^(?:(?:put |set |make |change |reduce |lower )?(?:the )?(?:featured )?(?:price|record|album|lp|after hours|it)(?: price)?(?: on sale)?(?: to| for| at)? |£)(?:£)?(\d{1,4})(?: pounds?)?[.!]?$/i);
+        const amount = previous.match(/<span>£(\d+)<\/span>/)?.[1];
+        if (price && amount && previous.includes('.textContent,'+amount+']')) {
+          const n = Number(price[1]);
+          return save(previous.replace('<span>£'+amount+'</span>','<span>£'+n+'</span>').replace('.textContent,'+amount+']','.textContent,'+n+']'),request,'Updated the featured price and bag to £'+n+'.');
+        }
+      }
+      if (creating || Brief.startsSite(request,sample)) {
+        const category = Brief.category(request);
+        const html = Instant.build(request,category ? {category} : {});
+        save(html,request,'Here’s your first draft. Try a colour, change the headline or add an FAQ. Download the site to keep it.',true);
+        return;
+      }
+      if (Instant.isSite(previous)) {
+        if (!Instant.read(previous)) return note('This page has manual changes. Keep editing in Code or undo the manual changes first.',true);
+        const edited = Instant.edit(previous,request);
+        if (edited && edited !== previous) return save(edited,request,'Updated the page. Undo takes you back.');
+        return note('Try “Make it blue”, “Change headline to Welcome” or “Add an FAQ”. Use Code for custom changes.',true);
+      }
+    } catch {
+      return note('I couldn’t build that page. Try a shorter brief with a name and type of site.',true);
+    }
+  }
+  const title = request.match(/^(?:change |set )?(?:the )?headline (?:to )?(.{1,60})$/i);
+  if (title && /<h1>[^<]*<\/h1>/i.test(previous)) {
+    return save(previous.replace(/<h1>[^<]*<\/h1>/i,()=>'<h1>'+plain(title[1])+'</h1>'),request,'Changed the headline.');
+  }
+  if (/^(ocean blue|warm orange)$/i.test(request) && previous.includes('--accent:')) {
+    const value = /blue/i.test(request) ? '#2376eb' : '#fa590d';
+    return save(previous.replace(/--accent:#[a-f0-9]{6}/i,'--accent:'+value),request,'Changed the accent colour.');
+  }
+  if (!live) return note('Try a headline or colour, use Code for custom changes, or choose New site to start a fresh design.',true);
+  running = new AbortController();
+  buttons();note();
+  const start = performance.now();
+  const seconds = () => Math.round((performance.now()-start)/1000);
+  const progress = () => $('activity').textContent = (creating ? 'Building' : 'Editing')+' · '+seconds()+'s';
+  progress();
+  const clock = setInterval(progress,500);
+  try {
+    const response = await fetch('/build',{method:'POST',headers:{'Content-Type':'application/json'},
+      signal:running.signal,body:JSON.stringify({prompt:request,previous})});
+    const data = await response.json();
+    if (!response.ok) throw Error(data.error || 'Try a shorter request or site.');
+    save(data.html,request,'Updated your preview in '+seconds()+'s with '+data.model+'.',creating);
+  } catch (error) { note(running.signal.aborted ? 'Stopped. Your last version is safe.' : error.message); }
+  finally { clearInterval(clock);$('activity').textContent='';running=null;buttons(); }
+};
+// A downloaded copy needs no network.
+if (location.protocol === 'https:' && location.pathname.startsWith('/petrable-open/')) {
+  const link = document.createElement('a');
+  link.href = 'watch.html?tour';
+  link.textContent = 'Watch tour ↗';
+  link.target = '_blank';
+  link.rel = 'noopener noreferrer';
+  $('activity').append(link);
+}
+save(starter,'Make a vinyl shop for Side B Records. Feature a record of the week and a working bag.',
+     local ? 'Try the £19 edit, or choose New site to build your own.' : 'Your shop is ready. Type your own website idea below, or try the £19 edit and check the bag.',true);
+status();
+</script>
+<script type="module" src="./client.mjs"></script>
+</body>
+</html>
