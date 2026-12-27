@@ -1,0 +1,23 @@
+{
+  "id": "./",
+  "name": "Petrable",
+  "short_name": "Petrable",
+  "description": "Build a website with AI in your browser and save the HTML.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#9ccbff",
+  "icons": [
+    {
+      "src": "./petrable-192.png",
+      "type": "image/png",
+      "sizes": "192x192"
+    },
+    {
+      "src": "./petrable-512.png",
+      "type": "image/png",
+      "sizes": "512x512"
+    }
+  ]
+}

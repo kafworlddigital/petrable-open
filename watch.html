@@ -1,35 +1,76 @@
 <!doctype html>
 <html lang="en">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Petrable · Films and screenshots</title>
-<link rel="icon" href="data:,">
+<meta name="description" content="Watch a jazz band’s website take shape in Petrable, an open-source web app based on Riley Brown’s Rilable.">
+<link rel="icon" type="image/png" href="./ai/petrable-192.png">
 <style>
-*{box-sizing:border-box}body{margin:0;color:#12161c;background:#9ccbff;font:500 18px/1.35 system-ui,sans-serif}main{margin:auto;width:min(94%,1260px);padding:3vh 0}header,footer,nav{display:flex;gap:12px 22px;justify-content:space-between;align-items:center;flex-wrap:wrap}h1{font-size:clamp(29px,4vw,54px);letter-spacing:-.06em;margin:0;font-weight:850}a{color:inherit;font-weight:650;text-underline-offset:.25em}nav a{font-size:16px;text-decoration:none;padding:.6em 0}a[aria-current]{border-bottom:3px solid #1616ef}video{display:block;margin:2.4vh auto;width:100%;height:auto;max-height:71vh;aspect-ratio:16/9;border-radius:14px;background:#0d0d10}footer a:first-child{color:#fff;background:#1616ef;padding:.7em 1.4em;border-radius:12px;text-decoration:none}p{font-size:15px;color:#20344d;margin-top:20px}
-h2{font-size:clamp(26px,3vw,42px);letter-spacing:-.055em;margin:0 0 .65em}section{margin-top:48px;padding:30px 0;border-top:1px solid #12161c45}.gallery{display:grid;grid-template-columns:minmax(0,1fr) minmax(140px,29%);gap:clamp(10px,2vw,28px);margin-bottom:36px}.gallery a{display:block;text-decoration:none}.gallery img{display:block;width:100%;height:auto;border-radius:12px;margin-bottom:8px;box-shadow:0 2px 9px #12417724}.gallery small{font-size:15px}section p{max-width:72ch}nav{gap:clamp(14px,2.2vw,32px)}
-@media(max-width:660px){.gallery{grid-template-columns:1fr}.gallery a:nth-child(2){width:70%;margin:0 auto}nav a,footer a{font-size:14px}footer a:first-child{width:100%;text-align:center}}
+*{box-sizing:border-box}
+body{margin:0;color:#12161c;background:#f5f8fc;font:500 17px/1.5 system-ui,sans-serif}
+main{width:min(92%,1180px,max(760px,123vh));margin:auto;padding:22px 0 54px}
+header,footer,nav,.intro{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px 24px}
+h1{display:flex;align-items:center;gap:9px;font-size:clamp(26px,3.1vw,38px);letter-spacing:-.06em;margin:0;font-weight:850}
+h1 svg{width:.81em}a{color:#1616dc;font-weight:650;text-underline-offset:.21em}
+nav a,footer a{color:inherit;font-size:16px;text-decoration:none;padding:.65em 0}
+nav a{border-bottom:3px solid transparent}
+a[aria-current]{border-color:#1616ef;color:#1616ef}
+a:hover{text-decoration:underline}
+video{display:block;margin:20px auto;width:100%;height:auto;aspect-ratio:16/9;background:#9ccbff;border-radius:18px;box-shadow:0 6px 18px #1843780d}
+footer a:first-child{background:#1616ef;color:white;padding:.78em 1.45em;border-radius:12px}
+footer a:nth-child(2){margin-left:auto}
+p{margin:8px 0 20px;max-width:76ch;color:#344661}
+.intro{align-items:baseline;margin:24px 0 36px;border-top:1px solid #c9d5e5;padding-top:24px}
+.intro p{font-size:16px;margin:0;max-width:68ch}
+.intro aside{max-width:41ch;font-size:15px}
+h2{font-size:clamp(27px,3.5vw,44px);line-height:1.14;letter-spacing:-.048em;margin:0}
+section{border-top:1px solid #c9d5e5;padding-top:32px}
+.gallery{display:grid;grid-template-columns:minmax(0,1fr) minmax(100px,23%);gap:clamp(12px,2vw,25px);margin-bottom:46px}
+.gallery a{display:block;text-decoration:none;color:#344661}
+.gallery img{display:block;width:100%;height:auto;border-radius:12px;box-shadow:0 2px 12px #12417715;margin-bottom:10px}
+.gallery small{font-size:14px}
+@media(max-width:940px){.intro aside{max-width:none}}
+@media(max-width:690px){
+ main{padding-top:14px}
+ nav,footer{gap:6px 16px}nav a,footer a{font-size:14px}
+ header{gap:4px 28px}nav{justify-content:space-between;flex:auto}
+ video{margin:14px auto;border-radius:12px}
+ footer a:first-child{width:100%;text-align:center}footer a:nth-child(2){margin:0}
+ .gallery{grid-template-columns:1fr;gap:18px}.gallery a:nth-child(2){width:66%;margin:auto}
+}
 </style>
-<main><header><h1>Petrable</h1><nav><a id="short" href="watch.html?v=16ai">20s trailer</a><a id="tour" href="watch.html?tour&amp;v=16ai">60s tour</a><a href="#screenshots">Screenshots</a></nav></header>
-<video controls playsinline preload="metadata" poster="cover.png?v=16ai" aria-label="Petrable product demonstration" src="petrable-short.mp4?v=16ai"></video>
-<footer><a href="./ai/">Build with AI ↗</a><a id="download" href="petrable-short.mp4?v=16ai" download>Download film</a><a href="https://github.com/kafworlddigital/petrable-open">Source on GitHub</a></footer>
-<p>Watch Browser AI build a page for The Late Fees, then give the band a midnight gig in a library. Both films use the same session. The trailer shortens the waits. The tour shows the model loading, a second prompt, phone preview, code and the downloaded page running offline. Music only.</p>
+</head>
+<body>
+<main>
+<header><h1><svg viewBox="0 0 30 34" aria-hidden="true"><path fill="#1616ef" d="M2 6 8 0h21v12l-6 6h-7l-4-4v12L2 34z"/><path fill="#476aff" d="M8 0h21v12l-6 6z"/><path fill="#fff" d="m2 6 6-6 15 18h-7z" opacity=".56"/></svg>Petrable</h1>
+<nav aria-label="Films and screenshots"><a id="short" href="watch.html?v=app16">20s film</a><a id="tour" href="watch.html?tour&amp;v=app16">60s tour</a><a href="#screenshots">Screenshots</a></nav>
+</header>
+<video controls playsinline preload="none" poster="cover.png?v=app16" aria-label="Petrable web app building a jazz band website" aria-describedby="story" src="petrable-short.mp4?v=app16"></video>
+<footer><a href="./ai/">Open the web app ↗</a><a id="download" href="petrable-short.mp4?v=app16" download>Download film ↓</a><a href="https://github.com/kafworlddigital/petrable-open">View on GitHub ↗</a></footer>
+<div class="intro">
+<p id="story">Watch The Late Fees get a website for a gig in a library. Both films follow one session in the web app. The short film speeds up the wait. The tour shows the model loading, the phone preview and the finished page running offline. Music only.</p>
+<aside>Based on <a href="https://github.com/rbrown101010/rilable">Rilable by Riley Brown</a>.<br>
+<a href="https://github.com/kafworlddigital/petrable-open#mac-and-iphone">Mac and iPhone setup</a> · <a href="https://github.com/kafworlddigital/petrable-open/blob/main/DEVELOPMENT.md#apple-projects">Native apps</a></aside>
+</div>
 <section id="screenshots">
-<h2>Start with your own idea</h2>
+<h2>Start with a brief</h2>
 <p><a href="./ai/">Open Browser AI</a> and type below the sample shop. The first build loads about 247 MB. The model runs on your device. Timing and results vary.</p>
-<div class="gallery"><a href="desktop.png?v=16ai"><img loading="lazy" width="1600" height="900" src="desktop.png?v=16ai" alt="A new brief typed below the Side B Records sample shop"><small>The first prompt</small></a><a href="mobile-side.png?v=16ai"><img loading="lazy" width="390" height="844" src="mobile-side.png?v=16ai" alt="Side B Records and the input box at phone width"><small>Opening screen · phone width</small></a></div>
+<div class="gallery"><a href="desktop.png?v=app16"><img loading="lazy" width="1600" height="900" src="desktop.png?v=app16" alt="A new brief typed below the Side B Records sample shop"><small>The first prompt</small></a><a href="mobile-side.png?v=app16"><img loading="lazy" width="390" height="844" src="mobile-side.png?v=app16" alt="Side B Records and the input box at phone width"><small>Opening screen · phone width</small></a></div>
 <h2>Meet The Late Fees</h2>
 <p>“Build a website for a jazz band called The Late Fees with a booking button.”</p>
-<div class="gallery"><a href="ai-draft.png?v=16ai"><img loading="lazy" width="1600" height="900" src="ai-draft.png?v=16ai" alt="The Late Fees in orange with a Book now button"><small>First AI draft</small></a><a href="mobile-draft.png?v=16ai"><img loading="lazy" width="390" height="844" src="mobile-draft.png?v=16ai" alt="The first AI draft for The Late Fees at phone width"><small>First draft · phone width</small></a></div>
+<div class="gallery"><a href="ai-draft.png?v=app16"><img loading="lazy" width="1600" height="900" src="ai-draft.png?v=app16" alt="The Late Fees in orange with a Book now button"><small>First AI draft</small></a><a href="mobile-draft.png?v=app16"><img loading="lazy" width="390" height="844" src="mobile-draft.png?v=app16" alt="The first AI draft for The Late Fees at phone width"><small>First draft · phone width</small></a></div>
 <h2>Jazz Night in the Library</h2>
 <p>“Rewrite it for a midnight gig in a library. Make it blue.”</p>
-<div class="gallery"><a href="ai-edit.png?v=16ai"><img loading="lazy" width="1600" height="900" src="ai-edit.png?v=16ai" alt="A blue record sleeve beside the new headline and introduction"><small>After the second prompt</small></a><a href="mobile.png?v=16ai"><img loading="lazy" width="390" height="844" src="mobile.png?v=16ai" alt="Jazz Night in the Library at phone width"><small>Rewrite · phone width</small></a></div>
-<p>We captured the same builder at two browser widths. The small model chose the layout and wrote the copy. Petrable supplied the components. Check the details before sharing your site. In this take the model left out the start time. The booking button prepares a draft message.</p>
-<p><a href="generating.png?v=16ai">Model running</a> · <a href="responsive.png?v=16ai">Phone preview on desktop</a> · <a href="export.png?v=16ai">Downloaded page</a> · <a href="./ai/">Build your own ↗</a></p>
+<div class="gallery"><a href="ai-edit.png?v=app16"><img loading="lazy" width="1600" height="900" src="ai-edit.png?v=app16" alt="A blue record sleeve beside the new headline and introduction"><small>After the second prompt</small></a><a href="mobile.png?v=app16"><img loading="lazy" width="390" height="844" src="mobile.png?v=app16" alt="Jazz Night in the Library at phone width"><small>Rewrite · phone width</small></a></div>
+<p>We captured the same builder at two browser widths. The model chose a layout and wrote the copy. It left out the start time. To add it, type “Change headline to Midnight Jazz at the Library”. The booking button prepares a draft message.</p>
+<p><a href="generating.png?v=app16">Model running</a> · <a href="responsive.png?v=app16">Phone preview on desktop</a> · <a href="export.png?v=app16">Downloaded page</a> · <a href="./ai/">Build your own ↗</a></p>
 </section>
 </main>
 <script>
 const tour = new URLSearchParams(location.search).has('tour');
 document.getElementById(tour?'tour':'short').setAttribute('aria-current','page');
-if (tour) document.querySelector('video').src=document.getElementById('download').href='petrable-tour.mp4?v=16ai';
+if (tour) document.querySelector('video').src=document.getElementById('download').href='petrable-tour.mp4?v=app16';
 </script>
+</body>
 </html>
