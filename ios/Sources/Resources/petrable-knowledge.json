@@ -1084,19 +1084,19 @@
     },
     {
       "id": "skill.tests",
-      "title": "Test Engineering (COCO)",
+      "title": "Test Engineering",
       "screen": "Build / Skills / Quality",
       "summary": "Requirements → tests → automation → triage. Instruction pack for generated output.",
       "steps": [
         "Open the wand skill menu.",
-        "Under Quality, select Test Engineering (COCO).",
+        "Under Quality, select Test Engineering.",
         "Describe the intended result and submit when ready."
       ],
       "effect": "Adds the tests instruction pack; generated output needs verification.",
       "permission": "Selection is local. Submission uses the existing service; the label does not connect a named external product.",
       "aliases": [
         "tests",
-        "Test Engineering (COCO)",
+        "Test Engineering",
         "Quality"
       ],
       "sourceEvidence": "ios/Sources/VoiceRecorder.swift",
@@ -1104,19 +1104,19 @@
     },
     {
       "id": "skill.ml",
-      "title": "ML Lifecycle (Qualisense)",
+      "title": "ML Lifecycle",
       "screen": "Build / Skills / Quality",
       "summary": "Build, validate, monitor a model. Instruction pack for generated output.",
       "steps": [
         "Open the wand skill menu.",
-        "Under Quality, select ML Lifecycle (Qualisense).",
+        "Under Quality, select ML Lifecycle.",
         "Describe the intended result and submit when ready."
       ],
       "effect": "Adds the ml instruction pack; generated output needs verification.",
       "permission": "Selection is local. Submission uses the existing service; the label does not connect a named external product.",
       "aliases": [
         "ml",
-        "ML Lifecycle (Qualisense)",
+        "ML Lifecycle",
         "Quality"
       ],
       "sourceEvidence": "ios/Sources/VoiceRecorder.swift",
@@ -1124,19 +1124,19 @@
     },
     {
       "id": "skill.rag",
-      "title": "Knowledge (Qualibuddy)",
+      "title": "Knowledge Assistant",
       "screen": "Build / Skills / Quality",
       "summary": "Grounded assistant over your documents. Instruction pack for generated output.",
       "steps": [
         "Open the wand skill menu.",
-        "Under Quality, select Knowledge (Qualibuddy).",
+        "Under Quality, select Knowledge Assistant.",
         "Describe the intended result and submit when ready."
       ],
       "effect": "Adds the rag instruction pack; generated output needs verification.",
       "permission": "Selection is local. Submission uses the existing service; the label does not connect a named external product.",
       "aliases": [
         "rag",
-        "Knowledge (Qualibuddy)",
+        "Knowledge Assistant",
         "Quality"
       ],
       "sourceEvidence": "ios/Sources/VoiceRecorder.swift",
@@ -1658,84 +1658,6 @@
       ],
       "url": "https://www.cvat.ai/",
       "cost": "Community capabilities depend on version/licence; hosted and enterprise features may require payment.",
-      "status": "Official reference; not connected"
-    },
-    {
-      "id": "qai-qualisense",
-      "title": "Quality AI Qualisense",
-      "purpose": "Public accelerator reference for ML lifecycle capabilities.",
-      "platforms": [
-        "AI",
-        "Data",
-        "Research"
-      ],
-      "categoryIDs": [
-        57,
-        61,
-        62
-      ],
-      "url": "https://www.quality-ai.com/accelerators/qualisense",
-      "cost": "Commercial/employer capability; verify approved existing entitlement. No personal licence or integration is assumed.",
-      "status": "Official reference; not connected"
-    },
-    {
-      "id": "qai-qualibuddy",
-      "title": "Quality AI Qualibuddy",
-      "purpose": "Public accelerator reference for knowledge-assistant capabilities.",
-      "platforms": [
-        "AI",
-        "Research"
-      ],
-      "categoryIDs": [
-        55,
-        56
-      ],
-      "url": "https://www.quality-ai.com/accelerators/qualibuddy",
-      "cost": "Commercial/employer capability; verify approved existing entitlement. No document transfer or integration is assumed.",
-      "status": "Official reference; not connected"
-    },
-    {
-      "id": "qai-tdm",
-      "title": "Quality AI TDM Self-Service",
-      "purpose": "Official portal reference for the listed test-data-management capability.",
-      "platforms": [
-        "Data",
-        "Research"
-      ],
-      "categoryIDs": [
-        39
-      ],
-      "url": "https://tools.quality-ai.com/",
-      "cost": "Portal listing only; employer-approved access, licence and execution costs are unverified.",
-      "status": "Official reference; not connected"
-    },
-    {
-      "id": "qai-qualicollect",
-      "title": "Quality AI QualiCollect",
-      "purpose": "Official portal reference; assess the listed product's documented scope before use.",
-      "platforms": [
-        "Data",
-        "Research"
-      ],
-      "categoryIDs": [
-        67
-      ],
-      "url": "https://tools.quality-ai.com/",
-      "cost": "Portal listing only; employer-approved access, licence and execution costs are unverified.",
-      "status": "Official reference; not connected"
-    },
-    {
-      "id": "qai-qtap",
-      "title": "Quality AI QTAP",
-      "purpose": "Official portal reference; assess the listed product's documented scope before use.",
-      "platforms": [
-        "Testing"
-      ],
-      "categoryIDs": [
-        82
-      ],
-      "url": "https://tools.quality-ai.com/",
-      "cost": "Portal listing only; employer-approved access, licence and execution costs are unverified.",
       "status": "Official reference; not connected"
     }
   ],

@@ -56,11 +56,11 @@ require(futureGroups.first { $0.title == "Design" }?.features.first?.id == alias
 require(futureGroups.first { $0.title == "Other skills" }?.features.first?.id == ungroupedSkill.id,
         "An uncategorised skill must remain reachable")
 
-require(knowledge.tools.count == 34 && ArgusToolCategory.allCases.count == 6,
-        "All 34 references must remain behind six default tool categories")
+require(knowledge.tools.count == 29 && ArgusToolCategory.allCases.count == 6,
+        "All 29 references must remain behind six default tool categories")
 let groupedTools = ArgusToolCategory.allCases.flatMap { category in knowledge.tools.filter { category.includes($0) } }
 require(Set(groupedTools.map(\.id)) == Set(knowledge.tools.map(\.id)), "The tool category tree must reach every reference")
-require(knowledge.matchingTools("").count == 34, "All-surfaces search must retain every reference")
+require(knowledge.matchingTools("").count == 29, "All-surfaces search must retain every reference")
 for tool in knowledge.tools {
     require(knowledge.matchingTools(tool.title).contains { $0.id == tool.id }, "Tool search must retain " + tool.id)
     if ArgusToolCategory.hasDataTag(tool) {

@@ -292,10 +292,10 @@ enum Skills {
         ("react", "Build in React", "Modern component web app", false, "Stacks"),
         ("rust", "Build with Rust", "Compiled Rust running as WebAssembly", false, "Stacks"),
         ("compare", "Compare (JS vs Rust)", "Side-by-side speed demonstration", false, "Stacks"),
-        // Quality — mirror QualityAI's accelerators
-        ("tests", "Test Engineering (COCO)", "Requirements → tests → automation → triage", false, "Quality"),
-        ("ml", "ML Lifecycle (Qualisense)", "Build, validate, monitor a model", false, "Quality"),
-        ("rag", "Knowledge (Qualibuddy)", "Grounded assistant over your documents", false, "Quality"),
+        // Quality
+        ("tests", "Test Engineering", "Requirements → tests → automation → triage", false, "Quality"),
+        ("ml", "ML Lifecycle", "Build, validate, monitor a model", false, "Quality"),
+        ("rag", "Knowledge Assistant", "Grounded assistant over your documents", false, "Quality"),
     ]
 
     /// Display name, tagged when the skill is still experimental.

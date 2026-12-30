@@ -92,7 +92,7 @@ struct ArgusToolReference: Codable, Identifiable {
         "www.tensorflow.org", "psychopy.org", "www.psychopy.org", "docs.scipy.org", "www.cvat.ai",
         "web-platform-tests.org", "www.w3.org", "playwright.dev", "appium.io", "docs.pact.io",
         "schemathesis.readthedocs.io", "docs.pytest.org", "hypothesis.readthedocs.io", "stryker-mutator.io",
-        "docs.cocotb.org", "www.quality-ai.com", "tools.quality-ai.com", "www.datagaps.com",
+        "docs.cocotb.org", "www.datagaps.com",
         "www.synthesized.io", "saucelabs.com", "www.testmuai.com", "www.testbirds.com", "www.keysight.com",
         "leapwork.com", "www.leapwork.com", "www.tricentis.com", "www.accelq.com", "learn.microsoft.com",
         "docs.opencv.org", "rizin.re"

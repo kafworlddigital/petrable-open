@@ -102,12 +102,12 @@ final class OfflineQAToolkitUITest: XCTestCase {
         tapVisibleMenu(reverse, app: app)
         XCTAssertEqual(app.buttons["skillMenu"].value as? String, "reverse-engineer")
         tapVisibleMenu(app.buttons["skillMenu"], app: app)
-        let quality = app.buttons["Test Engineering (COCO)"]
+        let quality = app.buttons["Test Engineering"]
         reveal(quality, app: app)
-        let lifecycle = app.buttons["ML Lifecycle (Qualisense)"]
+        let lifecycle = app.buttons["ML Lifecycle"]
         reveal(lifecycle, app: app)
         XCTAssertTrue(lifecycle.exists && lifecycle.isHittable)
-        let knowledge = app.buttons["Knowledge (Qualibuddy)"]
+        let knowledge = app.buttons["Knowledge Assistant"]
         reveal(knowledge, app: app)
         XCTAssertTrue(knowledge.exists && knowledge.isHittable)
         capture("restored-quality-tools", app: app)

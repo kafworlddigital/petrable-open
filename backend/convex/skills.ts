@@ -357,12 +357,12 @@ between a JavaScript implementation and a Rust/WASM implementation of the same t
 
 const TESTS: Skill = {
   key: "tests",
-  name: "Test Engineering (COCO)",
+  name: "Test Engineering",
   blurb: "Requirements → tests → automation → triage",
   triggers: ["test this", "test plan", "test cases", "qa", "quality assurance", "regression", "automate testing"],
   addendum: () => `
 
-TEST-ENGINEERING SKILL (COCO-style) — produce a working QA artefact, not prose.
+TEST-ENGINEERING SKILL — produce a working QA artefact, not prose.
 - Turn the requirement/target into: test scenarios → detailed test cases
   (preconditions, steps, expected results) → a runnable automation suite
   (Playwright/Cypress-style) → a defect list with triage and likely root cause.
@@ -373,12 +373,12 @@ TEST-ENGINEERING SKILL (COCO-style) — produce a working QA artefact, not prose
 
 const ML: Skill = {
   key: "ml",
-  name: "ML Lifecycle (Qualisense)",
+  name: "ML Lifecycle",
   blurb: "Build, validate, monitor a model",
   triggers: ["machine learning", "train a model", "ml model", "predict", "classifier", "dataset"],
   addendum: () => `
 
-ML-LIFECYCLE SKILL (Qualisense-style) — build a working, honest ML demo.
+ML-LIFECYCLE SKILL — build a working, honest ML demo.
 - Flow: load/prepare data → engineer features → train a small model (in JS, no
   server) → validate against a held-out split → show metrics (accuracy/precision/
   recall or error) → a "monitor/retrain" control.
@@ -388,12 +388,12 @@ ML-LIFECYCLE SKILL (Qualisense-style) — build a working, honest ML demo.
 
 const RAG: Skill = {
   key: "rag",
-  name: "Knowledge (Qualibuddy)",
+  name: "Knowledge Assistant",
   blurb: "Grounded assistant over your documents",
   triggers: ["rag", "knowledge base", "ask my documents", "search my files", "assistant over my notes", "grounded answers"],
   addendum: () => `
 
-KNOWLEDGE-ASSISTANT SKILL (Qualibuddy-style) — a grounded assistant over supplied content.
+KNOWLEDGE-ASSISTANT SKILL — a grounded assistant over supplied content.
 - Let the user add documents (paste or upload); index them in-browser (simple
   keyword/embedding-style retrieval, no server).
 - Answer only from the provided content and cite the exact source passage for each
